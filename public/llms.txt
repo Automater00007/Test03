@@ -1,0 +1,70 @@
+# Still Season
+
+> A 4-star hotel with 25 rooms across six categories in Kashmir, India. Part of Defoy Hotels & Resorts.
+
+Core brand line: "A slower season in the hills."
+
+## Property facts
+
+- Name: Still Season by Defoy
+- Parent brand: Defoy Hotels & Resorts
+- Location: Laddi, Pahalgam, Anantnag district, Jammu and Kashmir 192401, India
+- Coordinates: 33.942897371453576, 75.2893136329258
+- Elevation: approximately 2,130 metres
+- Total rooms: 25 across six categories
+- Check-in: 2:00 PM. Check-out: 12:00 noon. Late check-out on request.
+- Phone / WhatsApp: +91 95418 98817
+- Email: stillseason@defoy.in
+- Booking: Direct enquiries through this website. No OTAs.
+
+## Rooms
+
+1. Superior Room — 7 rooms.
+2. Premium Room with Balcony — 11 rooms.
+3. Executive Suite — 3 rooms.
+4. Executive Suite with Balcony — 2 rooms.
+5. Family Room — 1 room.
+6. Presidential Room — 1 room, with a jacuzzi.
+
+Exact bed types, occupancy, room sizes and inclusions are pending confirmation by the hotel.
+
+## Facilities
+
+- Swimming pool (timings and access to be confirmed)
+- Spa and wellness
+- Fitness centre
+- Outdoor restaurant
+- Balcony spaces
+- Complimentary high-speed Wi-Fi, daily housekeeping, 24-hour front desk, self-parking, heating and airport transfers on request
+
+## Policies
+
+- Free cancellation up to 48 hours before check-in; cancellations within 48 hours and no-shows incur the full cost. Refunds processed in 7–10 business days. Valid government photo ID required at check-in.
+- A valid government photo ID is required at check-in. Foreign nationals need a passport and visa.
+
+## Getting there
+
+Srinagar Airport is approximately 95 km away, about 2.5 to 3 hours by road. Airport transfers can be arranged on request.
+
+## Key pages
+
+- [Home](https://still-season.example.com/): Overview of Still Season.
+- [Rooms](https://still-season.example.com/stay): Six room categories.
+- [Swimming pool](https://still-season.example.com/swimming-pool): Pool details.
+- [Dining](https://still-season.example.com/dining): The outdoor restaurant.
+- [Gallery](https://still-season.example.com/gallery): Property photography.
+- [Location](https://still-season.example.com/location): Directions and map.
+- [Contact / direct booking](https://still-season.example.com/contact): Direct enquiries.
+- [Policies](https://still-season.example.com/policies): Reservation and stay policies.
+- [FAQ](https://still-season.example.com/faq): Common guest questions.
+- [Blog](https://still-season.example.com/post): Notes from the property.
+- [Reviews](https://still-season.example.com/reviews): Notes left by guests.
+
+## Room pages
+
+- [Superior Room](https://still-season.example.com/stay/superior-room): 7 rooms.
+- [Premium Room with Balcony](https://still-season.example.com/stay/premium-balcony-room): 11 rooms.
+- [Executive Suite](https://still-season.example.com/stay/executive-suite): 3 suites.
+- [Executive Suite with Balcony](https://still-season.example.com/stay/executive-suite-with-balcony): 2 suites.
+- [Family Room](https://still-season.example.com/stay/family-room): 1 room.
+- [Presidential Room](https://still-season.example.com/stay/presidential-room): 1 room with a jacuzzi.
