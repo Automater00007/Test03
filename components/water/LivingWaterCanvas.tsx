@@ -3,14 +3,15 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
-  floorFragmentShader,
-  floorVertexShader,
-  waterFragmentShader,
-  waterVertexShader,
-} from "./shaders";
+  configureRenderer,
+  createPoolWorld,
+  POOL,
+} from "./poolWorld";
 import { WaterRippleInteraction } from "./WaterRippleInteraction";
-import { UnderwaterEnvironment } from "./UnderwaterEnvironment";
-import { ScrollCameraController, type JourneyState } from "./ScrollCameraController";
+import {
+  ScrollCameraController,
+  type JourneyState,
+} from "./ScrollCameraController";
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (t: number) => {
@@ -19,17 +20,24 @@ const smooth = (t: number) => {
 };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const POOL_HALF_X = 8.8;
-const POOL_HALF_Z = 4.4;
-const POOL_DEPTH = 1.8;
-
-/** Continuous, eased camera keyframes for the physical pool. */
+/**
+ * Eased architectural camera keyframes.
+ *
+ * The first frame is the important one: an elevated three-quarter view that
+ * shows all four coping edges, the basin depth and the submerged tiles. The
+ * scroll then eases down to the waterline and under the surface, rises back
+ * out, and holds the wide closing composition while the photograph dissolves
+ * in underneath — so the journey finishes cleanly instead of being cut off.
+ */
 const CAMERA_KEYS = [
-  { p: 0, y: 5.4, z: 10.5, look: -0.2, under: 0 },
-  { p: 0.28, y: 2.6, z: 5.4, look: 0, under: 0 },
-  { p: 0.52, y: -0.8, z: 1.8, look: -0.8, under: 1 },
-  { p: 0.76, y: -1.0, z: -1.2, look: -1.2, under: 1 },
-  { p: 1, y: 5.0, z: 8.0, look: -0.2, under: 0 },
+  { p: 0.0, x: -0.9, y: 5.0, z: 11.2, lookX: -0.3, lookY: -0.5 },
+  { p: 0.26, x: 0.15, y: 3.4, z: 9.6, lookX: -0.2, lookY: -0.6 },
+  { p: 0.46, x: 0.1, y: 0.55, z: 4.3, lookX: 0.0, lookY: -0.8 },
+  { p: 0.6, x: 0.15, y: -0.78, z: 2.1, lookX: 0.0, lookY: -1.12 },
+  { p: 0.75, x: -0.2, y: -0.98, z: -0.9, lookX: 0.0, lookY: -1.2 },
+  { p: 0.87, x: 0.0, y: 1.9, z: 5.8, lookX: 0.0, lookY: -0.85 },
+  { p: 0.94, x: 0.0, y: 4.8, z: 11.0, lookX: 0.0, lookY: -0.7 },
+  { p: 1.0, x: 0.0, y: 4.8, z: 11.0, lookX: 0.0, lookY: -0.7 },
 ];
 
 function sampleCamera(p: number) {
@@ -39,10 +47,11 @@ function sampleCamera(p: number) {
   const b = CAMERA_KEYS[i + 1];
   const t = smooth((p - a.p) / (b.p - a.p));
   return {
+    x: lerp(a.x, b.x, t),
     y: lerp(a.y, b.y, t),
     z: lerp(a.z, b.z, t),
-    look: lerp(a.look, b.look, t),
-    under: lerp(a.under, b.under, t),
+    lookX: lerp(a.lookX, b.lookX, t),
+    lookY: lerp(a.lookY, b.lookY, t),
   };
 }
 
@@ -61,9 +70,10 @@ export default function LivingWaterCanvas() {
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: false,
+        antialias: true,
         alpha: false,
         powerPreference: "high-performance",
+        stencil: false,
       });
     } catch {
       section.setAttribute("data-webgl-failed", "1");
@@ -71,126 +81,12 @@ export default function LivingWaterCanvas() {
       return;
     }
 
-    renderer.setClearColor(0xe9e1d5, 1);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    const quality = "high" as const;
+    configureRenderer(renderer, quality);
+    renderer.setClearColor(0xd9d2c4, 1);
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xe9e1d5);
-    scene.fog = new THREE.FogExp2(0x0d3a3e, 0);
-
-    // Natural daylight: warm sky, cool bounce from the water.
-    scene.add(new THREE.HemisphereLight(0xfff7ec, 0x53645f, 1.9));
-    const sun = new THREE.DirectionalLight(0xffe6c8, 2.2);
-    sun.position.set(6, 12, 8);
-    scene.add(sun);
-    const fill = new THREE.DirectionalLight(0xbfe6dd, 0.55);
-    fill.position.set(-7, 5, -5);
-    scene.add(fill);
-
-    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
-    camera.position.set(0, 5.4, 10.5);
-    camera.lookAt(0, -0.2, 0);
-
-    const rippleUniforms = {
-      uRipples: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -100, 0)) },
-      uRippleSpeed: { value: new Array<number>(8).fill(2.1) },
-      uRippleWidth: { value: new Array<number>(8).fill(3.2) },
-      uRippleCount: { value: 0 },
-    };
-    const waterUniforms = {
-      uTime: { value: 0 },
-      uCameraPos: { value: new THREE.Vector3() },
-      uUnderwater: { value: 0 },
-      uPoolHalf: { value: new THREE.Vector2(POOL_HALF_X, POOL_HALF_Z) },
-      ...rippleUniforms,
-    };
-    const floorUniforms = {
-      uTime: { value: 0 },
-      uUnderwater: { value: 0 },
-    };
-
-    // A contained basin, not an infinite plane.
-    const waterGeometry = new THREE.PlaneGeometry(POOL_HALF_X * 2, POOL_HALF_Z * 2, 112, 56);
-    const waterMaterial = new THREE.ShaderMaterial({
-      vertexShader: waterVertexShader,
-      fragmentShader: waterFragmentShader,
-      uniforms: waterUniforms,
-      side: THREE.DoubleSide,
-      transparent: true,
-    });
-    const water = new THREE.Mesh(waterGeometry, waterMaterial);
-    water.rotation.x = -Math.PI / 2;
-    water.frustumCulled = false;
-    scene.add(water);
-
-    const floorGeometry = new THREE.PlaneGeometry(POOL_HALF_X * 2, POOL_HALF_Z * 2);
-    const floorMaterial = new THREE.ShaderMaterial({
-      vertexShader: floorVertexShader,
-      fragmentShader: floorFragmentShader,
-      uniforms: floorUniforms,
-      side: THREE.DoubleSide,
-    });
-    const floor = new THREE.Mesh(floorGeometry, floorMaterial);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -POOL_DEPTH;
-    scene.add(floor);
-
-    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x5f8b87, roughness: 0.86 });
-    const copingMaterial = new THREE.MeshStandardMaterial({ color: 0xe9e1d5, roughness: 0.92 });
-    const deckMaterial = new THREE.MeshStandardMaterial({ color: 0xd8cec0, roughness: 0.96 });
-    const meshes: THREE.Mesh[] = [];
-
-    // Interior walls.
-    for (const sign of [-1, 1]) {
-      const sideWall = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, POOL_DEPTH, POOL_HALF_Z * 2 + 0.32), wallMaterial,
-      );
-      sideWall.position.set(sign * (POOL_HALF_X + 0.08), -POOL_DEPTH / 2, 0);
-      scene.add(sideWall);
-      meshes.push(sideWall);
-
-      const endWall = new THREE.Mesh(
-        new THREE.BoxGeometry(POOL_HALF_X * 2 + 0.32, POOL_DEPTH, 0.16), wallMaterial,
-      );
-      endWall.position.set(0, -POOL_DEPTH / 2, sign * (POOL_HALF_Z + 0.08));
-      scene.add(endWall);
-      meshes.push(endWall);
-    }
-
-    // Stone coping around the rim.
-    for (const sign of [-1, 1]) {
-      const sideCoping = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, POOL_HALF_Z * 2 + 1.2), copingMaterial);
-      sideCoping.position.set(sign * (POOL_HALF_X + 0.26), 0.05, 0);
-      scene.add(sideCoping);
-      meshes.push(sideCoping);
-
-      const endCoping = new THREE.Mesh(new THREE.BoxGeometry(POOL_HALF_X * 2 + 1.0, 0.14, 0.52), copingMaterial);
-      endCoping.position.set(0, 0.05, sign * (POOL_HALF_Z + 0.26));
-      scene.add(endCoping);
-      meshes.push(endCoping);
-    }
-
-    // Surrounding sandstone deck strips.
-    for (const sign of [-1, 1]) {
-      const sideDeck = new THREE.Mesh(new THREE.BoxGeometry(9, 0.08, 24), deckMaterial);
-      sideDeck.position.set(sign * (POOL_HALF_X + 4.8), -0.02, 0);
-      scene.add(sideDeck);
-      meshes.push(sideDeck);
-
-      const endDeck = new THREE.Mesh(new THREE.BoxGeometry(POOL_HALF_X * 2 + 1.0, 0.08, 8), deckMaterial);
-      endDeck.position.set(0, -0.02, sign * (POOL_HALF_Z + 4.0));
-      scene.add(endDeck);
-      meshes.push(endDeck);
-    }
-
-    const underwater = new UnderwaterEnvironment();
-    scene.add(underwater.group);
-
-    const overlayScene = new THREE.Scene();
-    const overlayCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    overlayScene.add(underwater.fullscreenMesh);
+    const world = createPoolWorld({ renderer, quality, fov: 46 });
+    const { camera, waterUniforms } = world;
 
     const interaction = new WaterRippleInteraction();
     const state: JourneyState = { target: 0, current: 0 };
@@ -202,7 +98,9 @@ export default function LivingWaterCanvas() {
     if (caption) caption.style.opacity = "0";
     if (finalPhoto) finalPhoto.style.opacity = "0";
 
+    const lookTarget = new THREE.Vector3();
     let frame = 0;
+    let velocity = 0;
     let visible = false;
     let disposed = false;
     let lastTime = performance.now();
@@ -210,12 +108,13 @@ export default function LivingWaterCanvas() {
     let qualityLocked = false;
     let sampleTime = 0;
     let sampleFrames = 0;
-    let dprCap = 1.35;
+    const baseDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = baseDpr;
 
     const resize = () => {
       const width = container.clientWidth || window.innerWidth;
       const height = container.clientHeight || window.innerHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+      renderer.setPixelRatio(dpr);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -229,11 +128,11 @@ export default function LivingWaterCanvas() {
       lastPointer = performance.now();
       const hit = interaction.project(event.clientX, event.clientY, container, camera);
       if (!hit) return;
-      if (Math.abs(hit.x) > POOL_HALF_X || Math.abs(hit.z) > POOL_HALF_Z) return;
+      if (Math.abs(hit.x) > POOL.halfX || Math.abs(hit.z) > POOL.halfZ) return;
       if (click) {
-        interaction.add(hit.x, -hit.z, waterUniforms.uTime.value, 1.05, 2.7, 1.7);
+        interaction.add(hit.x, -hit.z, waterUniforms.uTime.value, 0.9, 2.5, 2.0);
       } else {
-        interaction.add(hit.x, -hit.z, waterUniforms.uTime.value, 0.32, 1.9, 3.4);
+        interaction.add(hit.x, -hit.z, waterUniforms.uTime.value, 0.26, 1.9, 3.4);
       }
     };
     const onPointerMove = (event: PointerEvent) => onPointer(event, false);
@@ -244,52 +143,75 @@ export default function LivingWaterCanvas() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (visible && !frame && !disposed) {
-          lastTime = performance.now();
-          frame = requestAnimationFrame(render);
-        }
       },
-      { rootMargin: "160px" },
+      { rootMargin: "180px" },
     );
     observer.observe(section);
 
+    // Keep one rAF loop for the lifetime of the scene. Rendering is skipped
+    // when the section is offscreen or the tab is hidden, so nothing is drawn
+    // (or allocated) while it cannot be seen.
+    frame = requestAnimationFrame(render);
+
     function render(now: number) {
       if (disposed) return;
+      if (!visible || document.hidden) {
+        frame = requestAnimationFrame(render);
+        return;
+      }
       const delta = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Choose quality once, before the visitor reaches the scrub.
+      // Sample once, early, before the visitor reaches the scrub.
       if (!qualityLocked && visible && state.target < 0.01) {
         sampleTime += delta;
         sampleFrames += 1;
-        if (sampleTime > 1.5) {
+        if (sampleTime > 2.1) {
           const average = sampleTime / sampleFrames;
-          dprCap = average > 0.021 ? 1.1 : 1.35;
+          if (average > 0.026) dpr = Math.max(1, baseDpr - 0.4);
+          else if (average > 0.019) dpr = Math.max(1, baseDpr - 0.2);
           resize();
           qualityLocked = true;
         }
       }
 
-      state.current += (state.target - state.current) * (1 - Math.exp(-delta * 7));
+      // Critically damped follow: smooth under fast scrolling and fast enough
+      // to settle exactly on the final keyframe instead of creeping forever.
+      velocity += (state.target - state.current) * 26 * delta;
+      velocity *= Math.exp(-10 * delta);
+      state.current += velocity * delta;
+      if (
+        Math.abs(state.target - state.current) < 0.0004 &&
+        Math.abs(velocity) < 0.0004
+      ) {
+        state.current = state.target;
+        velocity = 0;
+      }
       const p = state.current;
       const time = now / 1000;
 
-      waterUniforms.uTime.value = time;
-      floorUniforms.uTime.value = time;
-
       const pose = sampleCamera(p);
-      camera.position.set(Math.sin(p * Math.PI * 2) * 0.18, pose.y, pose.z);
-      camera.lookAt(0, pose.look, 0);
-      camera.rotation.z = Math.sin(p * Math.PI * 2) * 0.012;
-      waterUniforms.uCameraPos.value.copy(camera.position);
-      waterUniforms.uUnderwater.value = pose.under;
-      floorUniforms.uUnderwater.value = pose.under;
-      (scene.fog as THREE.FogExp2).density = pose.under * 0.06;
-      underwater.update(time, delta, pose.under);
-      interaction.write(rippleUniforms, time);
+      const idle = 1 - clamp(p / 0.2);
+      camera.position.set(
+        pose.x + Math.sin(time * 0.17) * 0.045 * idle,
+        pose.y + Math.sin(time * 0.13 + 1.1) * 0.02 * idle,
+        pose.z,
+      );
+      lookTarget.set(pose.lookX, pose.lookY, 0);
+      camera.lookAt(lookTarget);
+      camera.rotation.z =
+        Math.sin(p * Math.PI * 2) * 0.008 + Math.sin(time * 0.09) * 0.0012;
 
-      const introFade = 1 - clamp(p / 0.26);
-      const outroFade = clamp((p - 0.8) / 0.16);
+      const underwater = smooth(clamp((0.05 - camera.position.y) / 0.45));
+
+      interaction.write(waterUniforms, time);
+      world.update(time, delta, underwater, camera.position);
+
+      const introFade = 1 - smooth(clamp(p / 0.26));
+      const outroFade = smooth(clamp((p - 0.8) / 0.12));
+      // Short, deliberate dissolve to the photograph. The final camera keys
+      // hold still while it happens, so the ending reads as a clean settle.
+      const photoFade = smooth(clamp((p - 0.88) / 0.09));
       if (heading) {
         heading.style.opacity = String(introFade);
         heading.style.transform = `translateY(${-70 * (1 - introFade)}px)`;
@@ -298,14 +220,11 @@ export default function LivingWaterCanvas() {
         caption.style.opacity = String(outroFade);
         caption.style.transform = `translateY(${44 * (1 - outroFade)}px)`;
       }
-      if (finalPhoto) finalPhoto.style.opacity = String(clamp((p - 0.86) / 0.14));
+      if (finalPhoto) finalPhoto.style.opacity = String(photoFade);
 
-      renderer.render(scene, camera);
-      renderer.autoClear = false;
-      renderer.render(overlayScene, overlayCamera);
-      renderer.autoClear = true;
+      world.render(renderer);
 
-      frame = visible ? requestAnimationFrame(render) : 0;
+      frame = requestAnimationFrame(render);
     }
 
     const refresh = () => {
@@ -330,23 +249,13 @@ export default function LivingWaterCanvas() {
       container.removeEventListener("pointerdown", onPointerDown);
       controller.dispose();
       interaction.clear();
-      underwater.dispose();
-      waterGeometry.dispose();
-      waterMaterial.dispose();
-      floorGeometry.dispose();
-      floorMaterial.dispose();
-      meshes.forEach((mesh) => mesh.geometry.dispose());
-      wallMaterial.dispose();
-      copingMaterial.dispose();
-      deckMaterial.dispose();
-      underwater.fullscreenMesh.geometry.dispose();
-      underwater.fullscreenMesh.material.dispose();
+      world.dispose();
       renderer.dispose();
     };
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 z-10">
+    <div ref={containerRef} className="absolute inset-x-0 top-0 z-10 h-[100svh]">
       <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
     </div>
   );

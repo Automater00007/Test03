@@ -95,7 +95,7 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
             { clipPath: "inset(0% 0% 0% 0%)", scale: 1, rotateX: 0, transformPerspective: 1200, duration: 0.72 },
             0,
           )
-          .fromTo(reflection, { opacity: 0, y: 12 }, { opacity: 0.45, y: 0, duration: 0.42 }, 0.48)
+          .fromTo(reflection, { opacity: 0, y: 12 }, { opacity: 0.16, y: 0, duration: 0.42 }, 0.48)
           .fromTo(line, { yPercent: 110 }, { yPercent: 0, duration: 0.34, ease: "power2.out" }, 0.5)
           .to(image, { scale: 1.07, yPercent: -2, duration: 0.28 }, 0.72);
 

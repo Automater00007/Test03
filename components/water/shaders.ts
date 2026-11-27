@@ -1,11 +1,75 @@
 /**
- * GLSL for the "Living Water" pool scene.
+ * GLSL for the Still Season pool scenes.
  *
- * The surface is a low-amplitude Gerstner-style height field with fine
- * irregular ripples and up to eight decaying interaction rings. Lighting is a
- * restrained procedural sky/sun environment with fresnel reflections and
- * physically plausible speculars — no glowing dot grid.
+ * The water is a contained, low-amplitude height field with slow broad swells,
+ * medium ripples and fine micro-normals. Reflections come from the same baked
+ * sky used by the sky dome, so the surface and the horizon always agree.
+ *
+ * Colours are authored in sRGB and converted to linear before a compact ACES
+ * tonemap, matching the renderer's tone mapping for the PBR stone materials.
  */
+
+const colorUtils = /* glsl */ `
+  vec3 toLinear(vec3 c) {
+    return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+  }
+
+  vec3 toSRGB(vec3 c) {
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+  }
+
+  vec3 aces(vec3 x) {
+    const float a = 2.51;
+    const float b = 0.03;
+    const float c = 2.43;
+    const float d = 0.59;
+    const float e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+  }
+
+  vec3 finish(vec3 linearColor) {
+    return toSRGB(aces(linearColor));
+  }
+`;
+
+const skyUtils = /* glsl */ `
+  vec2 equirectUv(vec3 dir) {
+    float u = atan(dir.z, dir.x) * 0.15915494309 + 0.5;
+    float v = asin(clamp(dir.y, -1.0, 1.0)) * 0.31830988618 + 0.5;
+    return vec2(u, v);
+  }
+`;
+
+/* --------------------------------------------------------------------------
+ * Sky dome
+ * ------------------------------------------------------------------------ */
+
+export const skyVertexShader = /* glsl */ `
+  varying vec3 vDir;
+
+  void main() {
+    vDir = position;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+export const skyFragmentShader = /* glsl */ `
+  uniform sampler2D uSky;
+  varying vec3 vDir;
+
+  ${colorUtils}
+  ${skyUtils}
+
+  void main() {
+    vec3 dir = normalize(vDir);
+    vec3 color = texture2D(uSky, equirectUv(dir)).rgb;
+    gl_FragColor = vec4(finish(color), 1.0);
+  }
+`;
+
+/* --------------------------------------------------------------------------
+ * Water surface
+ * ------------------------------------------------------------------------ */
 
 export const waterVertexShader = /* glsl */ `
   uniform float uTime;
@@ -20,58 +84,62 @@ export const waterVertexShader = /* glsl */ `
   varying float vHeight;
   varying float vEdge;
 
-  float wave(vec2 p, vec2 dir, float freq, float amp, float speed, float phase) {
-    return amp * sin(dot(p, normalize(dir)) * freq + uTime * speed + phase);
+  float wave(vec2 p, vec2 dir, float freq, float amp, float speed, float phase, inout vec2 grad) {
+    vec2 d = normalize(dir);
+    float x = dot(p, d) * freq + uTime * speed + phase;
+    grad += d * (amp * freq * cos(x));
+    return amp * sin(x);
   }
 
-  float rippleHeight(vec2 p) {
+  void main() {
+    vec2 p = position.xy;
+    vec2 grad = vec2(0.0);
     float h = 0.0;
+
+    // Broad, slow architectural undulation.
+    h += wave(p, vec2(0.86, 0.51), 0.55, 0.0120, 0.42, 0.0, grad);
+    // Medium ripple.
+    h += wave(p, vec2(-0.38, 0.93), 0.94, 0.0075, 0.56, 1.9, grad);
+    // Fine surface texture.
+    h += wave(p, vec2(0.66, -0.75), 1.65, 0.0042, 0.78, 3.2, grad);
+    h += wave(p, vec2(-0.95, -0.31), 2.70, 0.0024, 1.02, 0.7, grad);
+
+    // Decaying pointer ripples.
     for (int i = 0; i < 8; i++) {
       if (i >= uRippleCount) break;
       vec4 r = uRipples[i];
       float age = max(uTime - r.z, 0.0);
-      float d = distance(p, r.xy);
+      vec2 delta = p - r.xy;
+      float dist = max(length(delta), 0.0001);
       float front = age * uRippleSpeed[i];
       float width = uRippleWidth[i];
-      float envelope = exp(-abs(d - front) * width) * exp(-age * 0.8) * r.w;
-      h += sin((d - front) * 7.5) * envelope * 0.12;
+      float envelope = exp(-abs(dist - front) * width) * exp(-age * 1.15) * r.w;
+      float phase = (dist - front) * 6.0;
+      h += sin(phase) * envelope * 0.085;
+      grad += (delta / dist) * cos(phase) * 6.0 * envelope * 0.085;
     }
-    return h;
-  }
 
-  float heightAt(vec2 p) {
-    // Large, slow architectural undulations.
-    float h = wave(p, vec2(1.0, 0.18), 0.62, 0.052, 0.72, 0.0);
-    h += wave(p, vec2(-0.35, 1.0), 1.05, 0.031, 1.02, 1.7);
-    h += wave(p, vec2(0.62, -0.78), 1.9, 0.016, 1.44, 3.1);
-    // Fine, irregular surface texture — not a repeating grid.
-    h += 0.005 * sin(p.x * 5.1 + sin(p.y * 2.7 + uTime * 0.28))
-                * sin(p.y * 4.3 - uTime * 0.42);
-    h += rippleHeight(p);
-    return h;
-  }
+    // Flatten the surface at the pool rim so it never lifts into the coping.
+    float edge = min(uPoolHalf.x - abs(p.x), uPoolHalf.y - abs(p.y));
+    float edgeFade = smoothstep(0.0, 0.55, edge);
+    h *= edgeFade;
+    grad *= edgeFade;
 
-  void main() {
-    vec3 pos = position;
-    vec2 p = pos.xy;
-    float h = heightAt(p);
-    pos.z += h;
-
-    float e = 0.07;
-    float hx = heightAt(p + vec2(e, 0.0));
-    float hy = heightAt(p + vec2(0.0, e));
-    vec3 n = normalize(vec3(-(hx - h) / e, -(hy - h) / e, 1.0));
+    vec3 pos = vec3(position.xy, h);
+    vec3 n = normalize(vec3(-grad.x, -grad.y, 1.0));
 
     vec4 world = modelMatrix * vec4(pos, 1.0);
     vWorldPos = world.xyz;
     vNormal = normalize(mat3(modelMatrix) * n);
     vHeight = h;
     vEdge = min(uPoolHalf.x - abs(world.x), uPoolHalf.y - abs(world.z));
+
     gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
 
 export const waterFragmentShader = /* glsl */ `
+  uniform sampler2D uSky;
   uniform vec3 uCameraPos;
   uniform float uTime;
   uniform float uUnderwater;
@@ -81,139 +149,218 @@ export const waterFragmentShader = /* glsl */ `
   varying float vHeight;
   varying float vEdge;
 
-  float hash(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-  }
+  ${colorUtils}
+  ${skyUtils}
 
-  float noise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-  }
-
-  // Soft sky with a restrained architectural band near the horizon.
-  vec3 environment(vec3 dir) {
-    float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-    vec3 horizon = vec3(0.66, 0.61, 0.54);
-    vec3 stone = vec3(0.90, 0.87, 0.82);
-    vec3 zenith = vec3(0.44, 0.55, 0.58);
-    vec3 sky = mix(horizon, stone, smoothstep(0.30, 0.58, h));
-    sky = mix(sky, zenith, smoothstep(0.62, 1.0, h));
-
-    // Very soft cloud variation — no hard bands.
-    float cloud = noise(dir.xz * 3.0 + uTime * 0.006);
-    sky += vec3(0.06, 0.055, 0.05) * (cloud - 0.5) * smoothstep(0.45, 0.9, h);
-
-    // A pale horizontal parapet reflection just above the waterline.
-    float parapet = smoothstep(0.02, 0.06, dir.y) * (1.0 - smoothstep(0.10, 0.19, dir.y));
-    sky = mix(sky, vec3(0.52, 0.49, 0.44), parapet * 0.28);
-
-    vec3 sunDir = normalize(vec3(0.35, 0.78, 0.42));
-    float glow = pow(max(dot(normalize(dir), sunDir), 0.0), 22.0);
-    sky += vec3(1.0, 0.88, 0.7) * glow * 0.35;
-    return sky;
+  float waterHash(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
   }
 
   void main() {
     vec3 N = normalize(vNormal);
+    vec2 mp = vWorldPos.xz;
+
+    // Layered micro-normals: broad undulation from the vertex stage, then
+    // smaller wind ripples and a fine, non-repeating glitter normal.
+    vec2 g = vec2(0.0);
+    g += vec2(0.94, 0.34) * cos(dot(mp, vec2(0.94, 0.34)) * 4.6 + uTime * 1.25) * 0.0070;
+    g += vec2(-0.42, 0.90) * cos(dot(mp, vec2(-0.42, 0.90)) * 7.3 + uTime * 1.65 + 1.7) * 0.0050;
+    g += vec2(0.68, -0.73) * cos(dot(mp, vec2(0.68, -0.73)) * 11.5 + uTime * 2.10 + 3.1) * 0.0030;
+    g += vec2(-0.86, -0.50) * cos(dot(mp, vec2(-0.86, -0.50)) * 17.0 + uTime * 2.60 + 0.6) * 0.0016;
+    float grain = waterHash(floor(mp * 22.0 + uTime * 0.55)) - 0.5;
+    g += vec2(grain, waterHash(floor(mp * 19.0 - uTime * 0.42) + 7.1) - 0.5) * 0.0045;
+    N = normalize(vec3(N.x - g.x, N.y, N.z - g.y));
+
     vec3 V = normalize(uCameraPos - vWorldPos);
-    float facing = max(dot(N, V), 0.0);
-    float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0);
+    float ndv = clamp(abs(dot(N, V)), 0.0, 1.0);
+    float fresnel = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
 
+    // Sky reflection, softly distorted by the surface.
     vec3 R = reflect(-V, N);
-    vec3 reflection = environment(R);
+    R.y = abs(R.y);
+    R = normalize(R + vec3(N.x, 0.0, N.z) * 0.28);
+    vec3 sky = texture2D(uSky, equirectUv(R)).rgb;
 
-    float distanceFade = clamp(length(uCameraPos.xz - vWorldPos.xz) / 24.0, 0.0, 1.0);
-    float depthMix = clamp(0.30 + distanceFade * 0.35 + max(-N.z, 0.0) * 0.2, 0.0, 1.0);
-    vec3 shallow = vec3(0.09, 0.34, 0.34);
-    vec3 deep = vec3(0.025, 0.16, 0.18);
-    vec3 base = mix(shallow, deep, depthMix);
+    // Water body: pale turquoise in the shallows, deep teal under the centre,
+    // with a faint refracted shimmer so the submerged tiles read as *under*
+    // water rather than as a printed pattern.
+    float shore = 1.0 - smoothstep(0.0, 1.5, vEdge);
+    float depthMix = clamp(0.55 + (1.0 - ndv) * 0.36 - shore * 0.25, 0.0, 1.0);
+    vec3 shallow = toLinear(vec3(0.16, 0.48, 0.48));
+    vec3 deep = toLinear(vec3(0.025, 0.16, 0.21));
+    vec3 body = mix(shallow, deep, depthMix);
+    vec2 refr = mp + N.xz * 0.24;
+    float shimmer = sin(refr.x * 8.0 + sin(refr.y * 5.0 + uTime * 0.6) * 1.1 + uTime * 0.8)
+                  * sin(refr.y * 6.5 - uTime * 0.55);
+    body *= 0.96 + 0.06 * shimmer;
 
-    // Subtle refraction of the tiled floor, displaced by the surface normal.
-    vec2 floorUv = (vWorldPos.xz + N.xz * 0.22) * 3.6;
-    vec2 tile = fract(floorUv);
-    float grout = 1.0 - smoothstep(0.0, 0.045, min(min(tile.x, tile.y), min(1.0 - tile.x, 1.0 - tile.y)));
-    base = mix(base, base * vec3(1.12, 1.1, 1.04), (1.0 - grout) * 0.18);
+    // Restrained sun highlights: a tight glitter broken up by micro-normals,
+    // plus a broad, very soft sheen. No hard repeating sparkle grid.
+    vec3 sunDir = normalize(vec3(0.41, 0.76, 0.47));
+    vec3 H = normalize(sunDir + V);
+    float nh = max(dot(N, H), 0.0);
+    float glitter = 0.55 + 0.45 * waterHash(floor(mp * 12.0) + 3.7);
+    float specular = pow(nh, 420.0) * 1.05 * glitter
+                   + pow(nh, 80.0) * 0.08
+                   + pow(nh, 14.0) * 0.02;
+    vec3 sunColor = toLinear(vec3(1.0, 0.94, 0.82));
 
-    vec3 sun = normalize(vec3(0.35, 0.78, 0.42));
-    vec3 fill = normalize(vec3(-0.55, 0.42, -0.6));
-    vec3 H = normalize(sun + V);
-    float diffuse = 0.78 + 0.22 * max(dot(N, sun), 0.0);
-    float broad = pow(max(dot(H, N), 0.0), 70.0) * 0.38;
-    float tight = pow(max(dot(H, N), 0.0), 320.0) * 0.16;
-    float fillSpec = pow(max(dot(reflect(-fill, N), V), 0.0), 90.0) * 0.1;
+    vec3 color = mix(body, sky, 0.24 + 0.70 * fresnel);
+    color += sunColor * specular;
 
-    vec3 color = base * diffuse;
-    color = mix(color, reflection, 0.12 + 0.55 * fresnel);
-    color += vec3(1.0, 0.9, 0.74) * (broad + tight);
-    color += vec3(0.62, 0.8, 0.86) * fillSpec;
+    // Thin meniscus where the surface meets the stone — no bright foam.
+    float meniscus = exp(-vEdge * 26.0) * (1.0 - uUnderwater);
+    color += toLinear(vec3(0.85, 0.92, 0.88)) * meniscus * 0.09;
 
-    // A thin, irregular foam line where the water meets the coping.
-    float foamNoise = noise(vWorldPos.xz * 6.0 + uTime * 0.12);
-    float foam = (1.0 - smoothstep(0.0, 0.34, vEdge)) * (0.55 + 0.45 * foamNoise);
-    color += vec3(0.86, 0.91, 0.87) * foam * 0.22;
+    // Seen from below, the surface becomes a bright, diffuse ceiling.
+    vec3 underColor = mix(toLinear(vec3(0.34, 0.68, 0.65)), sky, 0.32);
+    color = mix(color, underColor, uUnderwater * 0.58);
 
-    color += vec3(0.02, 0.055, 0.055) * clamp(vHeight, 0.0, 1.0);
+    float alpha = mix(0.46, 0.94, fresnel);
+    alpha = clamp(alpha + 0.03, 0.0, 0.95);
+    alpha = mix(alpha, 0.72, uUnderwater);
 
-    color = mix(color, color * vec3(0.46, 0.82, 0.88) + vec3(0.0, 0.03, 0.035), uUnderwater * 0.85);
-    color *= 1.0 - 0.13 * uUnderwater;
-
-    gl_FragColor = vec4(color, mix(0.88, 0.96, uUnderwater));
+    gl_FragColor = vec4(finish(color), alpha);
   }
 `;
 
-export const floorVertexShader = /* glsl */ `
+/* --------------------------------------------------------------------------
+ * Pool tiles (floor and interior walls)
+ * ------------------------------------------------------------------------ */
+
+export const tileVertexShader = /* glsl */ `
   varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
     vWorldPos = world.xyz;
+    vWorldNormal = normalize(mat3(modelMatrix) * normal);
     gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
 
-export const floorFragmentShader = /* glsl */ `
+export const tileFragmentShader = /* glsl */ `
   uniform float uTime;
   uniform float uUnderwater;
-  varying vec3 vWorldPos;
+  uniform vec2 uPoolHalf;
+  uniform float uPoolDepth;
 
-  float hash(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+
+  ${colorUtils}
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
   }
 
-  // Warped, irregular caustic web — deliberately not a regular dot grid.
+  // Soft, warped caustic web — deliberately not a regular dot grid.
   float caustic(vec2 p, float t) {
-    vec2 q = p * 1.25;
-    float w1 = sin(q.y * 1.7 + t * 0.42);
-    float w2 = sin(q.x * 1.9 - t * 0.36);
-    float a = sin(q.x * 2.3 + w1 + t * 0.5);
-    float b = sin(q.y * 2.6 + w2 - t * 0.44);
-    float c = pow(max(a * b, 0.0), 3.2);
-    float d = pow(max(sin(q.x * 4.1 - w2 * 0.6 - t * 0.63)
-                    * sin(q.y * 3.7 + w1 * 0.5 + t * 0.51), 0.0), 4.0);
-    return c * 0.7 + d * 0.3;
+    vec2 q = p * 0.85;
+    float a = sin(q.x * 1.6 + sin(q.y * 1.1 + t * 0.35) * 1.3 + t * 0.42);
+    float b = sin(q.y * 1.35 + sin(q.x * 1.25 - t * 0.31) * 1.45 - t * 0.36);
+    float c = sin((q.x + q.y) * 0.95 + t * 0.28);
+    float v = (a + b + c) * 0.3333;
+    float web = pow(1.0 - abs(v), 4.0);
+    float blob = pow(max(v, 0.0), 3.0);
+    return web * 0.6 + blob * 0.4;
   }
 
   void main() {
-    // Small ceramic tiles with fine grout and gentle per-tile variation.
-    vec2 uv = vWorldPos.xz * 3.8;
-    vec2 id = floor(uv);
-    vec2 f = fract(uv);
-    float edge = min(min(f.x, f.y), min(1.0 - f.x, 1.0 - f.y));
-    float grout = 1.0 - smoothstep(0.0, 0.04, edge);
+    vec3 n = normalize(vWorldNormal);
 
-    float variation = hash(id) * 0.12 - 0.06;
-    vec3 tile = vec3(0.62, 0.72, 0.70) + variation;
-    vec3 groutColor = vec3(0.36, 0.43, 0.42);
-    vec3 color = mix(tile, groutColor, grout * 0.85);
+    // World-space tiling keeps every face at a consistent, real-world scale.
+    vec2 uv;
+    if (abs(n.y) > 0.55) {
+      uv = vWorldPos.xz;
+    } else if (abs(n.x) > 0.55) {
+      uv = vec2(vWorldPos.z, vWorldPos.y);
+    } else {
+      uv = vec2(vWorldPos.x, vWorldPos.y);
+    }
 
-    float light = caustic(vWorldPos.xz, uTime) * mix(0.12, 0.42, uUnderwater);
-    color += vec3(0.55, 0.78, 0.74) * light;
+    float tileSize = 0.09;
+    vec2 tuv = uv / tileSize;
+    vec2 id = floor(tuv);
+    vec2 f = fract(tuv);
+    vec2 w = fwidth(tuv);
+    float aa = max(w.x, w.y);
 
-    // The deeper the water, the more the floor takes on the water colour.
-    color = mix(color, vec3(0.07, 0.28, 0.30), 0.24 + uUnderwater * 0.4);
-    gl_FragColor = vec4(color, 1.0);
+    float groutWidth = 0.045;
+    float ex = smoothstep(groutWidth, groutWidth + max(w.x, 0.008), min(f.x, 1.0 - f.x));
+    float ey = smoothstep(groutWidth, groutWidth + max(w.y, 0.008), min(f.y, 1.0 - f.y));
+    float tileMask = ex * ey;
+    float detail = 1.0 - smoothstep(0.16, 0.55, aa);
+    tileMask = mix(1.0, tileMask, detail);
+
+    float rnd = hash21(id);
+    vec3 base = mix(
+      toLinear(vec3(0.32, 0.62, 0.64)),
+      toLinear(vec3(0.45, 0.74, 0.74)),
+      rnd
+    );
+    if (rnd > 0.92) {
+      base = mix(base, toLinear(vec3(0.64, 0.83, 0.81)), 0.65);
+    } else if (rnd < 0.07) {
+      base = mix(base, toLinear(vec3(0.16, 0.38, 0.42)), 0.5);
+    }
+    base *= 0.92 + 0.16 * hash21(id + 17.3);
+    vec3 groutColor = toLinear(vec3(0.20, 0.30, 0.31));
+    vec3 color = mix(groutColor, base, tileMask);
+
+    // A single darker waterline tile course around the basin.
+    float wall = 1.0 - step(0.55, abs(n.y));
+    float band = wall
+      * smoothstep(-0.22, -0.15, vWorldPos.y)
+      * (1.0 - smoothstep(0.005, 0.05, vWorldPos.y));
+    color = mix(color, toLinear(vec3(0.045, 0.17, 0.21)), band * 0.85);
+
+    // Underwater light: ambient bounce plus moving caustics.
+    vec3 sunDir = normalize(vec3(0.41, 0.76, 0.47));
+    float up = max(n.y, 0.0);
+    float sun = max(dot(n, sunDir), 0.0);
+    vec3 lit = color * (0.78 + 0.28 * up + 0.22 * sun);
+    lit += toLinear(vec3(0.40, 0.62, 0.62)) * 0.08;
+
+    float caus = caustic(vWorldPos.xz, uTime) * 0.7
+      + caustic(vWorldPos.zx * 1.37 + 4.2, uTime * 0.73 + 1.6) * 0.3;
+    lit += toLinear(vec3(0.62, 0.90, 0.83))
+      * caus
+      * (0.55 + 0.18 * up)
+      * up
+      * (1.0 - uUnderwater * 0.35);
+
+    // Depth darkening: the basin reads deeper than the shelf.
+    float depth01 = clamp((vWorldPos.y + uPoolDepth) / max(uPoolDepth, 0.001), 0.0, 1.0);
+    lit *= mix(0.88, 1.0, depth01);
+
+    // Contact darkening where the floor meets the walls.
+    float edge = min(uPoolHalf.x - abs(vWorldPos.x), uPoolHalf.y - abs(vWorldPos.z));
+    float edgeAO = smoothstep(0.0, 0.32, edge);
+    float floorAO = mix(0.74, 1.0, edgeAO);
+    float wallAO = smoothstep(0.0, 0.26, vWorldPos.y + uPoolDepth);
+    float ao = mix(floorAO, mix(0.74, 1.0, wallAO), 1.0 - up);
+    lit *= ao;
+
+    lit = mix(lit, toLinear(vec3(0.05, 0.28, 0.30)), uUnderwater * 0.22);
+
+    gl_FragColor = vec4(finish(lit), 1.0);
+  }
+`;
+
+/* --------------------------------------------------------------------------
+ * Underwater full-screen overlay (subtle shafts + caustic tint)
+ * ------------------------------------------------------------------------ */
+
+export const overlayVertexShader = /* glsl */ `
+  varying vec2 vUv;
+
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
   }
 `;
 
@@ -222,24 +369,22 @@ export const underwaterOverlayShader = /* glsl */ `
   uniform float uStrength;
   varying vec2 vUv;
 
+  ${colorUtils}
+
   void main() {
-    // Soft shafts rather than a hard striped pattern.
-    float shaftWave = sin(vUv.x * 7.0 + sin(vUv.y * 2.4 + uTime * 0.16) * 0.9);
-    float shafts = pow(max(shaftWave, 0.0), 12.0) * smoothstep(0.98, 0.08, vUv.y);
+    float y = vUv.y;
+    float t = uTime;
 
-    float caustics = pow(max(sin(vUv.x * 11.0 + uTime * 0.28)
-                           * sin(vUv.y * 8.0 - uTime * 0.22), 0.0), 4.0);
+    float shaftA = pow(max(sin(vUv.x * 6.0 + sin(y * 2.0 + t * 0.15) * 0.8), 0.0), 8.0);
+    float shaftB = pow(max(sin(vUv.x * 9.0 + 1.7 + sin(y * 1.6 - t * 0.12) * 1.1), 0.0), 10.0) * 0.6;
+    float shafts = (shaftA + shaftB) * smoothstep(0.02, 0.8, y);
 
-    vec3 tint = mix(vec3(0.025, 0.15, 0.17), vec3(0.09, 0.36, 0.37), caustics);
-    float alpha = uStrength * (0.36 + caustics * 0.14 + shafts * 0.12);
-    gl_FragColor = vec4(tint + vec3(0.55, 0.68, 0.6) * shafts * 0.1, alpha);
-  }
-`;
+    float caus = pow(max(sin(vUv.x * 8.0 + t * 0.2) * sin(y * 6.0 - t * 0.16), 0.0), 4.0);
 
-export const overlayVertexShader = /* glsl */ `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = vec4(position.xy, 0.0, 1.0);
+    vec3 tint = toLinear(vec3(0.03, 0.18, 0.20));
+    tint += toLinear(vec3(0.10, 0.35, 0.34)) * caus;
+
+    float alpha = uStrength * (0.18 + caus * 0.08 + shafts * 0.06);
+    gl_FragColor = vec4(finish(tint), alpha);
   }
 `;

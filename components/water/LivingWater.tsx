@@ -88,12 +88,21 @@ export default function LivingWater() {
 
       {mode === "webgl" && mounted ? <LivingWaterCanvas /> : null}
 
-      {/* Legibility scrim over the live scene. */}
+      {/* Legibility scrim over the live scene: a soft shade behind the
+          left-hand heading, fading out well before the pool's centre. */}
       {!fallback ? (
-        <div className="pointer-events-none absolute inset-0 z-[12] bg-gradient-to-b from-[#e9e1d5]/25 via-transparent to-deep/45" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0 z-[12]"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(14, 36, 36, 0.66) 0%, rgba(14, 36, 36, 0.30) 38%, transparent 66%), linear-gradient(0deg, rgba(14, 36, 36, 0.42) 0%, transparent 46%)",
+          }}
+          aria-hidden="true"
+        />
       ) : null}
 
-      {/* Stage D — the photograph surfaces behind the final caption. */}
+      {/* Stage D — the photograph dissolves in over the live scene behind the
+          final caption. */}
       {mode === "webgl" ? (
         <div
           data-water-final
