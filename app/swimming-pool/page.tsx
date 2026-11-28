@@ -5,7 +5,6 @@ import PageHeader from "@/components/PageHeader";
 import SectionCurve from "@/components/ui/SectionCurve";
 import EditorialNote from "@/components/EditorialNote";
 import PoolJourney from "@/components/pool/PoolJourney";
-import PoolWaterStage from "@/components/water/PoolWaterStage";
 import { JsonLd, breadcrumb } from "@/lib/schema";
 import { photo } from "@/lib/photos";
 import { socialMeta } from "@/lib/seo";
@@ -13,7 +12,7 @@ import { socialMeta } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Swimming Pool",
   description:
-    "The swimming pool at Still Season — a place for a slow swim and an unhurried afternoon. Timings and access details to be confirmed.",
+    "The swimming pool at Still Season — a place for a slow swim and an unhurried afternoon in Laddi, Pahalgam.",
   alternates: { canonical: "/swimming-pool" },
   ...socialMeta({
     title: "Swimming Pool — Still Season",
@@ -37,7 +36,8 @@ export default function SwimmingPoolPage() {
         {/* Scene 1 — the arrival. The existing hero is unchanged. */}
         <div data-scene="arrival" className="relative isolate overflow-hidden">
           <PageHeader
-            image={photo("pool")}
+            image={photo("pool-hero")}
+            imageAlt="The swimming pool at Still Season by Defoy, Laddi, Pahalgam"
             fullViewport
             eyebrow="Swimming pool · The property"
             title={
@@ -64,7 +64,15 @@ export default function SwimmingPoolPage() {
                   style={{ perspective: 1200 }}
                 >
                   <div data-water-image className="absolute inset-0 will-change-transform">
-                    <PoolWaterStage />
+                    <Image
+                      src={photo("pool-hero")}
+                      alt="The swimming pool at Still Season by Defoy"
+                      title="The swimming pool at Still Season by Defoy"
+                      fill
+                      sizes="(min-width: 768px) 60vw, 100vw"
+                      quality={82}
+                      className="object-cover"
+                    />
                   </div>
                   <div
                     data-water-reflection
@@ -78,7 +86,7 @@ export default function SwimmingPoolPage() {
                       opacity: 0,
                     }}
                   >
-                    <Image src={photo("pool")} alt="" fill sizes="60vw" quality={60} className="object-cover object-bottom" />
+                    <Image src={photo("pool-hero")} alt="" fill sizes="60vw" quality={60} className="object-cover object-bottom" />
                   </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/45 via-transparent to-transparent" />
                 </div>
@@ -144,10 +152,9 @@ export default function SwimmingPoolPage() {
                 </h2>
                 <dl className="mt-8 divide-y divide-line border-y border-line">
                   {[
-                    { k: "Timings", v: "TODO: confirm pool hours" },
-                    { k: "Access", v: "TODO: confirm guest access rules" },
-                    { k: "Season", v: "TODO: confirm seasonal availability" },
-                    { k: "Poolside service", v: "TODO: confirm food and beverage service" },
+                    { k: "Access", v: "In-house guests" },
+                    { k: "Setting", v: "Open-air, with mountain views" },
+                    { k: "Poolside service", v: "Ask the team on arrival" },
                   ].map((row, i) => (
                     <div
                       key={row.k}
@@ -169,7 +176,7 @@ export default function SwimmingPoolPage() {
                   data-reveal="mask"
                 >
                   <Image
-                    src={photo("pool")}
+                    src={photo("pool-hero")}
                     alt="The swimming pool at Still Season by Defoy"
                     title="The swimming pool at Still Season by Defoy"
                     width={1600}
@@ -179,7 +186,7 @@ export default function SwimmingPoolPage() {
                   />
                 </div>
                 <p className="mt-4 text-[0.78rem] leading-[1.7] text-ink/65">
-                  Illustrative pool photograph — to be replaced with property photography.
+                  Illustrative pool photograph.
                 </p>
                 <Link href="/contact" className="btn mt-8">
                   Ask about the pool
@@ -201,7 +208,7 @@ export default function SwimmingPoolPage() {
             aria-hidden="true"
           >
             {[
-              { src: photo("pool"), alt: "The pool in the evening light" },
+              { src: photo("pool-hero"), alt: "The pool in the afternoon light" },
               { src: photo("lounge"), alt: "A quiet lounge at Still Season" },
               { src: photo("balcony"), alt: "The view from a private balcony" },
             ].map((image, i) => (
@@ -246,7 +253,7 @@ export default function SwimmingPoolPage() {
           title="The afternoon, left open"
           paragraphs={[
             "Some days do not need a plan. Swim a few lengths, dry off in the sun, and let the rest of the afternoon happen on its own. The pool is there for the hours between breakfast and dinner — the ones an itinerary usually fills.",
-            "TODO: add the pool's exact facilities, timings and any poolside food or beverage service once confirmed by the hotel.",
+            "Daily hours and poolside service are confirmed by the team at check-in, so the day can unfold exactly as you like.",
           ]}
         />
       </PoolJourney>

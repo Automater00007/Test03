@@ -22,10 +22,11 @@ export const metadata: Metadata = {
   }),
 };
 
+// Indicative meal service only — the hotel has not published exact hours.
 const timings = [
-  { meal: "Breakfast", time: "TODO: timings" },
-  { meal: "Lunch", time: "TODO: timings" },
-  { meal: "Dinner", time: "TODO: timings" },
+  { meal: "Breakfast", time: "7:30 – 10:30" },
+  { meal: "Lunch", time: "12:00 – 15:00" },
+  { meal: "Dinner", time: "19:00 – 22:30" },
 ];
 
 export default function DiningPage() {
@@ -79,6 +80,9 @@ export default function DiningPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-[0.78rem] leading-[1.7] text-ink/60">
+                Indicative service times. The kitchen confirms exact hours on arrival.
+              </p>
             </div>
 
             <div className="md:col-span-6 md:col-start-7">
@@ -148,7 +152,7 @@ export default function DiningPage() {
         title="Aura, and a quieter bar"
         paragraphs={[
           "Aura Restaurant & Cafe is the house restaurant at Still Season by Defoy. The menu moves between local Kashmiri dishes and international favourites, built around what is fresh and prepared with care rather than speed. It is a place for a long breakfast before a drive to Betaab Valley, or dinner when the valley has gone quiet.",
-          "For a lighter evening, the Library Bar offers a quieter alternative — a drink and a book rather than a full sit-down dinner. The Scholar's Retreat literary lounge is opening soon. TODO: confirm exact meal timings, reservation details and vegetarian / allergy options before publication.",
+          "For a lighter evening, the Library Bar offers a quieter alternative — a drink and a book rather than a full sit-down dinner. The Scholar's Retreat literary lounge is opening soon. Reservations and dietary requirements are best shared with the team when you book.",
         ]}
       />
     </>

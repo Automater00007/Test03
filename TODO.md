@@ -84,3 +84,17 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 14.7 Keep performance safeguards: capped DPR, one-time quality choice, offscreen pause, reduced-motion/mobile/WebGL fallbacks.
 - [x] 14.8 Verify: tsc + build, browser screenshots at several scroll phases, zero console errors.
 - [x] 14.9 Applied the same physical basin, natural water shader, lighting, tiling, interaction and adaptive quality to the dedicated `/swimming-pool` live canvas.
+
+## Round 8 — content, clarity and reliability
+- [x] 15.1 Rework the homepage Stay/rooms section so it breathes: simpler room switcher, fewer stacked CTAs, generous spacing, no horizontal tab congestion.
+- [x] 15.2 Replace the contact page room radio grid with a proper dropdown (`<select>`), keeping URL-fragment preselection and API payload.
+- [x] 15.3 Remove Three.js/WebGL from the homepage pool section; replace it with a premium typographic section with a ready slot for the client's 8–9 second film.
+- [x] 15.4 Remove the WebGL water layer from `/swimming-pool` (Scene 2 uses the still image), and remove the now-unused Three.js files and dependency.
+- [x] 15.5 Reproduce and fix the error when navigating to individual pages from the homepage, especially `/swimming-pool`.
+- [x] 15.6 Remove pool timings and remaining pool TODO copy.
+- [x] 15.7 Verify the location sketch facts (airport distance/time, altitude, destinations) against online sources.
+- [x] 15.8 Replace the `/swimming-pool` hero image with a strong, visible pool photograph (Unsplash source) and improve legibility.
+- [x] 15.9 Replace dining `TODO: timings` with sourced or clearly-indicative meal hours on the dining page and homepage.
+- [x] 15.10 Verify: tsc, build (37 pages), browser check of every affected route, zero console errors.
+- [x] 15.11 Report any information that still needs confirmation from the hotel (see HANDOVER.md).
+- [x] 15.12 Wire the supplied `public/hero.MP4` into the homepage hero as a muted, looping background with a still-image first frame and reduced-motion fallback.

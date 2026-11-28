@@ -5,7 +5,7 @@ import CoverFlowGallery from "@/components/home/CoverFlowGallery";
 import Suites from "@/components/home/Suites";
 import StayFeatures from "@/components/home/StayFeatures";
 import Restaurant from "@/components/home/Restaurant";
-import LivingWater from "@/components/water/LivingWater";
+import PoolStory from "@/components/pool/PoolStory";
 import BalconyView from "@/components/home/BalconyView";
 import LocationSection from "@/components/home/LocationSection";
 import GuestNotes from "@/components/home/GuestNotes";
@@ -25,7 +25,7 @@ export default async function HomePage() {
       <Suites />
       <StayFeatures />
       <Restaurant />
-      <LivingWater />
+      <PoolStory />
       <CoverFlowGallery />
       <BalconyView />
       <LocationSection />

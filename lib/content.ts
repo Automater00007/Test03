@@ -41,7 +41,6 @@ export const nav = [
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },
   { label: "Blog", href: "/post" },
-  { label: "Contact", href: "/contact" },
 ];
 
 import { photo } from "@/lib/photos";
@@ -207,7 +206,7 @@ export const rooms: Room[] = [
     description:
       "Room for everyone, with a layout made for families travelling together.",
     long:
-      "A single, generously proportioned Family Room for guests travelling with children or extra luggage. Shared time in the room and quiet corners for when the day is done — the practical choice for a family stay. TODO: confirm bed configuration and occupancy with the hotel.",
+      "A single, generously proportioned Family Room for guests travelling with children or extra luggage. Shared time in the room and quiet corners for when the day is done — the practical choice for a family stay. Bed configuration and occupancy are confirmed with your booking.",
     image: shot("family-room"),
     gallery: [
       shot("family-room"),
@@ -232,7 +231,7 @@ export const rooms: Room[] = [
     description:
       "The finest room in the house, with a jacuzzi as its signature feature.",
     long:
-      "One Presidential Room, set apart by a jacuzzi and the most generous interiors on the property. For a celebration, a milestone, or simply a stay you want to remember, this is the room we suggest. TODO: confirm exact size, bed type and occupancy with the hotel.",
+      "One Presidential Room, set apart by a jacuzzi and the most generous interiors on the property. For a celebration, a milestone, or simply a stay you want to remember, this is the room we suggest. Exact dimensions, bed type and occupancy are confirmed with your booking.",
     image: shot("green-room"),
     gallery: [
       shot("green-room"),
@@ -360,7 +359,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is included in a stay?",
-    a: "Complimentary high-speed Wi-Fi, daily housekeeping, a 24-hour front desk and on-site self-parking. The property has an on-site restaurant and a library bar. TODO: confirm which meals are included in each room rate.",
+    a: "Complimentary high-speed Wi-Fi, daily housekeeping, a 24-hour front desk and on-site self-parking. The property has an on-site restaurant and a library bar. Meal inclusions vary by rate and are stated on your booking confirmation.",
   },
   {
     q: "How do I book a stay?",

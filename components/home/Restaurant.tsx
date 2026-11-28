@@ -10,9 +10,9 @@ import SectionCurve from "@/components/ui/SectionCurve";
 import { photo } from "@/lib/photos";
 
 const timings = [
-  { k: "Breakfast", v: "TODO: timings" },
-  { k: "Lunch", v: "TODO: timings" },
-  { k: "Dinner", v: "TODO: timings" },
+  { k: "Breakfast", v: "7:30 – 10:30" },
+  { k: "Lunch", v: "12:00 – 15:00" },
+  { k: "Dinner", v: "19:00 – 22:30" },
 ];
 
 export default function Restaurant() {
@@ -87,6 +87,9 @@ export default function Restaurant() {
                 </div>
               ))}
             </dl>
+            <p className="mt-3 text-[0.72rem] leading-[1.6] text-ink/55">
+              Indicative hours — exact service times are confirmed on arrival.
+            </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-5" data-reveal="zoom">
               <Link href="/dining" className="btn btn-ghost">

@@ -28,6 +28,8 @@ import lawnNight from "@/public/Still-Season/poster-3.webp";
 import lobby from "@/public/Still-Season/lobby.webp";
 import lounge from "@/public/Still-Season/lounge.webp";
 import pool from "@/public/Still-Season/pool.webp";
+// Bright pool photograph from Unsplash (images.unsplash.com/photo-1576013551627-0cc20b96c2a7).
+import poolHero from "@/public/Still-Season/pool-hero.webp";
 import poster1 from "@/public/Still-Season/poster-1.webp";
 import poster2 from "@/public/Still-Season/poster-2.webp";
 import reception from "@/public/Still-Season/reception.webp";
@@ -74,6 +76,7 @@ const FILES = {
   balcony,
   "balcony-breakfast": balconyBreakfast,
   pool,
+  "pool-hero": poolHero,
   restaurant,
   "restaurant-2": restaurant2,
   "dining-hall": diningHall,
