@@ -197,7 +197,7 @@ export default function SiteNav() {
             </div>
 
             <div className="shell flex min-h-0 flex-1 flex-col overflow-y-auto">
-              <div className="flex min-h-full flex-col justify-center py-8">
+              <div className="flex min-h-full flex-col justify-start pb-8 pt-[clamp(2rem,8vh,4.5rem)]">
                 <nav aria-label="Mobile" className="flex flex-col">
                   {mobileNav.map((item, i) => (
                     <div key={item.href} className="overflow-hidden border-b border-line-light">
@@ -213,9 +213,9 @@ export default function SiteNav() {
                         <Link
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="group flex items-baseline justify-between py-[clamp(0.45rem,1.5vw,0.8rem)]"
+                          className="group flex items-baseline justify-between py-[clamp(0.7rem,2vw,1.1rem)]"
                         >
-                          <span className="font-display text-[clamp(1.7rem,5.5vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] transition-colors group-hover:text-sand">
+                          <span className="font-display text-[clamp(2.2rem,7vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] transition-colors group-hover:text-sand">
                             {item.label}
                           </span>
                           <span className="tabular text-[10px] font-semibold tracking-[0.2em] text-paper/65">
@@ -228,7 +228,7 @@ export default function SiteNav() {
                 </nav>
 
                 <motion.div
-                  className="mt-8 flex flex-wrap items-end justify-between gap-6"
+                  className="mt-10 flex flex-wrap items-end justify-between gap-6"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.7, duration: 0.6 }}
