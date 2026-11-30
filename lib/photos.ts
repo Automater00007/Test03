@@ -28,8 +28,6 @@ import lawnNight from "@/public/Still-Season/poster-3.webp";
 import lobby from "@/public/Still-Season/lobby.webp";
 import lounge from "@/public/Still-Season/lounge.webp";
 import pool from "@/public/Still-Season/pool.webp";
-// Bright pool photograph from Unsplash (images.unsplash.com/photo-1576013551627-0cc20b96c2a7).
-import poolHero from "@/public/Still-Season/pool-hero.webp";
 import poster1 from "@/public/Still-Season/poster-1.webp";
 import poster2 from "@/public/Still-Season/poster-2.webp";
 import reception from "@/public/Still-Season/reception.webp";
@@ -51,6 +49,7 @@ import greenRoom2 from "@/public/Still-Season/green-room-2.webp";
 import breakfast from "@/public/Still-Season/breakfast.webp";
 import diningHall from "@/public/Still-Season/dining-hall.webp";
 import diningRoom from "@/public/Still-Season/dining-room.webp";
+import diningWindow from "@/public/Still-Season/dining-window.webp";
 import room31 from "@/public/Still-Season/room-31.webp";
 import room32 from "@/public/Still-Season/room-32.webp";
 import room34 from "@/public/Still-Season/room-34.webp";
@@ -76,11 +75,11 @@ const FILES = {
   balcony,
   "balcony-breakfast": balconyBreakfast,
   pool,
-  "pool-hero": poolHero,
   restaurant,
   "restaurant-2": restaurant2,
   "dining-hall": diningHall,
   "dining-room": diningRoom,
+  "dining-window": diningWindow,
   breakfast,
   bathroom,
   "bathroom-2": bathroom2,

@@ -22,11 +22,10 @@ export const metadata: Metadata = {
   }),
 };
 
-// Indicative meal service only — the hotel has not published exact hours.
 const timings = [
-  { meal: "Breakfast", time: "7:30 – 10:30" },
-  { meal: "Lunch", time: "12:00 – 15:00" },
-  { meal: "Dinner", time: "19:00 – 22:30" },
+  { meal: "Breakfast", time: "TODO: timings" },
+  { meal: "Lunch", time: "TODO: timings" },
+  { meal: "Dinner", time: "TODO: timings" },
 ];
 
 export default function DiningPage() {
@@ -47,7 +46,7 @@ export default function DiningPage() {
             Aura, and the art of <em>dining slowly.</em>
           </>
         }
-        intro="Aura Restaurant & Cafe serves local and international dishes in a setting made for unhurried meals. The Library Bar is there for a quieter evening."
+        intro="Local and international dishes at Aura Restaurant, plus the Library Bar for a quiet evening."
       />
 
       <section className="relative bg-paper py-16 md:py-24" aria-labelledby="dining-details">
@@ -80,9 +79,6 @@ export default function DiningPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[0.78rem] leading-[1.7] text-ink/60">
-                Indicative service times. The kitchen confirms exact hours on arrival.
-              </p>
             </div>
 
             <div className="md:col-span-6 md:col-start-7">
@@ -91,17 +87,15 @@ export default function DiningPage() {
                 <span className="eyebrow text-crimson">The cooking</span>
               </div>
               <p className="mt-6 max-w-[46ch] text-[1rem] leading-[1.75] text-ink/75" data-reveal="fade">
-                Aura Restaurant & Cafe focuses on freshly prepared, locally
-                sourced dishes alongside familiar international favourites.
-                Reservations are recommended, especially in peak season.
+                Fresh local dishes and familiar favourites. Reservations are
+                recommended.
               </p>
               <p
                 className="mt-5 max-w-[44ch] text-[0.92rem] leading-[1.7] text-ink/75"
                 data-reveal="fade"
                 style={{ ["--reveal-delay" as string]: "120ms" }}
               >
-                The Scholar's Retreat — a literary lounge — is opening soon
-                alongside the Library Cafe. Ask the team what is on when you stay.
+                The Library Bar is there for a quieter evening.
               </p>
               <div className="mt-9 flex flex-wrap gap-4" data-reveal="fade">
                 <Link href="/contact" className="btn">
@@ -124,8 +118,8 @@ export default function DiningPage() {
       <section className="relative isolate bg-paper-2 py-14 md:py-20" aria-label="The dining room">
         <SectionCurve tone="paper" variant={2} />
         <div className="shell">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {["restaurant", "restaurant-2", "breakfast"].map((name, i) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {["dining-hall", "dining-room", "dining-window", "breakfast"].map((name, i) => (
               <figure
                 key={name}
                 className="relative aspect-[4/5] overflow-hidden rounded-xl bg-paper sm:aspect-[4/3]"
@@ -134,8 +128,8 @@ export default function DiningPage() {
               >
                 <Image
                   src={photo(name as Parameters<typeof photo>[0])}
-                  alt={`The ${name} at Still Season`}
-                  title={`The ${name} at Still Season`}
+                  alt="Dining at Still Season by Defoy"
+                  title="Dining at Still Season by Defoy"
                   width={1600}
                   height={900}
                   sizes="(min-width: 768px) 33vw, 100vw"
@@ -151,8 +145,8 @@ export default function DiningPage() {
         eyebrow="At the table"
         title="Aura, and a quieter bar"
         paragraphs={[
-          "Aura Restaurant & Cafe is the house restaurant at Still Season by Defoy. The menu moves between local Kashmiri dishes and international favourites, built around what is fresh and prepared with care rather than speed. It is a place for a long breakfast before a drive to Betaab Valley, or dinner when the valley has gone quiet.",
-          "For a lighter evening, the Library Bar offers a quieter alternative — a drink and a book rather than a full sit-down dinner. The Scholar's Retreat literary lounge is opening soon. Reservations and dietary requirements are best shared with the team when you book.",
+          "Aura is the house restaurant. Kashmiri dishes and international favourites, cooked with care and served without hurry.",
+          "The Library Bar is there for a lighter evening. Vegetarian options are available on request.",
         ]}
       />
     </>

@@ -80,10 +80,10 @@ export default function GalleryPage() {
         eyebrow="In frames"
         title="Reading the property in pictures"
         paragraphs={[
-          "These photographs are a record of the house rather than a catalogue — warm rooms, quiet balconies, the dining room and the light outside. Nothing here is staged for a crowd.",
-          "Light does most of the work. In the early morning the facade is soft and the pines are still; by late afternoon the valley turns gold and the balconies pick up the colour. In winter the same frames go quiet and monochrome. Come back to this page at different hours and you will see a different property each time.",
-          "The rooms are shown as they are used — king bed, balcony, a chair by the window. The restaurant and lounge appear too, because much of a stay here happens in those shared spaces. If you want a photograph of a particular corner, ask us when you book and we will take one for you.",
-          "Photographs only get you halfway. The sound of water at the front of the property, the smell of kahwa in the morning and the cool air on the balcony are the parts that do not travel well through a screen.",
+          "Rooms, balconies, dining and the light outside — photographed as they are.",
+          "The light changes through the day, from soft morning to golden afternoon.",
+          "Rooms, restaurant and lounge, shown as they are used.",
+          "Some things do not fit in a photograph — the kahwa, the cool balcony air, the quiet.",
         ]}
       />
     </>

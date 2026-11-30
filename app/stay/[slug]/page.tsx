@@ -248,8 +248,8 @@ export default async function RoomPage({
         title="Room for a slow morning"
         paragraphs={[
           room.long,
-          `Best for ${room.bestFor.toLowerCase()}. ${room.count} in this category. Bed types and inclusions are confirmed with your booking.`,
-          "Check-in is from 2:00 PM and check-out by 12:00 noon. Payment and cancellation terms are confirmed at the time of reservation.",
+          `Best for ${room.bestFor.toLowerCase()}. ${room.count} in this category. TODO: confirm exact bed types, occupancy, room sizes and inclusions with the hotel.`,
+          "TODO: confirm check-in, check-out and payment terms before publication.",
         ]}
       />
 

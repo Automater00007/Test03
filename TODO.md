@@ -85,16 +85,15 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 14.8 Verify: tsc + build, browser screenshots at several scroll phases, zero console errors.
 - [x] 14.9 Applied the same physical basin, natural water shader, lighting, tiling, interaction and adaptive quality to the dedicated `/swimming-pool` live canvas.
 
-## Round 8 — content, clarity and reliability
-- [x] 15.1 Rework the homepage Stay/rooms section so it breathes: simpler room switcher, fewer stacked CTAs, generous spacing, no horizontal tab congestion.
-- [x] 15.2 Replace the contact page room radio grid with a proper dropdown (`<select>`), keeping URL-fragment preselection and API payload.
-- [x] 15.3 Remove Three.js/WebGL from the homepage pool section; replace it with a premium typographic section with a ready slot for the client's 8–9 second film.
-- [x] 15.4 Remove the WebGL water layer from `/swimming-pool` (Scene 2 uses the still image), and remove the now-unused Three.js files and dependency.
-- [x] 15.5 Reproduce and fix the error when navigating to individual pages from the homepage, especially `/swimming-pool`.
-- [x] 15.6 Remove pool timings and remaining pool TODO copy.
-- [x] 15.7 Verify the location sketch facts (airport distance/time, altitude, destinations) against online sources.
-- [x] 15.8 Replace the `/swimming-pool` hero image with a strong, visible pool photograph (Unsplash source) and improve legibility.
-- [x] 15.9 Replace dining `TODO: timings` with sourced or clearly-indicative meal hours on the dining page and homepage.
-- [x] 15.10 Verify: tsc, build (37 pages), browser check of every affected route, zero console errors.
-- [x] 15.11 Report any information that still needs confirmation from the hotel (see HANDOVER.md).
-- [x] 15.12 Wire the supplied `public/hero.MP4` into the homepage hero as a muted, looping background with a still-image first frame and reduced-motion fallback.
+## Round 8 — content and image corrections
+- [x] 15.1 Room images: review the supplied photo set and correct room/gallery assignments; leave a clear note for the additional images to come.
+- [x] 15.2 Dining images: use the actual dining photographs from the supplied set.
+- [x] 15.3 Location settings: correct drive time and make location copy consistent.
+- [x] 15.4 Replace every "2.5 to 3 hours" with "1.5 to 2 hours".
+- [x] 15.5 Simplify swimming pool page copy.
+- [x] 15.6 Simplify verbose copy across the website.
+- [x] 15.7 Swimming pool hero: simple full-bleed image + heading + short line only.
+- [x] 15.8 Delete the pool page "Good to know" details section.
+- [x] 15.9 Replace the "Poolside · Still Season" atmosphere section with a simple 3–4 image gallery; delete the bottom "Poolside" editorial section.
+- [x] 15.10 Delete the blog "The journal / Notes from the property" section and the location "The road in / Where the valley opens up" section.
+- [x] 15.11 Verify build and browser checks; update tracking.

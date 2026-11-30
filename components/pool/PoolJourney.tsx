@@ -95,7 +95,7 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
             { clipPath: "inset(0% 0% 0% 0%)", scale: 1, rotateX: 0, transformPerspective: 1200, duration: 0.72 },
             0,
           )
-          .fromTo(reflection, { opacity: 0, y: 12 }, { opacity: 0.16, y: 0, duration: 0.42 }, 0.48)
+          .fromTo(reflection, { opacity: 0, y: 12 }, { opacity: 0.45, y: 0, duration: 0.42 }, 0.48)
           .fromTo(line, { yPercent: 110 }, { yPercent: 0, duration: 0.34, ease: "power2.out" }, 0.5)
           .to(image, { scale: 1.07, yPercent: -2, duration: 0.28 }, 0.72);
 
@@ -138,14 +138,13 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
       // perspective, each one uncovering the next.
       if (atmosphere) {
         const images = Array.from(atmosphere.querySelectorAll<HTMLElement>("[data-atmo-img]"));
-        const caption = find('[data-atmo-caption]');
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: atmosphere,
             start: "top top",
-            end: "+=1500",
+            end: "+=800",
             pin: true,
             pinSpacing: true,
             scrub: 1,
@@ -153,22 +152,16 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
           },
         });
 
-        if (images[0]) {
-          tl.fromTo(images[0], { scale: 1, z: 0 }, { scale: 1.22, z: 160, opacity: 0.35, duration: 0.55 }, 0);
-        }
-        if (images[1]) {
-          tl.fromTo(images[1],
-            { clipPath: "inset(100% 0% 0% 0%)", scale: 1.16, z: -180 },
-            { clipPath: "inset(0% 0% 0% 0%)", scale: 1, z: 0, duration: 0.5 }, 0.32);
-        }
-        if (images[2]) {
-          tl.fromTo(images[2],
-            { clipPath: "inset(100% 0% 0% 0%)", scale: 1.16, z: -180 },
-            { clipPath: "inset(0% 0% 0% 0%)", scale: 1, z: 0, duration: 0.5 }, 0.68);
-        }
-        if (caption) {
-          tl.fromTo(caption, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0.72);
-        }
+        // A restrained staggered reveal — the photographs stay still and
+        // legible rather than moving forward in perspective.
+        images.forEach((image, i) => {
+          tl.fromTo(
+            image,
+            { clipPath: "inset(100% 0% 0% 0%)", y: 28 },
+            { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.5 },
+            i * 0.14,
+          );
+        });
       }
     }, root);
 
