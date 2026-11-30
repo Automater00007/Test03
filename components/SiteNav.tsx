@@ -196,9 +196,10 @@ export default function SiteNav() {
               </button>
             </div>
 
-            <div className="shell flex flex-1 flex-col justify-center pb-10">
-              <nav aria-label="Mobile" className="flex flex-col">
-                {mobileNav.map((item, i) => (
+            <div className="shell flex min-h-0 flex-1 flex-col overflow-y-auto">
+              <div className="flex min-h-full flex-col justify-center py-8">
+                <nav aria-label="Mobile" className="flex flex-col">
+                  {mobileNav.map((item, i) => (
                     <div key={item.href} className="overflow-hidden border-b border-line-light">
                       <motion.div
                         initial={{ y: "110%" }}
@@ -212,9 +213,9 @@ export default function SiteNav() {
                         <Link
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="group flex items-baseline justify-between py-[clamp(0.7rem,2vw,1.1rem)]"
+                          className="group flex items-baseline justify-between py-[clamp(0.45rem,1.5vw,0.8rem)]"
                         >
-                          <span className="font-display text-[clamp(2.2rem,7vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] transition-colors group-hover:text-sand">
+                          <span className="font-display text-[clamp(1.7rem,5.5vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] transition-colors group-hover:text-sand">
                             {item.label}
                           </span>
                           <span className="tabular text-[10px] font-semibold tracking-[0.2em] text-paper/65">
@@ -224,31 +225,32 @@ export default function SiteNav() {
                       </motion.div>
                     </div>
                   ))}
-              </nav>
+                </nav>
 
-              <motion.div
-                className="mt-10 flex flex-wrap items-end justify-between gap-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7, duration: 0.6 }}
-              >
-                <div className="eyebrow leading-[1.9] text-paper/65">
-                  Laddi · Pahalgam · Jammu &amp; Kashmir
-                  <br />
-                  {site.coordsDisplay}
-                </div>
-                <div className="text-right">
-                  <a
-                    href={`https://wa.me/${site.whatsapp}`}
-                    className="link-line font-display text-xl font-semibold text-paper"
-                  >
-                    {site.phone}
-                  </a>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/65">
-                    Direct booking
-                  </p>
-                </div>
-              </motion.div>
+                <motion.div
+                  className="mt-8 flex flex-wrap items-end justify-between gap-6"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.7, duration: 0.6 }}
+                >
+                  <div className="eyebrow leading-[1.9] text-paper/65">
+                    Laddi · Pahalgam · Jammu &amp; Kashmir
+                    <br />
+                    {site.coordsDisplay}
+                  </div>
+                  <div className="text-right">
+                    <a
+                      href={`https://wa.me/${site.whatsapp}`}
+                      className="link-line font-display text-xl font-semibold text-paper"
+                    >
+                      {site.phone}
+                    </a>
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/65">
+                      Direct booking
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         )}
