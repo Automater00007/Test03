@@ -22,7 +22,7 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (reduce || !desktop) return;
+    if (reduce) return;
 
     const find = (selector: string) => root.querySelector<HTMLElement>(selector);
     const arrival = find('[data-scene="arrival"]');
@@ -33,9 +33,9 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
     let ripple: gsap.core.Tween | null = null;
 
     const ctx = gsap.context(() => {
-      // Scene 1 — the arrival: the hero holds, the photograph pushes in with
-      // a touch of perspective, and the headline lifts away.
-      if (arrival) {
+      // Scene 1 — the arrival: pinned push-in on desktop only. The mobile hero
+      // is already composed correctly and stays still.
+      if (arrival && desktop) {
         gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -82,12 +82,12 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: water,
-            start: "top top",
-            end: "+=1400",
-            pin: true,
-            pinSpacing: true,
+            start: desktop ? "top top" : "top 78%",
+            end: desktop ? "+=1400" : "+=600",
+            pin: desktop,
+            pinSpacing: desktop,
             scrub: 1,
-            anticipatePin: 1,
+            anticipatePin: desktop ? 1 : 0,
           },
         })
           .fromTo(image,
@@ -99,14 +99,16 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
           .fromTo(line, { yPercent: 110 }, { yPercent: 0, duration: 0.34, ease: "power2.out" }, 0.5)
           .to(image, { scale: 1.07, yPercent: -2, duration: 0.28 }, 0.72);
 
-        ripple = gsap.to(reflection, {
-          y: -8,
-          scaleY: 1.025,
-          duration: 2.4,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
+        if (desktop) {
+          ripple = gsap.to(reflection, {
+            y: -8,
+            scaleY: 1.025,
+            duration: 2.4,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+        }
       }
 
       // Scene 3 — the details: copy and photography arrive from opposite
@@ -143,10 +145,9 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: atmosphere,
-            // Begin only once the gallery is properly in view; no pin, so the
-            // photographs do not start revealing while the section approaches.
-            start: "top 75%",
-            end: "+=700",
+            // Begin as the gallery enters the viewport on every screen size.
+            start: desktop ? "top 75%" : "top 85%",
+            end: desktop ? "+=700" : "+=500",
             scrub: 1,
           },
         });

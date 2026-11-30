@@ -12,6 +12,7 @@ export default function PageHeader({
   image,
   imageAlt,
   fullViewport = false,
+  introUnderTitle = false,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -25,6 +26,8 @@ export default function PageHeader({
 
   /** Stretch the image header to the full viewport (Dining). */
   fullViewport?: boolean;
+  /** Place the intro directly beneath the title instead of in the right column. */
+  introUnderTitle?: boolean;
 }) {
   if (image) {
     return (
@@ -65,9 +68,18 @@ export default function PageHeader({
               >
                 {title}
               </h1>
+              {introUnderTitle && intro ? (
+                <p
+                  className="mt-7 max-w-[52ch] text-[0.98rem] leading-[1.75] text-ivory/80"
+                  data-reveal="fade"
+                  style={{ ["--reveal-delay" as string]: "120ms" }}
+                >
+                  {intro}
+                </p>
+              ) : null}
             </div>
             <div className="flex flex-col justify-end gap-6 md:col-span-4">
-              {intro ? (
+              {!introUnderTitle && intro ? (
                 <p
                   className="max-w-md text-[0.98rem] leading-[1.75] text-ivory/80"
                   data-reveal="fade"
@@ -108,9 +120,14 @@ export default function PageHeader({
             >
               {title}
             </h1>
+            {introUnderTitle && intro ? (
+              <p className="body-copy mt-7 max-w-[52ch]" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
+                {intro}
+              </p>
+            ) : null}
           </div>
           <div className="flex flex-col justify-end gap-6 md:col-span-4">
-            {intro ? (
+            {!introUnderTitle && intro ? (
               <p className="body-copy max-w-md" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
                 {intro}
               </p>

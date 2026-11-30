@@ -41,13 +41,13 @@ export default function DiningPage() {
       <PageHeader
         image={photo("restaurant")}
         fullViewport
-        eyebrow="Dining · The house kitchen"
+        eyebrow="Dining · Aura Restaurant & Cafe"
         title={
           <>
-            Aura, and the art of <em>dining slowly.</em>
+            Aura Restaurant <em>& Cafe.</em>
           </>
         }
-        intro="Local and international dishes at Aura Restaurant, plus the Library Bar for a quiet evening."
+        intro="Aura Restaurant & Cafe serves Kashmiri and international cuisine in a calm dining room. The Library Bar offers a quieter setting for an evening drink."
       />
 
       <section className="relative bg-paper py-16 md:py-24" aria-labelledby="dining-details">
@@ -56,14 +56,14 @@ export default function DiningPage() {
             <div className="md:col-span-5">
               <div className="flex items-center gap-3" data-reveal="fade">
                 <span className="block h-px w-10 bg-crimson" />
-                <span className="eyebrow text-crimson">Timings</span>
+                <span className="eyebrow text-crimson">Service hours</span>
               </div>
               <h2
                 id="dining-details"
                 className="mt-5 text-[clamp(1.9rem,3.2vw,3.2rem)] font-bold leading-[1] tracking-[-0.04em]"
                 data-reveal="zoom"
               >
-                Good food, <em className="text-clay">at your pace.</em>
+                Meal <em className="text-clay">service.</em>
               </h2>
               <ul className="mt-8 divide-y divide-line border-y border-line">
                 {timings.map((t, i) => (
@@ -91,19 +91,21 @@ export default function DiningPage() {
                 <span className="eyebrow text-crimson">The cooking</span>
               </div>
               <p className="mt-6 max-w-[46ch] text-[1rem] leading-[1.75] text-ink/75" data-reveal="fade">
-                Fresh local dishes and familiar favourites. Reservations are
-                recommended.
+                The restaurant serves Kashmiri and international dishes,
+                prepared to order. Reservations are recommended, particularly
+                during peak season.
               </p>
               <p
                 className="mt-5 max-w-[44ch] text-[0.92rem] leading-[1.7] text-ink/75"
                 data-reveal="fade"
                 style={{ ["--reveal-delay" as string]: "120ms" }}
               >
-                The Library Bar is there for a quieter evening.
+                The Library Bar offers a quieter setting for evening drinks and
+                conversation.
               </p>
               <div className="mt-9 flex flex-wrap gap-4" data-reveal="fade">
                 <Link href="/contact" className="btn">
-                  Reserve a room
+                  Enquire about dining
                 </Link>
                 <a
                   href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Still Season, I would like to ask about dining.")}`}
@@ -147,10 +149,10 @@ export default function DiningPage() {
 
       <EditorialNote
         eyebrow="At the table"
-        title="Aura, and a quieter bar"
+        title="Aura Restaurant & the Library Bar"
         paragraphs={[
-          "Aura is the house restaurant. Kashmiri dishes and international favourites, cooked with care and served without hurry.",
-          "The Library Bar is there for a lighter evening. Vegetarian options are available on request.",
+          "Aura Restaurant & Cafe is the hotel's dining room. The menu brings together Kashmiri dishes and international favourites, prepared with attention to season and served in a calm setting.",
+          "The Library Bar is available for guests seeking a quieter evening. Dietary preferences can be shared with the team in advance.",
         ]}
       />
     </>

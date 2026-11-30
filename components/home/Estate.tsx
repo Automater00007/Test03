@@ -39,8 +39,8 @@ const shots = [exterior, balcony, facade, pool, restaurant, lounge];
 const CARDS = [
   {
     src: shots[0].src,
-    alt: shots[0].alt,
-    label: "The house",
+    alt: "The front of Still Season, seen from the drive",
+    label: "From the drive",
     left: "0%",
     top: "2%",
     width: "48%",
@@ -52,8 +52,8 @@ const CARDS = [
   },
   {
     src: shots[1].src,
-    alt: shots[1].alt,
-    label: "From the balcony",
+    alt: "The balcony at Still Season, facing the Pahalgam valley",
+    label: "The balcony",
     left: "52%",
     top: "2%",
     width: "48%",
@@ -65,8 +65,8 @@ const CARDS = [
   },
   {
     src: shots[2].src,
-    alt: shots[2].alt,
-    label: "In winter",
+    alt: "The house at Still Season under snow in winter",
+    label: "Under snow",
     left: "0%",
     top: "35%",
     width: "48%",
@@ -78,8 +78,8 @@ const CARDS = [
   },
   {
     src: shots[3].src,
-    alt: shots[3].alt,
-    label: "By the pool",
+    alt: "The swimming pool and timber deck at Still Season",
+    label: "The pool",
     left: "52%",
     top: "35%",
     width: "48%",
@@ -91,8 +91,8 @@ const CARDS = [
   },
   {
     src: shots[4].src,
-    alt: shots[4].alt,
-    label: "The dining room",
+    alt: "Aura Restaurant, the hotel dining room at Still Season",
+    label: "Aura Restaurant",
     left: "0%",
     top: "68%",
     width: "48%",
@@ -104,7 +104,7 @@ const CARDS = [
   },
   {
     src: shots[5].src,
-    alt: shots[5].alt,
+    alt: "The lounge at Still Season, with timber panelling and deep sofas",
     label: "The lounge",
     left: "52%",
     top: "68%",

@@ -41,6 +41,7 @@ export const nav = [
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },
   { label: "Blog", href: "/post" },
+  { label: "Contact", href: "/contact" },
 ];
 
 import { photo } from "@/lib/photos";
@@ -80,8 +81,20 @@ export type Room = {
   bestFor: string;
 };
 
-/** 25 rooms across six categories. Room-level details marked TODO in
- *  HANDOVER.md are pending confirmation; others come from the official site. */
+/**
+ * 25 rooms across six categories (category counts come from the client brief).
+ *
+ * Official source checked 30 Nov 2026: https://stillseason.defoy.in/rooms-and-suites
+ * It publishes only three room types: Superior – Mountain View (40 m², king
+ * 76 × 80 in, elegant living area, expansive windows, fast Wi-Fi, flat-screen
+ * TV, premium sound system, well-stocked minibar, soaking tub, designer
+ * toiletries); Premium Room with Balcony (king 72 × 78 in, reading nook,
+ * high-speed Wi-Fi, smart TV, minibar, en-suite bathroom, premium toiletries);
+ * and Executive – Valley View (30 m², king 76 × 80 in, separate seating area,
+ * work desk, premium balcony, Wi-Fi, smart TV, espresso machine, rain shower,
+ * exclusive bath products). Only those published facts are used below. The
+ * other categories do not claim unconfirmed sizes, beds or features.
+ */
 export const rooms: Room[] = [
   {
     slug: "superior-room",
@@ -97,7 +110,6 @@ export const rooms: Room[] = [
       shot("suite-king-2"),
       shot("suite-king-3"),
       shot("room-31"),
-      shot("room-detail"),
     ],
     amenities: [
       "Mountain view",
@@ -125,7 +137,6 @@ export const rooms: Room[] = [
       shot("suite-king-1"),
       shot("balcony"),
       shot("suite-king-7"),
-      shot("suite-king-4"),
     ],
     amenities: [
       "Private balcony",
@@ -153,17 +164,11 @@ export const rooms: Room[] = [
       shot("presidential-suite"),
       shot("suite-king-5"),
       shot("lounge"),
-      shot("room-32"),
     ],
     amenities: [
-      "Separate seating area",
-      "Work desk",
-      "King bed",
       "High-speed Wi-Fi",
       "Smart TV",
-      "Espresso machine",
-      "Rain shower",
-      "Exclusive bath products",
+      "Details on request",
     ],
     bestFor: "Longer stays and unhurried evenings",
   },
@@ -181,7 +186,6 @@ export const rooms: Room[] = [
       shot("presidential-room"),
       shot("balcony"),
       shot("suite-king-6"),
-      shot("room-34"),
     ],
     amenities: [
       "Premium balcony with valley view",
@@ -209,7 +213,6 @@ export const rooms: Room[] = [
       shot("family-room"),
       shot("room-31"),
       shot("room-32"),
-      shot("room-34"),
     ],
     amenities: [
       "Family room",
@@ -233,7 +236,6 @@ export const rooms: Room[] = [
       shot("green-room"),
       shot("green-room-2"),
       shot("room-40"),
-      shot("suite-king-5"),
     ],
     amenities: [
       "Presidential category",

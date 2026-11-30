@@ -120,3 +120,14 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 17.5 Room details: keep only officially confirmed facts (official rooms page); remove unverified specifics from the other categories and record what is client-brief only.
 - [x] 17.6 Pool gallery: start the reveal later, when the gallery is actually entering the viewport.
 - [x] 17.7 Verify: tsc, build, browser check, zero console errors.
+
+## Round 11 — navigation parity, verified details and mobile motion
+- [x] 18.1 Match the "Reserve directly" button placement/style to Twin Tower and Jade River; replace it with a Contact link in the mobile hamburger menu.
+- [x] 18.2 Fix the placement of the boutique-hotel line on the hotel page.
+- [x] 18.3 Find and remove the duplicate "Dining" label.
+- [x] 18.4 Re-verify all room amenities against official sources; correct anything unconfirmed.
+- [x] 18.5 Trim each individual room gallery to exactly three images.
+- [x] 18.6 Add the pool page's "A different pace" and gallery reveal animations on mobile (hero is already fine).
+- [x] 18.7 Rewrite dining page copy in a professional tone, less narrowly focused on "local".
+- [x] 18.8 Fix gallery alignment where mixed image sizes cause uneven layout.
+- [x] 18.9 Verify: tsc, build, browser check, zero console errors.

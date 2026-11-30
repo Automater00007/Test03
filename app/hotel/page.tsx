@@ -37,7 +37,7 @@ const amenities = [
 const numbers = [
   { value: 25, suffix: "", k: "Rooms", note: "six categories" },
   { value: 6, suffix: "", k: "Categories", note: "Superior to Presidential" },
-  { value: 2, suffix: "", k: "Dining", note: "Aura and the library bar" },
+  { value: 1, suffix: "", k: "Dining", note: "Aura Restaurant & Cafe" },
   { value: 2130, suffix: " m", k: "Altitude", note: "Pahalgam valley" },
 ];
 
@@ -59,6 +59,7 @@ export default function HotelPage() {
           </>
         }
         intro="A boutique hotel in Laddi, Pahalgam — heritage character, carefully curated art, and hospitality that remembers your name."
+        introUnderTitle
       />
 
       <section className="relative overflow-hidden bg-paper py-16 md:py-24" aria-labelledby="story-heading">

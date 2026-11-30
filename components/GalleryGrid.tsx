@@ -36,7 +36,7 @@ export default function GalleryGrid() {
 
   return (
     <>
-      <div className="columns-2 gap-3 sm:columns-2 sm:gap-4 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {gallery.map((item, i) => (
           <button
             key={item.src.src + i}
@@ -47,15 +47,7 @@ export default function GalleryGrid() {
             style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}
             aria-label={`Open image: ${item.alt}`}
           >
-            <div
-              className={`relative w-full ${
-                item.span === "wide"
-                  ? "aspect-[4/3]"
-                  : item.span === "tall"
-                    ? "aspect-[2/3]"
-                    : "aspect-[2/3]"
-              }`}
-            >
+            <div className="relative aspect-[4/5] w-full">
               <Image
                 src={item.src}
                 alt={item.alt}

@@ -238,14 +238,6 @@ export default function SiteNav() {
                   {site.coordsDisplay}
                 </div>
                 <div className="text-right">
-                  <Link
-                    href="/contact"
-                    onClick={() => setOpen(false)}
-                    className="btn mb-4 border-paper/40 bg-paper text-deep hover:bg-sand"
-                  >
-                    Reserve directly
-                    <Arrow />
-                  </Link>
                   <a
                     href={`https://wa.me/${site.whatsapp}`}
                     className="link-line font-display text-xl font-semibold text-paper"

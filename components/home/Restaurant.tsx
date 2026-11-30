@@ -71,7 +71,7 @@ export default function Restaurant() {
               className="mt-6 text-[clamp(2.1rem,3.5vw,3.5rem)] font-bold leading-[0.98] tracking-[-0.04em]"
             />
             <p className="body-copy mt-8 max-w-md" data-reveal>
-              Local dishes and familiar favourites at Aura. Reservations recommended.
+              Kashmiri and international cuisine at Aura. Reservations recommended.
             </p>
 
             <dl className="mt-10 border-t border-line">
