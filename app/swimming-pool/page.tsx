@@ -132,8 +132,6 @@ export default function SwimmingPoolPage() {
                   key={i}
                   data-atmo-img
                   className="relative aspect-[4/5] overflow-hidden rounded-xl bg-paper-2 md:aspect-[3/4]"
-                  data-reveal="mask"
-                  style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
                 >
                   <Image
                     src={image.src}

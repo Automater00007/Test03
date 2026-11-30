@@ -87,7 +87,7 @@ export default function HotelPage() {
                 data-reveal="fade"
                 style={{ ["--reveal-delay" as string]: "120ms" }}
               >
-                Twenty-five rooms across six categories, from Superior to the Presidential Room with a jacuzzi.
+                Twenty-five rooms across six categories, from Superior to the Presidential Room.
               </p>
             </div>
           </div>

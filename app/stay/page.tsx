@@ -10,12 +10,12 @@ import { socialMeta } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Rooms & Suites",
   description:
-    "25 rooms across six categories at Still Season — from Superior Rooms to the Presidential Room with a jacuzzi.",
+    "25 rooms across six categories at Still Season — from Superior Rooms to the Presidential Room.",
   alternates: { canonical: "/stay" },
   ...socialMeta({
     title: "Rooms & Suites — Still Season",
     description:
-      "25 rooms across six categories, from a Superior Room to the Presidential Room with a jacuzzi. Enquire directly.",
+      "25 rooms across six categories, from a Superior Room to the Presidential Room. Enquire directly.",
     path: "/stay",
   }),
 };
@@ -38,7 +38,7 @@ export default function StayPage() {
             Six ways to <em className="mark-sage">stay.</em>
           </>
         }
-        intro="Seven Superior, eleven with balconies, three Executive Suites, two Executive Suites with balconies, one Family Room and one Presidential Room with a jacuzzi."
+        intro="Seven Superior, eleven Premium Rooms with balconies, three Executive Suites, two Executive Suites with balconies, one Family Room and one Presidential Room."
         aside={
           <div className="flex items-end justify-between border-t border-line pt-5">
             <div>

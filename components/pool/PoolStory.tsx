@@ -32,33 +32,32 @@ export default function PoolStory() {
         <div className="md:col-span-6">
           <div className="flex items-center gap-4">
             <span className="block h-px w-10 bg-sand" />
-            <span className="eyebrow text-sand">06 — The pool</span>
+            <span className="eyebrow text-sand">06 · The pool</span>
           </div>
 
           <h2
             id="pool-story-heading"
-            className="mt-9 text-[clamp(3rem,6.4vw,6.2rem)] font-bold leading-[0.9] tracking-[-0.055em]"
+            className="mt-9 text-[clamp(2.8rem,5.6vw,5.4rem)] font-bold leading-[0.96] tracking-[-0.05em]"
           >
-            Make a splash.
-            <span className="mt-3 block font-light text-sand">Then nothing.</span>
+            The pool,
+            <span className="mt-2 block font-light text-sand">in its own time.</span>
           </h2>
 
           <div className="mt-10 h-px w-24 bg-ivory/30" />
 
           <p className="body-copy mt-10 max-w-[42ch] text-ivory/75">
-            A few lengths, a long pause, and the rest of the afternoon left
-            open. Some days do not need a plan at all.
+            An open-air pool set among the pines, made for a few quiet lengths
+            and an unhurried afternoon in the sun.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-ivory/20 pt-8">
-            <span className="eyebrow text-ivory/60">Slow swims</span>
-            <span className="eyebrow text-ivory/60">Long afternoons</span>
-            <span className="eyebrow text-ivory/60">Nothing scheduled</span>
+            <span className="eyebrow text-ivory/60">Open-air pool</span>
+            <span className="eyebrow text-ivory/60">In-house guests</span>
           </div>
 
           <Link
             href="/swimming-pool"
-            className="btn mt-12 border-ivory/30 bg-ivory text-deep hover:bg-sand"
+            className="btn btn-ivory mt-12"
           >
             Explore the pool
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="arrow-static">
@@ -97,12 +96,12 @@ export default function PoolStory() {
             </div>
 
             <div className="pointer-events-none absolute inset-x-7 bottom-7 flex items-end justify-between gap-4">
-              <p className="font-display text-[1.4rem] leading-tight text-ivory">
-                The pool,
-                <span className="block font-light text-sand">in nine seconds.</span>
+              <p className="font-display text-[1.2rem] leading-tight text-ivory">
+                The pool at
+                <span className="block font-light text-sand">Still Season.</span>
               </p>
               <span className="tabular shrink-0 border border-ivory/40 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-ivory/80">
-                Film · 00:09
+                Laddi · Pahalgam
               </span>
             </div>
           </div>

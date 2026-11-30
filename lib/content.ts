@@ -91,7 +91,7 @@ export const rooms: Room[] = [
     description:
       "A mountain-facing room with a king bed, an elegant living area and wide windows that bring the Himalayas into the room.",
     long:
-      "A mountain-facing room with a king bed, a sitting area and wide windows. 40 m², with Wi-Fi, a minibar and a soaking tub.",
+      "A mountain-view room for two with a king bed (76 × 80 in), an elegant living area and expansive windows. Fast Wi-Fi, a large flat-screen TV, a premium sound system, a well-stocked minibar, a soaking tub and designer toiletries.",
     image: shot("suite-king-2"),
     gallery: [
       shot("suite-king-2"),
@@ -119,7 +119,7 @@ export const rooms: Room[] = [
     description:
       "A king bed, a separate seating area, a work desk and a private balcony facing the hills and the river below.",
     long:
-      "A king bed, a seating area and a private balcony looking over the hills. Wi-Fi, a smart TV, a minibar and premium toiletries.",
+      "A room for two with a king bed (72 × 78 in), a reading nook and a private balcony. High-speed Wi-Fi, a smart TV, a minibar, an en-suite bathroom and premium toiletries.",
     image: shot("suite-king-1"),
     gallery: [
       shot("suite-king-1"),
@@ -130,8 +130,7 @@ export const rooms: Room[] = [
     amenities: [
       "Private balcony",
       "King bed (72 × 78 in)",
-      "Separate seating area",
-      "Spacious work desk",
+      "Reading nook",
       "High-speed Wi-Fi",
       "Smart TV",
       "Minibar",
@@ -148,7 +147,7 @@ export const rooms: Room[] = [
     description:
       "More room to stretch out, with an elegant living area and the calm attention to detail the property is known for.",
     long:
-      "A larger room with an elegant living area and wide valley windows. Espresso machine, rain shower and exclusive bath products.",
+      "An executive room for two with a separate seating area and a work desk. Wi-Fi, a smart TV, an espresso machine, a rain shower and exclusive bath products. Exact size and view are confirmed with your booking.",
     image: shot("presidential-suite"),
     gallery: [
       shot("presidential-suite"),
@@ -157,9 +156,9 @@ export const rooms: Room[] = [
       shot("room-32"),
     ],
     amenities: [
-      "Elegant living area",
+      "Separate seating area",
+      "Work desk",
       "King bed",
-      "Expansive windows",
       "High-speed Wi-Fi",
       "Smart TV",
       "Espresso machine",
@@ -176,7 +175,7 @@ export const rooms: Room[] = [
     description:
       "The extra space of an Executive Suite, with a premium balcony and a valley view.",
     long:
-      "A 30 m² suite with a king bed, a private balcony and a valley view. Separate seating, a work desk, espresso machine and rain shower.",
+      "The Executive – Valley View is a 30 m² room for two with a king bed (76 × 80 in), a separate seating area, a work desk and a private balcony overlooking the valley. It has Wi-Fi, a smart TV, an espresso machine, a rain shower and exclusive bath products.",
     image: shot("presidential-room"),
     gallery: [
       shot("presidential-room"),
@@ -204,7 +203,7 @@ export const rooms: Room[] = [
     description:
       "Room for everyone, with a layout made for families travelling together.",
     long:
-      "A room for families, with two beds and space to unpack. Wi-Fi, room service and daily housekeeping.",
+      "A room for families travelling together. Bed configuration and occupancy are confirmed with your booking.",
     image: shot("family-room"),
     gallery: [
       shot("family-room"),
@@ -213,11 +212,10 @@ export const rooms: Room[] = [
       shot("room-34"),
     ],
     amenities: [
-      "Sleeps a family",
+      "Family room",
       "Wi-Fi",
-      "Room service",
       "Daily housekeeping",
-      "Breakfast available",
+      "Details on request",
     ],
     bestFor: "Families travelling together",
   },
@@ -227,9 +225,9 @@ export const rooms: Room[] = [
     short: "Presidential",
     count: "1 room",
     description:
-      "The finest room in the house, with a jacuzzi as its signature feature.",
+      "A special-occasion room. Details are confirmed with your booking.",
     long:
-      "The largest room at Still Season, with a jacuzzi and generous interiors. For a stay worth remembering.",
+      "The Presidential Room is reserved for a special stay. Exact size, bed type and facilities are confirmed with your booking.",
     image: shot("green-room"),
     gallery: [
       shot("green-room"),
@@ -238,12 +236,10 @@ export const rooms: Room[] = [
       shot("suite-king-5"),
     ],
     amenities: [
-      "Jacuzzi",
-      "Generous interiors",
+      "Presidential category",
       "Wi-Fi",
-      "Room service",
       "Daily housekeeping",
-      "Breakfast available",
+      "Details on request",
     ],
     bestFor: "Celebrations and special stays",
   },
@@ -292,7 +288,7 @@ export const posts = [
     slug: "six-ways-to-stay",
     title: "Six ways to stay",
     excerpt:
-      "From a Superior Room to the Presidential Room with a jacuzzi — a short guide to finding the right room at Still Season.",
+      "From a Superior Room to the Presidential Room — a short guide to finding the right room at Still Season.",
     date: "28 September 2025",
     read: "5 min",
     category: "Field guide",
@@ -302,7 +298,7 @@ export const posts = [
     body: [
       "Twenty-five rooms, six categories. It sounds like a lot of choice until you look at it a different way: each room exists for a particular kind of stay.",
       "Travelling light? A Superior Room gives you everything you need without anything you don't. Want the view from your own chair? The eleven Premium Rooms with Balcony are the ones people ask for by name.",
-      "For more space, the Executive Suites add a sitting area — and two of them add a balcony as well. Families have a room of their own, and the Presidential Room, with its jacuzzi, is there for the stays that call for something special.",
+      "For more space, the Executive Suites add a sitting area — and two of them add a balcony as well. Families have a room of their own, and the Presidential Room is there for the stays that call for something special.",
       "Tell us how you like to travel when you enquire. We will point you to the right room rather than the most expensive one.",
     ],
   },
@@ -353,7 +349,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How many rooms does Still Season have?",
-    a: "25 rooms across six categories: 7 Superior Rooms, 11 Premium Rooms with Balcony, 3 Executive Suites, 2 Executive Suites with Balcony, 1 Family Room and 1 Presidential Room with a jacuzzi.",
+    a: "25 rooms across six categories: 7 Superior Rooms, 11 Premium Rooms with Balcony, 3 Executive Suites, 2 Executive Suites with Balcony, 1 Family Room and 1 Presidential Room.",
   },
   {
     q: "What is included in a stay?",

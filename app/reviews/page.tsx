@@ -181,7 +181,7 @@ export default async function ReviewsPage() {
         title="Notes from Laddi, Pahalgam"
         paragraphs={[
           "Guest notes usually begin with the quiet. People write about coffee on the balcony before the valley wakes up, about the mountain and river-facing rooms, and about how little there is to do when nothing is scheduled. That is the point of the place.",
-          "The rooms come up often — especially the balconies and the Presidential Room with its jacuzzi. Guests mention the team by name more than once, which tells us the service here is personal rather than procedural.",
+          "The rooms come up often — especially the balconies and the Presidential Room. Guests mention the team by name more than once, which tells us the service here is personal rather than procedural.",
           "Dinner at Aura and a drink at the Library Bar come up often, as does the quiet Laddi location — close to Betaab Valley but away from the busy market stretch. If something could have been better, we would like to hear that too.",
           "Notes from guests who stayed at Still Season, published as they were written.",
         ]}

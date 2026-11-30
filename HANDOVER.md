@@ -73,7 +73,8 @@ Unsplash and bundled locally.
 ## Still to confirm before launch
 
 - [ ] **More room photographs** to be supplied by the client. Current galleries have been corrected to use room/interior images rather than bathroom shots; drop new files into `public/Still-Season/` and update `suiteImages` in `components/home/Suites.tsx` and the `rooms` array in `lib/content.ts`.
-- [ ] Exact bed type, occupancy and size for the **Family Room** and **Presidential Room** (jacuzzi confirmed from the brief). The site now says these are confirmed with the booking rather than showing a TODO.
+- [ ] Exact bed type, occupancy and size for the **Family Room** and **Presidential Room**. These two categories are **not published on the official rooms page**, so all unverified specifics — including the brief's jacuzzi claim — have been removed from public copy. They now say details are confirmed with the booking.
+- [ ] The official rooms page only publishes the Superior, Premium with Balcony and Executive – Valley View. Room copy now uses those published facts only; the two Executive categories, Family and Presidential entries do not claim unverified sizes, beds or features.
 - [ ] Exact Aura Restaurant hours and reservation rules. The site now shows **indicative** hours (breakfast 7:30–10:30, lunch 12:00–15:00, dinner 19:00–22:30) with a visible note that the kitchen confirms them on arrival.
 - [ ] Pool hours and poolside service. Timing has been removed from the site; access is described as in-house guests and service as "ask the team on arrival".
 - [ ] **Property pool photography** — none has been supplied. `pool-hero.webp` (Unsplash, bundled locally) and the older `pool.webp` are both stock placeholders. Replace `pool-hero.webp` with the hotel's own image; no code changes needed.

@@ -19,14 +19,9 @@ const EASE = [0.76, 0, 0.24, 1] as const;
  * The phone menu is deliberately short. Everything else lives in the footer —
  * a long scroll inside an overlay just buries the links people want most.
  */
-const mobileNav = [
-  { label: "Home", href: "/" },
-  { label: "The hotel", href: "/hotel" },
-  { label: "Stay", href: "/stay" },
-  { label: "Dining", href: "/dining" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Journal", href: "/post" },
-];
+// Keep the phone menu identical to the desktop nav (plus Home), so no stale
+// or section-specific labels can creep back in.
+const mobileNav = [{ label: "Home", href: "/" }, ...nav];
 
 export default function SiteNav() {
   const pathname = usePathname();
@@ -243,6 +238,14 @@ export default function SiteNav() {
                   {site.coordsDisplay}
                 </div>
                 <div className="text-right">
+                  <Link
+                    href="/contact"
+                    onClick={() => setOpen(false)}
+                    className="btn mb-4 border-paper/40 bg-paper text-deep hover:bg-sand"
+                  >
+                    Reserve directly
+                    <Arrow />
+                  </Link>
                   <a
                     href={`https://wa.me/${site.whatsapp}`}
                     className="link-line font-display text-xl font-semibold text-paper"

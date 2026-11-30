@@ -24,7 +24,7 @@ Core brand line: "A slower season in the hills."
 3. Executive Suite — 3 rooms.
 4. Executive Suite with Balcony — 2 rooms.
 5. Family Room — 1 room.
-6. Presidential Room — 1 room, with a jacuzzi.
+6. Presidential Room — 1 room.
 
 Exact bed types, occupancy, room sizes and inclusions are pending confirmation by the hotel.
 
@@ -67,4 +67,4 @@ Srinagar Airport is approximately 95 km away, about 1.5 to 2 hours by road. Airp
 - [Executive Suite](https://still-season.example.com/stay/executive-suite): 3 suites.
 - [Executive Suite with Balcony](https://still-season.example.com/stay/executive-suite-with-balcony): 2 suites.
 - [Family Room](https://still-season.example.com/stay/family-room): 1 room.
-- [Presidential Room](https://still-season.example.com/stay/presidential-room): 1 room with a jacuzzi.
+- [Presidential Room](https://still-season.example.com/stay/presidential-room): 1 room.

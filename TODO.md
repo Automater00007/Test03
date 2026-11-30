@@ -111,3 +111,12 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 16.8 Delete the "Poolside" section(s) on the pool page.
 - [x] 16.9 Remove the unnecessary journal sections on `/post` and the "The road in / Where the valley opens up" note on `/location`.
 - [x] 16.10 Verify: tsc, build (37 pages), browser check of affected routes, zero console errors.
+
+## Round 10 — copy, imagery and room facts
+- [x] 17.1 Replace the homepage pool section copy with professional, restrained language; keep the film slot.
+- [x] 17.2 Fix the "Explore the pool" button's hover state (contrast).
+- [x] 17.3 Balcony section: use a genuinely different image for Midday.
+- [x] 17.4 "The house" collage: match labels to images and remove the mismatched subtitles.
+- [x] 17.5 Room details: keep only officially confirmed facts (official rooms page); remove unverified specifics from the other categories and record what is client-brief only.
+- [x] 17.6 Pool gallery: start the reveal later, when the gallery is actually entering the viewport.
+- [x] 17.7 Verify: tsc, build, browser check, zero console errors.

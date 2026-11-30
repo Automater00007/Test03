@@ -143,12 +143,11 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: atmosphere,
-            start: "top top",
-            end: "+=800",
-            pin: true,
-            pinSpacing: true,
+            // Begin only once the gallery is properly in view; no pin, so the
+            // photographs do not start revealing while the section approaches.
+            start: "top 75%",
+            end: "+=700",
             scrub: 1,
-            anticipatePin: 1,
           },
         });
 
