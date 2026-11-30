@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import EditorialNote from "@/components/EditorialNote";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SectionCurve from "@/components/ui/SectionCurve";
@@ -104,7 +103,7 @@ export default function LocationPage() {
             >
               {[
                 ["Airport", "Srinagar · 95 km"],
-                ["Drive", "2.5 to 3 hours"],
+                ["Drive", "1.5 to 2 hours"],
                 ["Elevation", "2,130 m"],
                 ["Address", site.address],
               ].map(([k, v]) => (
@@ -171,17 +170,6 @@ export default function LocationPage() {
           </div>
         </div>
       </section>
-
-      <EditorialNote
-        eyebrow="The road in"
-        title="Where the valley opens up"
-        paragraphs={[
-          "Still Season sits in Laddi, a quiet pocket of Pahalgam in the Anantnag district of Jammu and Kashmir. The hotel is set back from the busier market stretch, close enough to the Lidder River for an unhurried evening walk and a short drive from Betaab Valley.",
-          "Most guests fly into Srinagar and drive south, past Pampore, Awantipora and Anantnag. It is roughly 95 km and two and a half to three hours by road, depending on traffic and weather. If you would rather not drive after a flight, ask us to arrange a pickup.",
-          "The pin on this page is exact. If you are arriving by taxi, show the driver 'Laddi, Pahalgam' rather than just 'Pahalgam' — the area is spread out and the two are not the same stop. Chandanwari, the traditional starting point for the Amarnath Yatra, is also reachable from the same base.",
-          "Weather changes quickly at this altitude. Summers are mild and green; winters are cold and quiet, with snow on the peaks above the valley. Bring a layer for the evening whatever the season, and leave room in the day for simply sitting outside.",
-        ]}
-      />
     </>
   );
 }

@@ -51,6 +51,7 @@ import greenRoom2 from "@/public/Still-Season/green-room-2.webp";
 import breakfast from "@/public/Still-Season/breakfast.webp";
 import diningHall from "@/public/Still-Season/dining-hall.webp";
 import diningRoom from "@/public/Still-Season/dining-room.webp";
+import diningWindow from "@/public/Still-Season/dining-window.webp";
 import room31 from "@/public/Still-Season/room-31.webp";
 import room32 from "@/public/Still-Season/room-32.webp";
 import room34 from "@/public/Still-Season/room-34.webp";
@@ -81,6 +82,7 @@ const FILES = {
   "restaurant-2": restaurant2,
   "dining-hall": diningHall,
   "dining-room": diningRoom,
+  "dining-window": diningWindow,
   breakfast,
   bathroom,
   "bathroom-2": bathroom2,

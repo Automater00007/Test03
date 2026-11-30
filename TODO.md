@@ -98,3 +98,16 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 15.10 Verify: tsc, build (37 pages), browser check of every affected route, zero console errors.
 - [x] 15.11 Report any information that still needs confirmation from the hotel (see HANDOVER.md).
 - [x] 15.12 Wire the supplied `public/hero.MP4` into the homepage hero as a muted, looping background with a still-image first frame and reduced-motion fallback.
+
+## Round 9 — reverted worktree commit, then content cleanup
+- [x] 16.0 Revert the commit made from the other folder; keep the local baseline (no Three.js, hero film, no Contact in nav).
+- [x] 16.1 Correct room image mappings/galleries (more images to follow from client).
+- [x] 16.2 Correct dining images, including `dining-window.webp`.
+- [x] 16.3 Location setting/copy: change drive time from 2.5–3 hours to 1.5–2 hours everywhere.
+- [x] 16.4 Swimming pool text corrections and simpler copy sitewide.
+- [x] 16.5 Swimming pool hero: image + text only.
+- [x] 16.6 Delete the pool "Good to know" section.
+- [x] 16.7 Delete the "Poolside / Still Season" atmosphere section; keep a 3–4 image pool gallery only.
+- [x] 16.8 Delete the "Poolside" section(s) on the pool page.
+- [x] 16.9 Remove the unnecessary journal sections on `/post` and the "The road in / Where the valley opens up" note on `/location`.
+- [x] 16.10 Verify: tsc, build (37 pages), browser check of affected routes, zero console errors.

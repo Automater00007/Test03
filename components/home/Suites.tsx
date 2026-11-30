@@ -19,12 +19,12 @@ const suiteImages: Record<string, ReturnType<typeof photo>[]> = {
   "superior-room": [
     photo("suite-king-2"),
     photo("suite-king-3"),
-    photo("bathroom"),
+    photo("room-31"),
   ],
   "premium-balcony-room": [
     photo("suite-king-1"),
     photo("balcony"),
-    photo("room-detail"),
+    photo("suite-king-7"),
   ],
   "executive-suite": [
     photo("presidential-suite"),
@@ -34,7 +34,7 @@ const suiteImages: Record<string, ReturnType<typeof photo>[]> = {
   "executive-suite-with-balcony": [
     photo("presidential-room"),
     photo("balcony"),
-    photo("bathroom-4"),
+    photo("suite-king-6"),
   ],
   "family-room": [
     photo("family-room"),
@@ -44,7 +44,7 @@ const suiteImages: Record<string, ReturnType<typeof photo>[]> = {
   "presidential-room": [
     photo("green-room"),
     photo("green-room-2"),
-    photo("bathroom-6"),
+    photo("room-40"),
   ],
 };
 

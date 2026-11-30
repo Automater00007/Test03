@@ -54,7 +54,7 @@ Without credentials the site runs from static fallback content — no build step
 - Free high-speed Wi‑Fi, daily housekeeping, 24-hour front desk, self-parking, heating, airport transfers on request
 - Dining: **Aura Restaurant & Cafe** plus a **Library Bar** (Scholar's Retreat literary lounge opening soon)
 - Cancellation: free up to 48 hours before check-in; within 48 hours / no-show = full cost; refunds 7–10 business days
-- Srinagar Airport ~95 km, 2.5–3 hours by road; Pahalgam altitude ~2,130 m
+- Srinagar Airport ~95 km, 1.5–2 hours by road; Pahalgam altitude ~2,130 m
 
 ## Homepage pool section
 
@@ -72,6 +72,7 @@ Unsplash and bundled locally.
 
 ## Still to confirm before launch
 
+- [ ] **More room photographs** to be supplied by the client. Current galleries have been corrected to use room/interior images rather than bathroom shots; drop new files into `public/Still-Season/` and update `suiteImages` in `components/home/Suites.tsx` and the `rooms` array in `lib/content.ts`.
 - [ ] Exact bed type, occupancy and size for the **Family Room** and **Presidential Room** (jacuzzi confirmed from the brief). The site now says these are confirmed with the booking rather than showing a TODO.
 - [ ] Exact Aura Restaurant hours and reservation rules. The site now shows **indicative** hours (breakfast 7:30–10:30, lunch 12:00–15:00, dinner 19:00–22:30) with a visible note that the kitchen confirms them on arrival.
 - [ ] Pool hours and poolside service. Timing has been removed from the site; access is described as in-house guests and service as "ask the team on arrival".
