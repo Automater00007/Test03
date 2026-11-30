@@ -80,14 +80,14 @@ export default function HotelPage() {
 
             <div className="md:col-span-6 md:col-start-7">
               <p className="body-copy" data-reveal="fade">
-                Heritage character with modern comfort. Each room is finished with curated art and warm materials.
+                Still Season by Defoy intertwines the warmth of history with the elegance of modern design. Every room is thoughtfully curated, with art and décor chosen to make a stay feel both nostalgic and fresh.
               </p>
               <p
                 className="mt-6 body-copy"
                 data-reveal="fade"
                 style={{ ["--reveal-delay" as string]: "120ms" }}
               >
-                Twenty-five rooms across six categories, from Superior to the Presidential Room with a jacuzzi.
+                Twenty-five rooms across six categories, from Superior to the Presidential Room with a jacuzzi — each designed around comfort and the view outside.
               </p>
             </div>
           </div>

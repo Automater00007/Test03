@@ -167,7 +167,8 @@ export default async function ReviewsPage() {
               Stayed with us? <em className="text-clay">Tell it plainly.</em>
             </h2>
             <p className="body-copy mt-6" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
-              Tell us about your stay in your own words.
+              A sentence about the room, the view, or the morning tea is more useful
+              than a paragraph of adjectives.
             </p>
           </div>
           <div className="md:col-span-7 md:col-start-6" data-reveal="zoom">
@@ -183,7 +184,7 @@ export default async function ReviewsPage() {
           "Guest notes usually begin with the quiet. People write about coffee on the balcony before the valley wakes up, about the mountain and river-facing rooms, and about how little there is to do when nothing is scheduled. That is the point of the place.",
           "The rooms come up often — especially the balconies and the Presidential Room with its jacuzzi. Guests mention the team by name more than once, which tells us the service here is personal rather than procedural.",
           "Dinner at Aura and a drink at the Library Bar come up often, as does the quiet Laddi location — close to Betaab Valley but away from the busy market stretch. If something could have been better, we would like to hear that too.",
-          "Notes from guests who stayed at Still Season, published as they were written.",
+          "Every note on this page comes from a guest who stayed at Still Season by Defoy. We publish them as they are written, with only names shortened where requested. A sentence about the room or the morning tea is more useful than a paragraph of adjectives.",
         ]}
       />
     </>

@@ -181,52 +181,32 @@ export default function BookingForm({
 
   return (
     <form className="grid gap-7" onSubmit={submit} noValidate>
-      <fieldset className="grid gap-2.5">
-        <legend className="eyebrow mb-1 text-ink/65">Choose a room</legend>
-        {roomOptions.map((r) => (
-          <label
-            key={r.slug}
-            className={`group flex cursor-pointer items-center justify-between gap-4 border px-4 py-3.5 transition-colors duration-300 ${
-              room === r.slug
-                ? "border-ink bg-forest text-paper"
-                : "border-ink/35 hover:border-ink/60"
-            }`}
+      <Field label="Choose a room" htmlFor="room" error={errors.room}>
+        <span className="relative block w-full">
+          <select
+            id="room"
+            name="room"
+            value={room}
+            onChange={(event) => setRoom(event.target.value)}
+            aria-invalid={Boolean(errors.room)}
+            className="w-full cursor-pointer appearance-none bg-transparent py-3 pr-9 text-[1rem] outline-none"
           >
-            <span className="flex items-center gap-4">
-              <input
-                type="radio"
-                name="room"
-                value={r.slug}
-                checked={room === r.slug}
-                onChange={() => setRoom(r.slug)}
-                className="sr-only"
-              />
-              <span
-                className={`flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                  room === r.slug ? "border-paper" : "border-ink/30"
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full transition-transform ${
-                    room === r.slug ? "scale-100 bg-copper" : "scale-0"
-                  }`}
-                />
-              </span>
-              <span>
-                <span className="block font-display text-[1.1rem] leading-tight">{r.name}</span>
-                <span
-                  className={`mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] ${
-                    room === r.slug ? "text-paper/65" : "text-ink/65"
-                  }`}
-                >
-                  {r.count} · {r.bestFor}
-                </span>
-              </span>
-            </span>
-          </label>
-        ))}
-        {errors.room ? <FieldError message={errors.room} /> : null}
-      </fieldset>
+            {roomOptions.map((r) => (
+              <option key={r.slug} value={r.slug} className="bg-paper text-ink">
+                {r.name}
+              </option>
+            ))}
+          </select>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            className="pointer-events-none absolute right-1 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink/60"
+          >
+            <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </Field>
 
       <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
         <Field label="Full name" htmlFor="name" error={errors.name}>

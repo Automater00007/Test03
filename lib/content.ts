@@ -41,7 +41,6 @@ export const nav = [
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },
   { label: "Blog", href: "/post" },
-  { label: "Contact", href: "/contact" },
 ];
 
 import { photo } from "@/lib/photos";
@@ -92,13 +91,14 @@ export const rooms: Room[] = [
     description:
       "A mountain-facing room with a king bed, an elegant living area and wide windows that bring the Himalayas into the room.",
     long:
-      "A mountain-facing room with a king bed, a sitting area and wide windows. 40 m², with Wi-Fi, a minibar and a soaking tub.",
+      "The Superior Room is built around the view: 40 m², a king bed, an elegant living area and expansive windows with skyline views. Fast Wi-Fi, a large flat-screen TV, a premium sound system, a well-stocked minibar, a soaking tub and designer toiletries complete the room.",
     image: shot("suite-king-2"),
     gallery: [
       shot("suite-king-2"),
       shot("suite-king-3"),
       shot("room-31"),
       shot("room-detail"),
+      shot("bathroom"),
     ],
     amenities: [
       "Mountain view",
@@ -120,13 +120,14 @@ export const rooms: Room[] = [
     description:
       "A king bed, a separate seating area, a work desk and a private balcony facing the hills and the river below.",
     long:
-      "A king bed, a seating area and a private balcony looking over the hills. Wi-Fi, a smart TV, a minibar and premium toiletries.",
+      "Eleven Premium Rooms with Balcony. Each has a king bed, a cozy reading nook, a separate seating area and a spacious work desk, with high-speed Wi-Fi, a smart TV, a minibar, an en-suite bathroom and premium toiletries. The balcony is positioned to make the most of the surrounding hills and the Lidder valley below.",
     image: shot("suite-king-1"),
     gallery: [
       shot("suite-king-1"),
       shot("balcony"),
-      shot("suite-king-7"),
       shot("suite-king-4"),
+      shot("room-detail"),
+      shot("bathroom-2"),
     ],
     amenities: [
       "Private balcony",
@@ -149,13 +150,13 @@ export const rooms: Room[] = [
     description:
       "More room to stretch out, with an elegant living area and the calm attention to detail the property is known for.",
     long:
-      "A larger room with an elegant living area and wide valley windows. Espresso machine, rain shower and exclusive bath products.",
+      "Three Executive Suites offer a generous living area and a bedroom designed for a slower, longer stay. Expansive windows bring the valley into the suite; premium bedding, curated furnishings and thoughtful amenities make it easy to settle in.",
     image: shot("presidential-suite"),
     gallery: [
       shot("presidential-suite"),
       shot("suite-king-5"),
       shot("lounge"),
-      shot("room-32"),
+      shot("bathroom-3"),
     ],
     amenities: [
       "Elegant living area",
@@ -177,13 +178,13 @@ export const rooms: Room[] = [
     description:
       "The extra space of an Executive Suite, with a premium balcony and a valley view.",
     long:
-      "A 30 m² suite with a king bed, a private balcony and a valley view. Separate seating, a work desk, espresso machine and rain shower.",
+      "Two Executive Suites come with a premium balcony facing the valley. At 30 m² they pair a king bed with a separate seating area and a spacious work desk; an espresso machine, rain shower and exclusive bath products make the suite feel like a private retreat.",
     image: shot("presidential-room"),
     gallery: [
       shot("presidential-room"),
       shot("balcony"),
       shot("suite-king-6"),
-      shot("room-34"),
+      shot("bathroom-4"),
     ],
     amenities: [
       "Premium balcony with valley view",
@@ -205,13 +206,13 @@ export const rooms: Room[] = [
     description:
       "Room for everyone, with a layout made for families travelling together.",
     long:
-      "A room for families, with two beds and space to unpack. Wi-Fi, room service and daily housekeeping.",
+      "A single, generously proportioned Family Room for guests travelling with children or extra luggage. Shared time in the room and quiet corners for when the day is done — the practical choice for a family stay. Bed configuration and occupancy are confirmed with your booking.",
     image: shot("family-room"),
     gallery: [
       shot("family-room"),
-      shot("room-31"),
       shot("room-32"),
       shot("room-34"),
+      shot("bathroom-5"),
     ],
     amenities: [
       "Sleeps a family",
@@ -230,13 +231,13 @@ export const rooms: Room[] = [
     description:
       "The finest room in the house, with a jacuzzi as its signature feature.",
     long:
-      "The largest room at Still Season, with a jacuzzi and generous interiors. For a stay worth remembering.",
+      "One Presidential Room, set apart by a jacuzzi and the most generous interiors on the property. For a celebration, a milestone, or simply a stay you want to remember, this is the room we suggest. Exact dimensions, bed type and occupancy are confirmed with your booking.",
     image: shot("green-room"),
     gallery: [
       shot("green-room"),
       shot("green-room-2"),
       shot("room-40"),
-      shot("suite-king-5"),
+      shot("bathroom-6"),
     ],
     amenities: [
       "Jacuzzi",
@@ -349,7 +350,7 @@ const mapsLocation = `https://www.google.com/maps/search/?api=1&query=${site.lat
 export const faqs: Faq[] = [
   {
     q: "Where is Still Season located?",
-    a: "Still Season is in Laddi, Pahalgam, Jammu and Kashmir 192401 — close to the Lidder River and Betaab Valley.",
+    a: "Still Season by Defoy is in Laddi, Pahalgam, in the Anantnag district of Jammu and Kashmir 192401, India. It sits in a quieter pocket of Pahalgam, close to the Lidder River and a short drive from Betaab Valley.",
     link: { label: "Open the location in Google Maps", href: mapsLocation },
   },
   {
@@ -358,23 +359,23 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is included in a stay?",
-    a: "Wi-Fi, daily housekeeping, a 24-hour front desk and on-site parking. The hotel has a restaurant and a library bar.",
+    a: "Complimentary high-speed Wi-Fi, daily housekeeping, a 24-hour front desk and on-site self-parking. The property has an on-site restaurant and a library bar. Meal inclusions vary by rate and are stated on your booking confirmation.",
   },
   {
     q: "How do I book a stay?",
-    a: "Call or message +91 95418 98817, or use the form on this site. We will confirm availability and your room.",
+    a: "Call or message +91 95418 98817 on WhatsApp, or use the enquiry form on this site. The team will confirm availability, room type and any preferences such as a mountain- or river-facing room.",
   },
   {
     q: "What are the check-in and check-out times?",
-    a: "Check-in 2:00 PM. Check-out 12:00 noon. Late check-out is subject to availability.",
+    a: "Check-in is at 2:00 PM and check-out is at 12:00 noon. Late check-out is subject to availability and may carry an additional charge.",
   },
   {
     q: "Do you arrange airport transfers?",
-    a: "Yes. Tell us your flight details before arrival and we will arrange a transfer.",
+    a: "Yes — airport transfer can be arranged on request. Contact the hotel before arrival with your flight details.",
   },
   {
     q: "Are pets allowed?",
-    a: "Pets are not allowed.",
+    a: "For the comfort of all guests, pets are generally not allowed.",
   },
 ];
 

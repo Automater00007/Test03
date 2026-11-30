@@ -1,5 +1,13 @@
 # Still Season — handover
 
+## Homepage hero film
+
+The supplied clip `public/hero.MP4` now plays muted, looping and full-bleed in
+the homepage hero (`components/home/HeroVideo.tsx`). The balcony photograph
+renders first as the LCP image; the video plays over it once it can play, and
+reduced-motion visitors keep the still photograph only. Replace `hero.MP4` with
+a new cut of the same name to update it — no code changes needed.
+
 ## Run locally
 
 ```bash
@@ -50,43 +58,28 @@ Without credentials the site runs from static fallback content — no build step
 
 ## Homepage pool section
 
-The homepage pool section is now a real-time Three.js / GLSL water scene
-(`components/water/*`) with richer lighting, scroll-controlled camera phases and
-mouse ripples. The swimming pool page's "into the water" scene also uses a live
-water layer (`PoolWaterCanvas`). Both lazy-load on approach, pause offscreen,
-fall back to the pool photograph on mobile / reduced-motion / no WebGL, and keep
-a fixed pixel ratio so the canvas never reallocates mid-scroll. The one file to
-replace with the hotel's real photography is `public/Still-Season/pool.webp`.
+The homepage pool section (`components/pool/PoolStory.tsx`) is now a quiet,
+typography-led editorial section with a framed still image. Three.js/WebGL has
+been removed from the site, along with the `three` dependency and the old
+`components/water/*` modules. To add the hotel's 8–9 second film, save it as
+`public/Still-Season/pool-film.mp4` and set `POOL_FILM_SRC` in `PoolStory.tsx`;
+the section will then loop it muted behind the same editorial layout.
 
-## Homepage pool scene
+The `/swimming-pool` page keeps its four-scene GSAP journey but uses still
+photography for the "into the water" scene. Its hero and pool scenes use
+`public/Still-Season/pool-hero.webp`, a bright pool photograph sourced from
+Unsplash and bundled locally.
 
-The `/swimming-pool` page uses the same upgraded water shader and physical
-basin in its "into the water" scene, with click/hover ripples and a slow
-architectural camera drift. On narrow screens it uses the lighter still-photo
-fallback.
+## Still to confirm before launch
 
-The homepage pool is a real-time Three.js scene with a contained rectangular
-basin (tiled floor, interior walls, sandstone coping and deck), low-amplitude
-Gerstner-style waves, natural fresnel reflections, restrained highlights,
-irregular caustics and depth-based colour. Hover/click ripples, underwater
-transition and the scroll-controlled camera remain. It lazy-loads, pauses
-offscreen, caps resolution once at startup and falls back to the still photo on
-mobile / reduced-motion / no WebGL.
-
-## Images pending
-
-Room and dining photographs have been reassigned from the supplied set, but
-more room images are expected. Replace the files in `public/Still-Season/`
-and re-run `bash scripts/prepare-images.sh` if the source JPGs change.
-
-## Still to confirm before launch (marked `TODO` in the site)
-
-- [ ] Exact bed type, occupancy, size and inclusions for the **Family Room** and **Presidential Room** (jacuzzi confirmed from the brief)
-- [ ] Meal timings and reservation details for Aura Restaurant
-- [ ] Pool hours, access rules, seasonal availability and poolside service
-- [ ] **Pool photography** — none was supplied. A clearly-marked stock placeholder (`public/Still-Season/pool.webp`, source `Still-Season/pool-placeholder.jpg`) is used so the GSAP "Infinite Pool Expansion" can be evaluated. Replace that one file with the hotel's real pool photo; no code changes needed.
+- [ ] Exact bed type, occupancy and size for the **Family Room** and **Presidential Room** (jacuzzi confirmed from the brief). The site now says these are confirmed with the booking rather than showing a TODO.
+- [ ] Exact Aura Restaurant hours and reservation rules. The site now shows **indicative** hours (breakfast 7:30–10:30, lunch 12:00–15:00, dinner 19:00–22:30) with a visible note that the kitchen confirms them on arrival.
+- [ ] Pool hours and poolside service. Timing has been removed from the site; access is described as in-house guests and service as "ask the team on arrival".
+- [ ] **Property pool photography** — none has been supplied. `pool-hero.webp` (Unsplash, bundled locally) and the older `pool.webp` are both stock placeholders. Replace `pool-hero.webp` with the hotel's own image; no code changes needed.
+- [ ] The hotel's **8–9 second pool film** — drop it in as described above.
 - [ ] Spa / fitness: whether these are offered and their details (from the brief; not on the official site)
 - [ ] Which meals are included in each room rate
+- [ ] Policy conflict: the official site says **full payment at check-in and free cancellation up to 48 hours before arrival**, while this site's booking copy currently says **50% advance and free cancellation 15+ days out**. Confirm which is current before launch.
 - [ ] Google Places API key and Place ID for live reviews (optional)
 - [ ] Google Apps Script URL and secret for emailing booking enquiries (optional)
 

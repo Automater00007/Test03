@@ -17,8 +17,7 @@ const EASE = [0.76, 0, 0.24, 1] as const;
 
 /**
  * The phone menu is deliberately short. Everything else lives in the footer —
- * a long scroll inside an overlay just buries the two links people want
- * (Stay and Contact).
+ * a long scroll inside an overlay just buries the links people want most.
  */
 const mobileNav = [
   { label: "Home", href: "/" },
@@ -27,7 +26,6 @@ const mobileNav = [
   { label: "Dining", href: "/dining" },
   { label: "Gallery", href: "/gallery" },
   { label: "Journal", href: "/post" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteNav() {

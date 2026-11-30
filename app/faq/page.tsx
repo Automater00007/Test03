@@ -50,7 +50,7 @@ export default function FaqPage() {
             Simple <em className="mark-sage">answers.</em>
           </>
         }
-        intro="Answers about rooms, booking, check-in and the area."
+        intro="Location, what's included, booking, cancellation, IDs, and what there is to do. Written to be read by people — and understood by answer engines."
         aside={
           <div className="flex items-end justify-between border-t border-line pt-5">
             <div>
@@ -99,10 +99,10 @@ export default function FaqPage() {
         eyebrow="Before you arrive"
         title="A few things worth knowing"
         paragraphs={[
-          "The answers we give on the phone. Check-in 2:00 PM, check-out 12:00 noon. Free cancellation up to 48 hours before arrival.",
-          "Laddi, Pahalgam — about 95 km from Srinagar Airport, 1.5 to 2 hours by road. Transfers are available on request. Bring a photo ID.",
-          "Betaab Valley, Aru Valley, the Lidder River and Pahalgam market are all within easy reach.",
-          "If your question is not here, call or write to us directly. We would rather answer before you travel.",
+          "Most questions we receive are practical ones, and the answers below are the same ones the team gives on the phone. Check-in is at 2:00 PM and check-out at 12:00 noon, with free cancellation up to 48 hours before arrival. If your plans are likely to change, read the cancellation policy before you book so both sides know where they stand.",
+          "Still Season is in Laddi, Pahalgam, about 95 km from Srinagar Airport — roughly 2.5 to 3 hours by road. Airport transfers can be arranged on request. Bring a valid government photo ID; foreign nationals need a passport and visa.",
+          "Betaab Valley is a short drive away and best visited early; Aru Valley suits a half-day trip; the Lidder River is close by for an evening walk; and Pahalgam Main Market is reachable when you want to change pace.",
+          "If your question is not here, call or write to the hotel directly. You will speak to someone who works at the property, not a call centre, and we would rather answer before you travel than after you arrive.",
         ]}
       />
     </>

@@ -23,7 +23,7 @@ const attractions = [
 
 const facts = [
   { k: "Airport", v: "Srinagar · 95 km" },
-  { k: "Drive", v: "1.5 to 2 hours" },
+  { k: "Drive", v: "2.5 to 3 hours" },
   { k: "Altitude", v: site.elevation },
   { k: "Address", v: site.address },
 ];
@@ -71,7 +71,7 @@ export default function LocationSection() {
             </h3>
 
             <p className="body-copy mt-8 max-w-md" data-reveal>
-              Srinagar Airport is about 95 km away — roughly 1.5 to 2 hours by
+              Srinagar Airport is about 95 km away — roughly 2.5 to 3 hours by
               road. Laddi sits in a quieter pocket of Pahalgam, close to the
               Lidder River and a short drive from Betaab Valley.
             </p>
@@ -189,7 +189,7 @@ export default function LocationSection() {
                   LADDI · PAHALGAM
                 </text>
                 <text x="72" y="492" fill="#211C1C" fillOpacity="0.45" fontSize="9" fontFamily="Inter, sans-serif" letterSpacing="1.5">
-                  95 KM · 1.5–2 HRS
+                  95 KM · 2.5–3 HRS
                 </text>
               </svg>
 
