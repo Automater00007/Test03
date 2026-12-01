@@ -106,6 +106,7 @@ export default function SignatureIntro() {
           >
             <path
               className="intro-line"
+              pathLength={1}
               d="M0 76 C 140 76, 160 26, 300 38 S 470 104, 610 82 S 820 20, 1000 34"
               stroke="#A87850"
               strokeWidth="1.4"
@@ -113,6 +114,7 @@ export default function SignatureIntro() {
             />
             <path
               className="intro-line intro-line-2"
+              pathLength={1}
               d="M0 86 C 160 86, 190 40, 330 50 S 500 112, 640 90 S 850 34, 1000 46"
               stroke="#FBF8F3"
               strokeOpacity="0.24"
