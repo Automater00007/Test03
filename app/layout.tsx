@@ -110,7 +110,7 @@ const jsonLd = {
   checkoutTime: "12:00",
 };
 
-const introScript = `(function(){try{var seen=sessionStorage.getItem('ss-intro');var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var wide=window.innerWidth>=768;if(!seen&&!reduce&&wide){document.documentElement.setAttribute('data-intro','1');}else{document.documentElement.setAttribute('data-hero-instant','1');}}catch(e){}})();`;
+const introScript = `(function(){try{var seen=sessionStorage.getItem('ss-intro');var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!seen&&!reduce){document.documentElement.setAttribute('data-intro','1');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
