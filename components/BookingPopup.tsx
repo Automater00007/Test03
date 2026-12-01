@@ -192,7 +192,7 @@ export default function BookingPopup() {
                 maxLength={80}
                 aria-invalid={Boolean(errors.name)}
                 required
-                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65"
               />
             </Field>
 
@@ -208,7 +208,7 @@ export default function BookingPopup() {
                 maxLength={14}
                 aria-invalid={Boolean(errors.phone)}
                 required
-                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65"
               />
             </Field>
 
@@ -222,7 +222,7 @@ export default function BookingPopup() {
                 autoComplete="email"
                 maxLength={160}
                 aria-invalid={Boolean(errors.email)}
-                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/50"
+                className="w-full bg-transparent py-2 text-[0.95rem] outline-none placeholder:text-ink/65"
               />
             </Field>
 
@@ -237,7 +237,7 @@ export default function BookingPopup() {
                   className={`w-full bg-transparent py-2 text-[0.95rem] outline-none ${travelDate ? "" : "date-empty"}`}
                 />
                 {!travelDate && (
-                  <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[0.95rem] text-ink/50 md:hidden">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[0.95rem] text-ink/65 md:hidden">
                     Add a date
                   </span>
                 )}
@@ -291,11 +291,11 @@ function Field({
   prefix?: string;
 }) {
   return (
-    <div className={`border px-3 pb-2 pt-2 ${error ? "border-clay" : "border-ink/45 focus-within:border-crimson"}`}>
+    <div className={`border px-3 pb-2 pt-2 ${error ? "border-clay" : "border-ink/55 focus-within:border-crimson"}`}>
       <label htmlFor={htmlFor} className="sr-only">{label}</label>
       <div className="flex items-center gap-2">
         {prefix ? (
-          <span aria-hidden="true" className="select-none text-[0.95rem] text-ink/60">
+          <span aria-hidden="true" className="select-none text-[0.95rem] text-ink/80">
             {prefix}
           </span>
         ) : null}

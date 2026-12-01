@@ -87,7 +87,7 @@ export default function Restaurant() {
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[0.72rem] leading-[1.6] text-ink/55">
+            <p className="mt-3 text-[0.72rem] leading-[1.6] text-ink/65">
               Indicative hours — exact service times are confirmed on arrival.
             </p>
 

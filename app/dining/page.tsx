@@ -80,7 +80,7 @@ export default function DiningPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[0.78rem] leading-[1.7] text-ink/60">
+              <p className="mt-4 text-[0.78rem] leading-[1.7] text-ink/70">
                 Indicative service times. The kitchen confirms exact hours on arrival.
               </p>
             </div>

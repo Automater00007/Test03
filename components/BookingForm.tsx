@@ -219,7 +219,7 @@ export default function BookingForm({
             maxLength={80}
             aria-invalid={Boolean(errors.name)}
             required
-            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/50"
+            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/65"
           />
         </Field>
         <Field label="Phone or WhatsApp" htmlFor="phone" error={errors.phone} prefix="+91">
@@ -233,7 +233,7 @@ export default function BookingForm({
             autoComplete="tel-national"
             maxLength={14}
             aria-invalid={Boolean(errors.phone)}
-            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/50"
+            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/65"
           />
         </Field>
         <Field label="Email" htmlFor="email" error={errors.email} className="sm:col-span-2">
@@ -246,7 +246,7 @@ export default function BookingForm({
             autoComplete="email"
             maxLength={160}
             aria-invalid={Boolean(errors.email)}
-            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/50"
+            className="w-full bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/65"
           />
         </Field>
         <Field label="Check-in" htmlFor="checkin" error={errors.checkin}>
@@ -260,7 +260,7 @@ export default function BookingForm({
               className={`w-full bg-transparent py-3 text-[1rem] outline-none ${checkin ? "" : "date-empty"}`}
             />
             {!checkin && (
-              <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[1rem] text-ink/50 md:hidden">
+              <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[1rem] text-ink/65 md:hidden">
                 Add check-in date
               </span>
             )}
@@ -278,7 +278,7 @@ export default function BookingForm({
               className={`w-full bg-transparent py-3 text-[1rem] outline-none ${checkout ? "" : "date-empty"}`}
             />
             {!checkout && (
-              <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[1rem] text-ink/50 md:hidden">
+              <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[1rem] text-ink/65 md:hidden">
                 Add check-out date
               </span>
             )}
@@ -292,7 +292,7 @@ export default function BookingForm({
             rows={2}
             maxLength={1500}
             placeholder="Anniversary, children's ages, a pickup from Srinagar…"
-            className="w-full resize-none bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/50"
+            className="w-full resize-none bg-transparent py-3 text-[1rem] outline-none placeholder:text-ink/65"
           />
         </Field>
       </div>
@@ -371,7 +371,7 @@ function Field({
   return (
     <div
       className={`border px-3 pb-2 pt-2 ${
-        error ? "border-clay" : "border-ink/45 focus-within:border-crimson"
+        error ? "border-clay" : "border-ink/55 focus-within:border-crimson"
       } ${className ?? ""}`}
     >
       <label htmlFor={htmlFor} className="sr-only">

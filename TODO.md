@@ -138,6 +138,6 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 19.3 Inline the global stylesheet to remove the render-blocking CSS request.
 - [x] 19.4 Drop Next's unused ES2019 polyfill module from the browser bundle.
 - [x] 19.5 Load GSAP on demand on `/swimming-pool` so the homepage prefetch no longer downloads it.
-- [x] 19.6 Remove the non-composited `color` transitions from the nav.
-- [x] 19.7 Raise the `+91` booking prefix contrast to pass WCAG AA.
+- [x] 19.6 Replace non-composited nav colour transitions and the intro's stroke-dash draw with transform/opacity.
+- [x] 19.7 Raise the `+91` prefix (popup + inline form), placeholders and field borders to pass WCAG AA.
 - [x] 19.8 Verify: tsc, build (37 pages), Lighthouse desktop (98 perf / 100 a11y), browser checks, zero console errors.

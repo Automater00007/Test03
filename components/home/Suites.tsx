@@ -147,7 +147,7 @@ export default function Suites() {
               className={`border-b-2 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 ${
                 i === active
                   ? "border-crimson text-crimson"
-                  : "border-transparent text-ink/50 hover:text-ink"
+                  : "border-transparent text-ink/65 hover:text-ink"
               }`}
             >
               {shortNames[i] ?? r.name}
