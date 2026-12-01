@@ -5,12 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
- * Cinematic Scroll Journey for the dedicated Swimming Pool page.
+ * Scroll Journey for the dedicated Swimming Pool page.
  *
- * Four pinned, scrubbed scenes: arrival → into the water → the details →
- * poolside atmosphere. The page markup stays intact; this component only
- * reaches into it by `data-scene` / `data-*` hooks. Reduced-motion and small
- * screens keep the same content in a normal vertical layout.
+ * The hero is a plain background image; the scrubbed motion starts with the
+ * water scene, then the details and gallery. The page markup stays intact;
+ * this component only reaches into it by `data-scene` / `data-*` hooks.
+ * Reduced-motion and small screens keep the same content in a normal layout.
  */
 export default function PoolJourney({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -25,7 +25,6 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
     if (reduce) return;
 
     const find = (selector: string) => root.querySelector<HTMLElement>(selector);
-    const arrival = find('[data-scene="arrival"]');
     const water = find('[data-scene="water"]');
     const details = find('[data-scene="details"]');
     const atmosphere = find('[data-scene="atmosphere"]');
@@ -33,45 +32,10 @@ export default function PoolJourney({ children }: { children: ReactNode }) {
     let ripple: gsap.core.Tween | null = null;
 
     const ctx = gsap.context(() => {
-      // Scene 1 — the arrival: pinned push-in on desktop only. The mobile hero
-      // is already composed correctly and stays still.
-      if (arrival && desktop) {
-        gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: arrival,
-            start: "top top",
-            end: "+=700",
-            pin: true,
-            pinSpacing: true,
-            scrub: 1,
-            anticipatePin: 1,
-          },
-        })
-          .to(arrival.querySelector("img"), {
-            scale: 1.18,
-            yPercent: -4,
-            rotateX: 3,
-            transformPerspective: 1200,
-            duration: 1,
-          }, 0)
-          .to(arrival.querySelector("h1"), {
-            y: -120,
-            opacity: 0,
-            duration: 0.55,
-          }, 0.08)
-          .to(arrival.querySelectorAll(".eyebrow, .shell > div > p"), {
-            y: -36,
-            opacity: 0,
-            duration: 0.4,
-          }, 0.14)
-          .to(arrival.querySelector(".shell"), {
-            opacity: 0,
-            duration: 0.3,
-          }, 0.62);
-      }
+      // The hero is intentionally left alone, so it reads as a simple
+      // background image on every screen size.
 
-      // Scene 2 — into the water: a bottom-to-top waterline reveal, a 3D
+      // Into the water: a bottom-to-top waterline reveal, a 3D
       // photograph that straightens, and masked editorial type.
       if (water) {
         const image = find('[data-water-image]');
