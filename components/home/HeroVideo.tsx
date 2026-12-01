@@ -35,6 +35,7 @@ export default function HeroVideo() {
   const [src, setSrc] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const pendingPlayRef = useRef(false);
 
   // Mount the film only after load + idle, and never on metered or very slow
   // connections. The still photo is already on screen at this point.
@@ -97,15 +98,22 @@ export default function HeroVideo() {
   }, [src]);
 
   // The film should pick up right as the signature preloader exits, so the
-  // first frames are never lost behind the stage.
+  // first frames are never lost behind the stage. Play is gated on the
+  // intro-done signal so the video never starts before the preloader lifts.
   useEffect(() => {
     const play = () => {
+      pendingPlayRef.current = true;
       const video = videoRef.current;
       if (!video) return;
-      if (video.readyState >= 2 && !video.paused) return;
-      video.play().catch(() => {
-        // Autoplay can be blocked; the still image remains as the hero.
-      });
+      if (video.readyState >= 2) {
+        if (video.paused) {
+          video.play().then(() => setPlaying(true)).catch(() => {
+            // Autoplay can be blocked; the still image remains as the hero.
+          });
+        } else {
+          setPlaying(true);
+        }
+      }
     };
     window.addEventListener("ss:intro-done", play);
     return () => window.removeEventListener("ss:intro-done", play);
@@ -135,7 +143,6 @@ export default function HeroVideo() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out"
           style={{ opacity: playing ? 1 : 0 }}
           src={src}
-          autoPlay
           muted
           loop
           playsInline
@@ -145,12 +152,15 @@ export default function HeroVideo() {
           onCanPlay={() => {
             const video = videoRef.current;
             if (!video) return;
-            video
-              .play()
-              .then(() => setPlaying(true))
-              .catch(() => {
-                // Autoplay can be blocked; the still image remains as the hero.
-              });
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              video
+                .play()
+                .then(() => setPlaying(true))
+                .catch(() => {
+                  // Autoplay can be blocked; the still image remains as the hero.
+                });
+            }
           }}
           onPlaying={() => setPlaying(true)}
         />
