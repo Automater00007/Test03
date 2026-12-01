@@ -10,9 +10,8 @@ import useReducedMotionSafe from "@/lib/useReducedMotionSafe";
  * The photograph is the instant, LCP-friendly first frame. The property film
  * is deliberately kept off the critical path: it is only mounted after the
  * page has finished loading and the browser is idle, is skipped entirely on
- * phones, reduced-motion, data-saver and 2G connections, and is served at
- * 720p below 1280px. The still photograph remains the hero if the film never
- * arrives.
+ * reduced-motion, data-saver and 2G connections, and is served at 720p below
+ * 1280px. The still photograph remains the hero if the film never arrives.
  */
 const COVER = "/Still-Season/balcony.webp";
 const FILM_HD = "/Video/hero-1080.mp4";
@@ -60,9 +59,8 @@ export default function HeroVideo() {
     const mount = () => {
       if (cancelled) return;
       const width = window.innerWidth;
-      // Phones keep the photograph: the film costs more than it adds on a
-      // small screen and would swap the hero after first paint.
-      if (width < 768) return;
+      // The client wants the motion on small screens too; the 720p encode is
+      // the lighter of the two and serves phones and small laptops.
       setSrc(width >= 1280 ? FILM_HD : FILM_SD);
     };
 
