@@ -2,11 +2,16 @@
 
 ## Homepage hero film
 
-The supplied clip `public/hero.MP4` now plays muted, looping and full-bleed in
-the homepage hero (`components/home/HeroVideo.tsx`). The balcony photograph
-renders first as the LCP image; the video plays over it once it can play, and
-reduced-motion visitors keep the still photograph only. Replace `hero.MP4` with
-a new cut of the same name to update it — no code changes needed.
+The supplied clip is encoded in two web sizes under `public/Video/`:
+
+- `hero-1080.mp4` — 1920×1080, served at 1280px and wider
+- `hero-720.mp4` — 1280×720, served below 1280px
+
+`components/home/HeroVideo.tsx` renders the balcony photograph first as the
+LCP image. The film is mounted only after the page has loaded and the browser
+is idle (so it never blocks the first render), is skipped for reduced-motion,
+data-saver and 2G visitors, and fades in once it can play. Replace the two
+files with new cuts of the same name to update it — no code changes needed.
 
 ## Run locally
 

@@ -1,8 +1,15 @@
+import { resolve } from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Hide the floating dev badge — it reads as a stray button on the homepage.
   devIndicators: false,
+  experimental: {
+    // The global stylesheet is only ~20 KB. Inlining it in the document head
+    // removes the second render-blocking request and the HTML → CSS chain that
+    // Lighthouse measures on the critical path.
+    inlineCss: true,
+  },
   images: {
     // Responsive delivery: Next emits AVIF/WebP srcsets from each `sizes` hint
     // so phones download a right-sized image instead of the full 1250px photo.
@@ -21,6 +28,20 @@ const nextConfig: NextConfig = {
     // Photos ship at 1600px; never ask the optimiser to upscale past that.
     deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
     formats: ["image/avif", "image/webp"],
+  },
+  webpack: (config, { isServer, webpack }) => {
+    // Drop Next's shared ES2019 polyfill bundle from the browser build. The
+    // browserslist targets already support every polyfill it contains, so the
+    // ~12 KB never does any work. See lib/polyfill-noop.cjs.
+    if (!isServer) {
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(
+          /[\\/]next[\\/]dist[\\/]build[\\/]polyfills[\\/]polyfill-module\.js$/,
+          resolve(process.cwd(), "lib/polyfill-noop.cjs"),
+        ),
+      );
+    }
+    return config;
   },
   async headers() {
     const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];

@@ -112,7 +112,7 @@ export default function SiteNav() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "site-nav-link link-line inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors",
+                    "site-nav-link link-line inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.15em]",
                     active
                       ? overHero
                         ? "text-paper after:scale-x-100"
@@ -218,7 +218,7 @@ export default function SiteNav() {
                           onClick={() => setOpen(false)}
                           className="group flex items-baseline justify-between py-[clamp(0.7rem,2vw,1.1rem)] [@media(max-height:720px)]:py-2"
                         >
-                          <span className="font-display text-[clamp(2.2rem,7vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] transition-colors group-hover:text-sand [@media(max-height:720px)]:text-[1.75rem]">
+                          <span className="font-display text-[clamp(2.2rem,7vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] group-hover:text-sand [@media(max-height:720px)]:text-[1.75rem]">
                             {item.label}
                           </span>
                           <span className="tabular text-[10px] font-semibold tracking-[0.2em] text-paper/65">

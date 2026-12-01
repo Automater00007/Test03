@@ -131,3 +131,13 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 18.7 Rewrite dining page copy in a professional tone, less narrowly focused on "local".
 - [x] 18.8 Fix gallery alignment where mixed image sizes cause uneven layout.
 - [x] 18.9 Verify: tsc, build, browser check, zero console errors.
+
+## Round 12 — desktop performance and accessibility
+- [x] 19.1 Replace the 19 MB `public/hero.MP4` with 1080p/720p encodes (895 KB / 688 KB), chosen by viewport.
+- [x] 19.2 Load the hero film after `load` + idle, skip save-data/2G and reduced motion, and drop the duplicate poster.
+- [x] 19.3 Inline the global stylesheet to remove the render-blocking CSS request.
+- [x] 19.4 Drop Next's unused ES2019 polyfill module from the browser bundle.
+- [x] 19.5 Load GSAP on demand on `/swimming-pool` so the homepage prefetch no longer downloads it.
+- [x] 19.6 Remove the non-composited `color` transitions from the nav.
+- [x] 19.7 Raise the `+91` booking prefix contrast to pass WCAG AA.
+- [x] 19.8 Verify: tsc, build (37 pages), Lighthouse desktop (98 perf / 100 a11y), browser checks, zero console errors.

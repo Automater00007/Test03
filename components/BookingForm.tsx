@@ -379,7 +379,7 @@ function Field({
       </label>
       <div className="flex items-center gap-2">
         {prefix ? (
-          <span aria-hidden="true" className="select-none text-[1rem] text-ink/60">
+          <span aria-hidden="true" className="select-none text-[1rem] text-ink/80">
             {prefix}
           </span>
         ) : null}

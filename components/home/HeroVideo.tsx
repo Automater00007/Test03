@@ -2,29 +2,96 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import useReducedMotionSafe from "@/lib/useReducedMotionSafe";
 
 /**
  * Hero background.
  *
- * The photograph is the instant, LCP-friendly first frame; the property film
- * fades in over it as soon as it can play. Reduced-motion visitors keep the
- * photograph perfectly still.
+ * The photograph is the instant, LCP-friendly first frame. The property film
+ * is deliberately kept off the critical path: it is only mounted after the
+ * page has finished loading and the browser is idle, is skipped entirely on
+ * reduced-motion, data-saver and 2G connections, and is served at 720p below
+ * 1280px. The still photograph remains the hero if the film never arrives.
  */
 const COVER = "/Still-Season/balcony.webp";
-const FILM = "/hero.MP4";
+const FILM_HD = "/Video/hero-1080.mp4";
+const FILM_SD = "/Video/hero-720.mp4";
+
+type NetworkInformation = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (
+    callback: (deadline: { didTimeout: boolean }) => void,
+    options?: { timeout?: number },
+  ) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
 
 export default function HeroVideo() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
+  const [src, setSrc] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Mount the film only after load + idle, and never on metered or very slow
+  // connections. The still photo is already on screen at this point.
+  useEffect(() => {
+    if (reduce) {
+      setSrc(null);
+      setPlaying(false);
+      return;
+    }
+
+    const connection = (navigator as Navigator & { connection?: NetworkInformation })
+      .connection;
+    if (connection?.saveData) return;
+    if (connection?.effectiveType && /^(slow-2g|2g)$/.test(connection.effectiveType)) {
+      return;
+    }
+
+    let cancelled = false;
+    let idleHandle: number | undefined;
+    let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+
+    const mount = () => {
+      if (cancelled) return;
+      setSrc(window.innerWidth >= 1280 ? FILM_HD : FILM_SD);
+    };
+
+    const schedule = () => {
+      if (cancelled) return;
+      const idleWindow = window as IdleWindow;
+      if (idleWindow.requestIdleCallback) {
+        idleHandle = idleWindow.requestIdleCallback(mount, { timeout: 2500 });
+      } else {
+        timeoutHandle = setTimeout(mount, 900);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", schedule);
+      const idleWindow = window as IdleWindow;
+      if (idleHandle !== undefined) idleWindow.cancelIdleCallback?.(idleHandle);
+      if (timeoutHandle) clearTimeout(timeoutHandle);
+    };
+  }, [reduce]);
 
   // Autoplay can begin before React attaches its media handlers; catch that
   // case so the film still fades in over the still.
   useEffect(() => {
     const video = videoRef.current;
     if (video && !video.paused && video.readyState >= 2) setPlaying(true);
-  }, [reduce]);
+  }, [src]);
 
   return (
     <div className="hero-media absolute inset-0 overflow-hidden bg-deep">
@@ -43,18 +110,18 @@ export default function HeroVideo() {
         />
       </div>
 
-      {!reduce ? (
+      {src && !reduce ? (
         <video
+          key={src}
           ref={videoRef}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out"
           style={{ opacity: playing ? 1 : 0 }}
-          src={FILM}
-          poster={COVER}
+          src={src}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
           tabIndex={-1}
           onCanPlay={() => {
