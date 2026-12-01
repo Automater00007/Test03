@@ -96,6 +96,21 @@ export default function HeroVideo() {
     if (video && !video.paused && video.readyState >= 2) setPlaying(true);
   }, [src]);
 
+  // The film should pick up right as the signature preloader exits, so the
+  // first frames are never lost behind the stage.
+  useEffect(() => {
+    const play = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (video.readyState >= 2 && !video.paused) return;
+      video.play().catch(() => {
+        // Autoplay can be blocked; the still image remains as the hero.
+      });
+    };
+    window.addEventListener("ss:intro-done", play);
+    return () => window.removeEventListener("ss:intro-done", play);
+  }, []);
+
   return (
     <div className="hero-media absolute inset-0 overflow-hidden bg-deep">
       <div className={reduce ? "absolute inset-0" : "hero-drift absolute inset-0"}>
