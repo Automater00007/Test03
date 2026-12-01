@@ -10,7 +10,7 @@ import { photo } from "@/lib/photos";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "The Hotel",
+  title: "The Hotel, Pahalgam",
   description:
     "Still Season by Defoy — a boutique hotel in Laddi, Pahalgam, with 25 rooms across six categories. Facilities, dining and the story of the house.",
   alternates: { canonical: "/hotel" },

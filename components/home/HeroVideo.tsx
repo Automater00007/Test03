@@ -109,7 +109,7 @@ export default function HeroVideo() {
           height={900}
           priority
           fetchPriority="high"
-          quality={65}
+          quality={50}
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover"
         />

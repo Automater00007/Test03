@@ -8,7 +8,7 @@ import { rooms, site } from "@/lib/content";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Rooms & Suites",
+  title: "Rooms & Suites, Pahalgam",
   description:
     "25 rooms across six categories at Still Season — from Superior Rooms to the Presidential Room.",
   alternates: { canonical: "/stay" },

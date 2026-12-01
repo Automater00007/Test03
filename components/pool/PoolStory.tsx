@@ -35,13 +35,13 @@ export default function PoolStory() {
             <span className="eyebrow text-sand">06 · The pool</span>
           </div>
 
-          <h2
+          <h3
             id="pool-story-heading"
             className="mt-9 text-[clamp(2.8rem,5.6vw,5.4rem)] font-bold leading-[0.96] tracking-[-0.05em]"
           >
             The pool,
             <span className="mt-2 block font-light text-sand">in its own time.</span>
-          </h2>
+          </h3>
 
           <div className="mt-10 h-px w-24 bg-ivory/30" />
 
@@ -88,7 +88,7 @@ export default function PoolStory() {
                   title="The swimming pool at Still Season by Defoy"
                   fill
                   sizes="(min-width: 768px) 45vw, 100vw"
-                  quality={82}
+                  quality={60}
                   className="object-cover"
                 />
               )}

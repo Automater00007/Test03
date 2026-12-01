@@ -12,7 +12,7 @@ export const site = {
   group: "Defoy Hotels & Resorts",
   tagline: "An unforgettable mountain escape.",
   description:
-    "Still Season by Defoy is a boutique hotel in Laddi, Pahalgam, Kashmir — elegant rooms with mountain and river views, Aura Restaurant, a library bar, and a quieter pace. 25 rooms across six categories.",
+    "Still Season is a boutique hotel in Laddi, Pahalgam, Kashmir — elegant rooms with mountain and river views, Aura Restaurant and a quieter pace.",
   phone: "+91 95418 98817",
   phoneHref: "tel:+919541898817",
   whatsapp: "919541898817",

@@ -8,7 +8,7 @@ import { JsonLd, breadcrumb, reviewListSchema } from "@/lib/schema";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Guest Reviews",
+  title: "Guest Notes, Pahalgam",
   description:
     "Guest notes from Still Season by Defoy in Laddi, Pahalgam — on the rooms, the mountain light and time spent at the property.",
   alternates: { canonical: "/reviews" },

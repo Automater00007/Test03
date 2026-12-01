@@ -8,6 +8,15 @@ import { JsonLd, breadcrumb } from "@/lib/schema";
 import RoomHero from "@/components/rooms/RoomHero";
 import { socialMeta } from "@/lib/seo";
 
+const roomMeta: Record<string, string> = {
+  "superior-room":
+    "Superior Room at Still Season — a mountain-view room for two with a king bed and wide Himalayan windows.",
+  "premium-balcony-room":
+    "Premium Room with Balcony at Still Season — a king bed, private balcony, reading nook and work desk.",
+  "executive-suite":
+    "Executive Suite at Still Season — a separate seating area, work desk and rain shower for slow stays.",
+};
+
 export function generateStaticParams() {
   return rooms.map((room) => ({ slug: room.slug }));
 }
@@ -20,16 +29,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const room = rooms.find((r) => r.slug === slug);
   if (!room) return { title: "Room not found" };
-  const description = `${room.name} at Still Season — ${room.description} Enquire directly.`;
+  const description = roomMeta[room.slug] ?? room.description;
   const image = typeof room.image === "string" ? room.image : room.image.src;
 
   return {
-    title: room.name,
+    title: `${room.name}, Kashmir`,
     description,
     alternates: { canonical: `/stay/${room.slug}` },
     ...socialMeta({
-      title: `${room.name} — Still Season`,
-      description: `${room.name} at Still Season — ${room.description}`,
+      title: `${room.name} — Still Season, Kashmir`,
+      description,
       path: `/stay/${room.slug}`,
       image,
       imageAlt: room.name,

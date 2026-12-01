@@ -12,7 +12,7 @@ import { socialMeta } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "The Journal",
+  title: "The Journal, Laddi",
   description:
     "Field notes from Still Season — slow mornings, six ways to stay, and the case for doing less.",
   alternates: { canonical: "/post" },

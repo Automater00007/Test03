@@ -6,7 +6,7 @@ import { photo } from "@/lib/photos";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Swimming Pool",
+  title: "The Swimming Pool, Pahalgam",
   description:
     "The swimming pool at Still Season by Defoy, Laddi, Pahalgam. A quiet place to swim and rest.",
   alternates: { canonical: "/swimming-pool" },
@@ -72,7 +72,7 @@ export default function SwimmingPoolPage() {
                       title="The swimming pool at Still Season by Defoy"
                       fill
                       sizes="(min-width: 768px) 60vw, 100vw"
-                      quality={82}
+                      quality={60}
                       className="object-cover"
                     />
                   </div>
@@ -88,7 +88,15 @@ export default function SwimmingPoolPage() {
                       opacity: 0,
                     }}
                   >
-                    <Image src={photo("pool")} alt="" fill sizes="60vw" quality={60} className="object-cover object-bottom" />
+                    <Image
+                      src={photo("pool")}
+                      alt="The swimming pool in the evening light"
+                      title="The swimming pool in the evening light"
+                      fill
+                      sizes="60vw"
+                      quality={60}
+                      className="object-cover object-bottom"
+                    />
                   </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/45 via-transparent to-transparent" />
                 </div>
@@ -139,7 +147,7 @@ export default function SwimmingPoolPage() {
                     title={image.alt}
                     fill
                     sizes="(min-width: 768px) 25vw, 50vw"
-                    quality={75}
+                    quality={60}
                     className="object-cover"
                   />
                 </figure>

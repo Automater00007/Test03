@@ -201,7 +201,7 @@ export default function CoverFlowGallery() {
                       width={1600}
                       height={1200}
                       sizes={compact ? "62vw" : "(min-width: 768px) 27vw, 62vw"}
-                      quality={65}
+                      quality={60}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover"
                     />

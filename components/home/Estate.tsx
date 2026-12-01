@@ -165,7 +165,7 @@ function FanCard({
             width={1600}
             height={1200}
             sizes="(min-width: 768px) 22vw, 60vw"
-            quality={65}
+            quality={60}
             loading="lazy"
             className="absolute inset-0 h-full w-full reveal-media object-cover"
           />
@@ -258,7 +258,7 @@ export default function Estate() {
                       width={1600}
                       height={1200}
                       sizes="30vw"
-                      quality={65}
+                      quality={60}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   </figure>
@@ -294,7 +294,7 @@ export default function Estate() {
                 width={1600}
                 height={2133}
                 sizes="82vw"
-                quality={65}
+                quality={60}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
