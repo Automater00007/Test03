@@ -47,7 +47,7 @@ export default function DiningPage() {
             Aura Restaurant <em>& Cafe.</em>
           </>
         }
-        intro="Aura Restaurant & Cafe serves Kashmiri and international cuisine in a calm dining room. The Library Bar offers a quieter setting for an evening drink."
+        intro="Aura Restaurant & Cafe serves Kashmiri and international cuisine in a calm dining room. The Library Bar offers a quieter setting for an evening drink. Long lunches, slow dinners, and the mountains keeping watch from the windows."
       />
 
       <section className="relative bg-paper py-16 md:py-24" aria-labelledby="dining-details">

@@ -228,7 +228,7 @@ export const rooms: Room[] = [
     short: "Presidential",
     count: "1 room",
     description:
-      "A special-occasion room. Details are confirmed with your booking.",
+      "A special-occasion room for quiet, generous stays. Details are confirmed with your booking.",
     long:
       "The Presidential Room is reserved for a special stay. Exact size, bed type and facilities are confirmed with your booking.",
     image: shot("green-room"),

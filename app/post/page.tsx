@@ -42,7 +42,7 @@ export default async function BlogPage() {
             Notes from <em className="mark-sage">the valley.</em>
           </>
         }
-        intro="Field notes, small observations, and the occasional practical guide. Written from the property, between cups of tea."
+        intro="Field notes, small observations, and the occasional practical guide. Written from the property, between cups of tea. No grand itineraries, just what the valley looked like and felt like on the days we wrote them down."
         aside={
           <div className="flex items-end justify-between border-t border-line pt-5">
             <p className="font-mono text-[9px] uppercase leading-[1.9] tracking-[0.16em] text-ink/65">

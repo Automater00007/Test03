@@ -46,7 +46,7 @@ export default function SwimmingPoolPage() {
               A slower kind of <em className="font-light text-sand">afternoon.</em>
             </h1>
             <p className="mt-6 max-w-[36ch] text-[1rem] leading-[1.7] text-ivory/80">
-              Swim a few lengths. Then take the rest of the day slowly.
+              Swim a few lengths. Then take the rest of the day slowly. An open-air pool among the pines, open to the sky and the mountain light.
             </p>
           </div>
         </div>

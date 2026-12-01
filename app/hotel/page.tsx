@@ -88,7 +88,7 @@ export default function HotelPage() {
                 data-reveal="fade"
                 style={{ ["--reveal-delay" as string]: "120ms" }}
               >
-                Twenty-five rooms across six categories, from Superior to the Presidential Room.
+                Twenty-five rooms across six categories, from Superior to the Presidential Room. Slow mornings, long dinners, and the mountains holding the rest of the day.
               </p>
             </div>
           </div>

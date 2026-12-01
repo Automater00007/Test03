@@ -36,7 +36,7 @@ export default function GalleryPage() {
             See the <em className="mark-sage">property.</em>
           </>
         }
-        intro="Wooden facades, a stream in front, pine forest behind. The light changes every hour and never repeats itself."
+        intro="Wooden facades, a stream in front, pine forest behind. The light changes every hour and never repeats itself. Twelve frames, one valley, and the light doing all the talking."
         aside={
           <div className="flex items-end justify-between border-t border-line pt-5">
             <p className="font-mono text-[9px] uppercase leading-[1.9] tracking-[0.16em] text-ink/65">

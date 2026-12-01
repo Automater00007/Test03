@@ -38,7 +38,7 @@ export default function ContactPage() {
             We’ll be <em className="mark-sage">in touch.</em>
           </>
         }
-        intro="Choose a room and send the request. We'll reply soon."
+        intro="Choose a room and send the request. We'll reply soon, usually within a day or two."
         aside={
           <div className="flex items-end justify-between border-t border-line pt-5">
             <div>
