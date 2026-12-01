@@ -760,10 +760,35 @@ html.ri-lock body {
   display: block;
   transform: translate3d(0, 118%, 0);
   transition: transform 1.15s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: var(--line-delay, 0ms);
 }
 
 .is-ready .line-inner {
   transform: translate3d(0, 0, 0);
+}
+
+/* When the signature intro is skipped (phones, repeat visits, reduced motion)
+   the hero copy must not wait for hydration: run the same entrance as a
+   first-paint animation so the largest text paints with the photograph. */
+html[data-hero-instant="1"] .line-inner {
+  animation: hero-line-in 1.15s var(--ease-out-expo) var(--line-delay, 0ms) both;
+}
+
+html[data-hero-instant="1"] .hero-fade {
+  animation: hero-fade-in 1s var(--ease-out-expo) var(--hero-delay, 0ms) both;
+}
+
+@keyframes hero-line-in {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* Hero supporting copy — fades up a beat after the headline starts lifting. */
@@ -948,6 +973,11 @@ html.lenis body {
   }
 
   .line-inner {
+    transform: none !important;
+  }
+
+  .hero-fade {
+    opacity: 1 !important;
     transform: none !important;
   }
 

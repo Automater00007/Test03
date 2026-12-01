@@ -10,8 +10,14 @@ The supplied clip is encoded in two web sizes under `public/Video/`:
 `components/home/HeroVideo.tsx` renders the balcony photograph first as the
 LCP image. The film is mounted only after the page has loaded and the browser
 is idle (so it never blocks the first render), is skipped for reduced-motion,
-data-saver and 2G visitors, and fades in once it can play. Replace the two
-files with new cuts of the same name to update it — no code changes needed.
+data-saver and 2G visitors, and fades in once it can play. Phones (<768px)
+keep the still photograph and never download the film. Replace the two files
+with new cuts of the same name to update it — no code changes needed.
+
+The signature intro is skipped on phones and on repeat visits. In those cases
+the inline script in `app/layout.tsx` sets `data-hero-instant`, and CSS runs
+the hero headline and supporting copy as a first-paint animation, so the
+largest text is painted with the photograph instead of waiting for hydration.
 
 ## Run locally
 

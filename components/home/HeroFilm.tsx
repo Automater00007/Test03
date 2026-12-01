@@ -58,17 +58,17 @@ export default function HeroFilm() {
             style={{ fontSize: "clamp(2.8rem, 7.4vw, 6.8rem)", lineHeight: 0.9 }}
           >
             <span className="line-mask inline-block">
-              <span className="line-inner" style={{ transitionDelay: "140ms" }}>
+              <span className="line-inner" style={{ ["--line-delay" as string]: "140ms" }}>
                 Stillness,
               </span>
             </span>
             <span className="line-mask inline-block">
-              <span className="line-inner" style={{ transitionDelay: "230ms" }}>
+              <span className="line-inner" style={{ ["--line-delay" as string]: "230ms" }}>
                 <em className="font-light text-paper/90">in the</em>
               </span>
             </span>
             <span className="line-mask inline-block">
-              <span className="line-inner" style={{ transitionDelay: "320ms" }}>
+              <span className="line-inner" style={{ ["--line-delay" as string]: "320ms" }}>
                 hills.
                 <span className="ml-[0.06em] inline-block h-[0.11em] w-[0.11em] translate-y-[-0.72em] bg-copper" />
               </span>

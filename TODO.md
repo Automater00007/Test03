@@ -141,3 +141,9 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 19.6 Replace non-composited nav colour transitions and the intro's stroke-dash draw with transform/opacity.
 - [x] 19.7 Raise the `+91` prefix (popup + inline form), placeholders and field borders to pass WCAG AA.
 - [x] 19.8 Verify: tsc, build (37 pages), Lighthouse desktop (98 perf / 100 a11y), browser checks, zero console errors.
+
+## Round 13 — mobile performance
+- [x] 20.1 Skip the signature intro on phones so the walnut stage no longer blocks first paint.
+- [x] 20.2 Keep the hero as a still photograph on phones (film only from 768px), cutting the mobile payload to ~547 KB.
+- [x] 20.3 Paint the hero headline and supporting copy from CSS on first paint when the intro is skipped, so they no longer wait for hydration.
+- [x] 20.4 Verify: tsc, build (37 pages), Lighthouse desktop (92 perf / 100 a11y) and mobile, no video request at 390px, zero console errors.
