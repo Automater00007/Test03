@@ -90,11 +90,45 @@ export default function HeroVideo() {
     };
   }, [reduce]);
 
-  // Autoplay can begin before React attaches its media handlers; catch that
-  // case so the film still fades in over the still.
+  // Start the film once it can play — but only after the signature intro has
+  // finished. On a reload the intro is skipped and its `ss:intro-done` event
+  // fires before this listener exists, so the done state also has to be read
+  // from storage (or the DOM) here. Without this the film would wait for an
+  // event that already happened and never start.
   useEffect(() => {
     const video = videoRef.current;
-    if (video && !video.paused && video.readyState >= 2) setPlaying(true);
+    if (!video) return;
+
+    const start = () => {
+      if (video.paused) {
+        video
+          .play()
+          .then(() => setPlaying(true))
+          .catch(() => {
+            // Autoplay can be blocked; the still image remains as the hero.
+          });
+      } else {
+        setPlaying(true);
+      }
+    };
+
+    let introDone = false;
+    try {
+      introDone = sessionStorage.getItem("ss-intro") === "1";
+    } catch {
+      /* private mode — fall through to the DOM check */
+    }
+    if (!introDone && document.documentElement.getAttribute("data-intro") !== "1") {
+      introDone = true;
+    }
+
+    if (!introDone) return;
+
+    if (video.readyState >= 2) {
+      start();
+    } else {
+      pendingPlayRef.current = true;
+    }
   }, [src]);
 
   // The film should pick up right as the signature preloader exits, so the
@@ -102,9 +136,11 @@ export default function HeroVideo() {
   // intro-done signal so the video never starts before the preloader lifts.
   useEffect(() => {
     const play = () => {
-      pendingPlayRef.current = true;
       const video = videoRef.current;
-      if (!video) return;
+      if (!video) {
+        pendingPlayRef.current = true;
+        return;
+      }
       if (video.readyState >= 2) {
         if (video.paused) {
           video.play().then(() => setPlaying(true)).catch(() => {
@@ -113,6 +149,8 @@ export default function HeroVideo() {
         } else {
           setPlaying(true);
         }
+      } else {
+        pendingPlayRef.current = true;
       }
     };
     window.addEventListener("ss:intro-done", play);
