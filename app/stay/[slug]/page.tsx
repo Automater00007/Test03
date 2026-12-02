@@ -7,6 +7,7 @@ import { rooms, site } from "@/lib/content";
 import { JsonLd, breadcrumb } from "@/lib/schema";
 import RoomHero from "@/components/rooms/RoomHero";
 import { socialMeta } from "@/lib/seo";
+import { photoQuality } from "@/lib/photos";
 
 const roomMeta: Record<string, string> = {
   "superior-room":
@@ -204,6 +205,7 @@ export default async function RoomPage({
                 width={1600}
                 height={2000}
                 sizes="(min-width: 768px) 33vw, 100vw"
+                quality={photoQuality(src)}
                 className="absolute inset-0 h-full w-full reveal-media object-cover"
               />
             </div>
@@ -233,6 +235,7 @@ export default async function RoomPage({
                     width={1600}
                     height={900}
                     sizes="96px"
+                    quality={45}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
                 </div>

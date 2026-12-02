@@ -6,6 +6,7 @@ import PostBody from "@/components/blog/PostBody";
 import { site } from "@/lib/content";
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from "@/lib/posts";
 import { JsonLd, breadcrumb } from "@/lib/schema";
+import { photoQuality } from "@/lib/photos";
 
 // Articles regenerate every minute so a fresh post appears, and a slug that
 // 404'd before it was published stops 404ing, even without the webhook.
@@ -115,6 +116,7 @@ export default async function PostPage({
                 height={900}
                 priority
                 sizes="100vw"
+                quality={photoQuality(post.heroImage)}
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
               {/* Keeps the title legible over any photo. */}

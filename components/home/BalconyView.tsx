@@ -11,7 +11,7 @@ import {
 import SplitText from "@/components/ui/SplitText";
 import SectionCurve from "@/components/ui/SectionCurve";
 import { useAutoRotate } from "@/lib/useAutoRotate";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
 
 const scenes = [
   {
@@ -174,7 +174,7 @@ export default function BalconyView() {
                           width={1600}
                           height={1200}
                           sizes="(min-width: 768px) 60vw, 100vw"
-                          quality={60}
+                          quality={photoQuality(s.image)}
                           loading="lazy"
                           className="absolute inset-0 h-full w-full object-cover"
                         />

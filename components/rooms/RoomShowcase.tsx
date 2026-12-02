@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { rooms } from "@/lib/content";
 import TiltCard from "@/components/ui/TiltCard";
+import { photoQuality } from "@/lib/photos";
 
 export default function RoomShowcase() {
   return (
@@ -33,6 +34,7 @@ export default function RoomShowcase() {
                       width={1600}
                       height={1200}
                       sizes="(min-width: 768px) 58vw, 100vw"
+                      quality={photoQuality(room.image)}
                       className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 flex items-end justify-between p-5">

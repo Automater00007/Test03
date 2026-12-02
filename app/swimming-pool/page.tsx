@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PoolJourney from "@/components/pool/PoolJourney";
 import { JsonLd, breadcrumb } from "@/lib/schema";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
+import { site } from "@/lib/content";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -34,10 +35,12 @@ export default function SwimmingPoolPage() {
             src={photo("pool-hero")}
             alt="The swimming pool at Still Season by Defoy"
             title="The swimming pool at Still Season by Defoy"
-            fill
+            width={photo("pool-hero").width}
+            height={photo("pool-hero").height}
             priority
             sizes="100vw"
-            className="object-cover"
+            quality={photoQuality(photo("pool-hero"))}
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-deep/55 via-deep/20 to-deep/75" aria-hidden="true" />
           <div className="shell relative z-10 flex min-h-svh flex-col justify-end pb-20 text-ivory md:pb-28">
@@ -70,10 +73,11 @@ export default function SwimmingPoolPage() {
                       src={photo("pool-hero")}
                       alt="The swimming pool at Still Season by Defoy"
                       title="The swimming pool at Still Season by Defoy"
-                      fill
+                      width={photo("pool-hero").width}
+                      height={photo("pool-hero").height}
                       sizes="(min-width: 768px) 60vw, 100vw"
-                      quality={60}
-                      className="object-cover"
+                      quality={photoQuality(photo("pool-hero"))}
+                      className="absolute inset-0 h-full w-full object-cover"
                     />
                   </div>
                   <div
@@ -92,10 +96,11 @@ export default function SwimmingPoolPage() {
                       src={photo("pool")}
                       alt="The swimming pool in the evening light"
                       title="The swimming pool in the evening light"
-                      fill
+                      width={photo("pool").width}
+                      height={photo("pool").height}
                       sizes="60vw"
-                      quality={60}
-                      className="object-cover object-bottom"
+                      quality={photoQuality(photo("pool"))}
+                      className="absolute inset-0 h-full w-full object-cover object-bottom"
                     />
                   </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/45 via-transparent to-transparent" />
@@ -145,10 +150,11 @@ export default function SwimmingPoolPage() {
                     src={image.src}
                     alt={image.alt}
                     title={image.alt}
-                    fill
+                    width={image.src.width}
+                    height={image.src.height}
                     sizes="(min-width: 768px) 25vw, 50vw"
-                    quality={60}
-                    className="object-cover"
+                    quality={photoQuality(image.src)}
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </figure>
               ))}
@@ -156,6 +162,60 @@ export default function SwimmingPoolPage() {
           </div>
         </section>
       </PoolJourney>
+
+      <section className="border-t border-line bg-paper py-14 md:py-20" aria-labelledby="pool-notes-heading">
+        <div className="shell grid gap-8 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-3">
+            <p className="eyebrow text-ink/65">Good to know</p>
+          </div>
+          <div className="md:col-span-8 md:col-start-5">
+            <h3
+              id="pool-notes-heading"
+              className="max-w-[26ch] font-display text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.05] tracking-[-0.03em]"
+            >
+              A pool in the pines
+            </h3>
+            <p className="mt-5 max-w-[70ch] text-[1rem] leading-[1.8] text-ink/75">
+              The pool at Still Season is open-air and set among the pines within
+              the property grounds. It is a place for a few unhurried lengths
+              rather than laps against a clock — the water catches the mountain
+              light through the morning and turns a deeper green as the afternoon
+              moves on.
+            </p>
+            <p className="mt-5 max-w-[70ch] text-[1rem] leading-[1.8] text-ink/75">
+              Guests come down from their rooms in the middle of the day, swim,
+              and stay for the quiet. There is space to sit and dry off in the
+              sun, and the lawn and balcony are a short walk away if you would
+              rather read than swim. The pool is reserved for in-house guests.
+            </p>
+            <p className="mt-5 max-w-[70ch] text-[1rem] leading-[1.8] text-ink/75">
+              It sits alongside the rest of the house: Aura Restaurant &amp; Cafe
+              for lunch, the library bar in the evening, and the gardens in
+              between. In the cooler months the water is bracing and the air is
+              sharp; in summer it is the coolest part of the day.
+            </p>
+            <p className="mt-5 max-w-[70ch] text-[1rem] leading-[1.8] text-ink/75">
+              If you are planning a stay, the team can tell you what the pool is
+              like in the season you are travelling. Write to{" "}
+              <a href={`mailto:${site.email}`} className="link-line text-ink">
+                {site.email}
+              </a>{" "}
+              or call{" "}
+              <a href={site.phoneHref} className="link-line text-ink">
+                {site.phone}
+              </a>
+              .
+            </p>
+            <p className="mt-5 max-w-[70ch] text-[1rem] leading-[1.8] text-ink/75">
+              Like the rest of the house, the pool follows the seasons. Spring
+              and autumn bring clear, cold mornings and warm afternoons; summer
+              is green and generous; winter is quiet, and the mountains carry
+              snow. Whichever season you visit, the water and the view are the
+              point.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

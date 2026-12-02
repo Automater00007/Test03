@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import EditorialNote from "@/components/EditorialNote";
 import { getAllPosts } from "@/lib/posts";
 import { JsonLd, breadcrumb } from "@/lib/schema";
 import { socialMeta } from "@/lib/seo";
+import { photoQuality } from "@/lib/photos";
 
 // Regenerate at least once a minute. The Sanity webhook revalidates the
 // "post" tag instantly, but a published post still needs to show up when the
@@ -97,6 +99,7 @@ export default async function BlogPage() {
                     width={1600}
                     height={900}
                     sizes="(min-width: 1024px) 32vw, (min-width: 640px) 47vw, 100vw"
+                    quality={photoQuality(post.image)}
                     className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
                   />
                 </div>
@@ -123,6 +126,17 @@ export default async function BlogPage() {
           </div>
         )}
       </section>
+
+      <EditorialNote
+        eyebrow="The journal"
+        title="Notes written at the property"
+        paragraphs={[
+          "The journal is written at the property, not from a desk in a city. Posts are short and unhurried: a morning at the house, the walk down to the stream, the way the dining room looks when the lamps come on.",
+          "Some entries are practical — how to choose between room categories, what to pack for a Pahalgam winter, when the valley is at its greenest. Others are simply notes on doing less: tea on the balcony, a book by the window, an afternoon with nowhere to be.",
+          "We publish a new note when there is something worth saying rather than on a fixed schedule. If you would like to know what the valley is doing this week before you book, write to us directly and we will tell you.",
+          "Start with the notes above, or browse by subject: rooms and suites, dining at Aura, and the slower side of a Kashmir stay.",
+        ]}
+      />
     </>
   );
 }

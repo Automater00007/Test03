@@ -11,6 +11,7 @@ export default function PageHeader({
   children,
   image,
   imageAlt,
+  imageQuality = 45,
   fullViewport = false,
   introUnderTitle = false,
 }: {
@@ -23,6 +24,8 @@ export default function PageHeader({
   image?: string | StaticImageData;
   /** Accessible description for the header photograph. */
   imageAlt?: string;
+  /** Optimizer quality for the header photograph. */
+  imageQuality?: number;
 
   /** Stretch the image header to the full viewport (Dining). */
   fullViewport?: boolean;
@@ -45,6 +48,7 @@ export default function PageHeader({
           height={900}
           priority
           sizes="100vw"
+          quality={imageQuality}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div

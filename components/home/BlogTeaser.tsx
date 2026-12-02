@@ -3,6 +3,7 @@ import Link from "next/link";
 import TiltCard from "@/components/ui/TiltCard";
 import SectionCurve from "@/components/ui/SectionCurve";
 import { getLatestPosts } from "@/lib/posts";
+import { photoQuality } from "@/lib/photos";
 
 export default async function BlogTeaser() {
   const posts = await getLatestPosts(3);
@@ -60,6 +61,7 @@ export default async function BlogTeaser() {
                           ? "(min-width: 768px) 48vw, 100vw"
                           : "(min-width: 768px) 24vw, 100vw"
                       }
+                      quality={photoQuality(post.image)}
                       className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
                     />
                     <span className="absolute left-4 top-4 bg-crimson px-2.5 py-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-ivory">

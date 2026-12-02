@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+import { photoQuality } from "@/lib/photos";
+
 import type { StaticImageData } from "next/image";
 
 interface Props {
@@ -52,6 +54,7 @@ export default function ParallaxImage({
           width={resolvedWidth}
           height={resolvedHeight}
           sizes={sizes}
+          quality={photoQuality(src)}
           priority={priority}
           className="h-full w-full object-cover"
         />

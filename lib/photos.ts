@@ -6,6 +6,9 @@
  * visit). Sections reference photos by these slugs; a single path change here
  * updates the whole site.
  */
+
+import type { StaticImageData } from "next/image";
+
 import approach from "@/public/Still-Season/approach.webp";
 import atticRoom from "@/public/Still-Season/attic-room.webp";
 import atticRoom1 from "@/public/Still-Season/attic-room1.webp";
@@ -115,6 +118,21 @@ const FILES = {
 
 export function photo(name: keyof typeof FILES) {
   return FILES[name];
+}
+
+/**
+ * Quality budget for a photograph.
+ *
+ * Most editorial photos hold up at 45. A few dense sources (the façade, the
+ * exterior and the bright pool photograph) stay above the 100 KB audit budget
+ * at that setting even after the optimizer's 1200px cap, so they get a little
+ * more compression. The browser still receives AVIF at full size.
+ */
+export function photoQuality(src: string | StaticImageData): number {
+  const path = typeof src === "string" ? src : src.src;
+  if (/exterior/i.test(path)) return 38;
+  if (/pool-hero|facade/i.test(path)) return 40;
+  return 45;
 }
 
 export default photo;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import EditorialNote from "@/components/EditorialNote";
 import BookingForm from "@/components/BookingForm";
 import { site } from "@/lib/content";
 import { JsonLd, breadcrumb } from "@/lib/schema";
@@ -126,6 +127,17 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
+
+      <EditorialNote
+        eyebrow="Direct booking"
+        title="A conversation, not a checkout"
+        paragraphs={[
+          "Booking direct keeps the conversation simple. Send your dates, the room you have in mind and the number of guests; the team replies with availability and a clear rate, usually within a day or two.",
+          "If you are travelling as a group, planning a longer stay, or need a transfer from Srinagar airport, mention it in the same message. Group reservations, GST and invoices are handled by the same team, so there is no need to repeat yourself across addresses.",
+          "The hotel is at Laddi, Pahalgam, Jammu and Kashmir 192401. Check-in is from 2:00 PM and check-out is at 12:00 noon. A government photo ID is required at check-in, and a 50% advance confirms the booking. Free cancellation applies 15 or more days before arrival; inside that window the team will explain the options.",
+          "Prefer to talk? Call or message +91 95418 98817, or write to stillseason@defoy.in. The front desk is staffed around the clock and will answer questions about the house, the pool, dining and the valley.",
+        ]}
+      />
     </>
   );
 }

@@ -81,9 +81,12 @@ export default function GalleryPage() {
         title="Reading the property in pictures"
         paragraphs={[
           "Rooms, balconies, dining and the light outside — photographed as they are.",
-          "The light changes through the day, from soft morning to golden afternoon.",
-          "Rooms, restaurant and lounge, shown as they are used.",
-          "Some things do not fit in a photograph — the kahwa, the cool balcony air, the quiet.",
+          "Most of the photographs here were taken in ordinary moments rather than styled sessions: a bed turned down, a table laid, the corridor before the house wakes.",
+          "The house is timber and stone, with wide windows and deep balconies. Outside, the lawn runs toward the pines and the stream; in the colder months the light is low and blue, and in summer it stays on the valley until late.",
+          "The light changes through the day, from soft morning to golden afternoon. Look closely and you will see the things that do not photograph as well as they feel: the grain of the floors, the weight of the doors, the quiet of the upper corridors.",
+          "Some things do not fit in a photograph — the kahwa, the cool balcony air, the quiet. Rooms, restaurant and lounge are shown as they are used.",
+          "If a frame raises a question — which room has the balcony, where the pool sits, what the view is from the dining room — the team is happy to answer before you book.",
+          "The gallery is arranged by room and by hour rather than by category: the house in the morning, the dining room at dusk, the pool in the middle of the day. Take your time with it, and if you are planning a stay, use it to choose the room whose view you would like to wake up to.",
         ]}
       />
     </>

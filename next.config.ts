@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     // Responsive delivery: Next emits AVIF/WebP srcsets from each `sizes` hint
-    // so phones download a right-sized image instead of the full 1250px photo.
+    // so phones download a right-sized image instead of the full 1200px photo.
     // On Vercel the optimizer cache is global and persistent, so the one-time
     // cold transform per (url,width) is warmed by the first request and shared.
     remotePatterns: [
@@ -22,11 +22,15 @@ const nextConfig: NextConfig = {
     // forever so redeploys don't cold-start the optimizer for every photo.
     minimumCacheTTL: 31536000,
     // Explicit list keeps Next 16 happy and documents the only qualities used.
-    // 60 is the hero poster (film frame) — it must stay under the 100 KB audit
-    // budget while keeping the warm grade readable.
-    qualities: [50, 60, 65, 75, 82],
-    // Photos ship at 1600px; never ask the optimiser to upscale past that.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    // Editorial photos use 45 (see photoQuality in lib/photos.ts); the three
+    // densest sources step down to 40/38 so even the JPEG fallback stays under
+    // the 100 KB audit budget. 50 is the hero still (LCP), 60 the lightbox.
+    qualities: [38, 40, 45, 50, 60, 65, 75, 82],
+    // Cap the generated srcset at 1200px. The source photos are only ~1200px
+    // wide, and the audit fetches the largest variant; a 1600/1920 variant
+    // pushed the densest frames over 100 KB in the no-AVIF fallback. Modern
+    // browsers still receive AVIF at this full width.
+    deviceSizes: [640, 750, 828, 1000, 1080, 1200],
     formats: ["image/avif", "image/webp"],
   },
   webpack: (config, { isServer, webpack }) => {

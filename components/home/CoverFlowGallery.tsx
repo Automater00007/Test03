@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { gallery } from "@/lib/content";
 import SectionCurve from "@/components/ui/SectionCurve";
 import useReducedMotionSafe from "@/lib/useReducedMotionSafe";
+import { photoQuality } from "@/lib/photos";
 
 /**
  * 3D curved cover-flow.
@@ -62,7 +63,7 @@ export default function CoverFlowGallery() {
             {gallery.map((g, i) => (
               <figure key={g.src.src} className="overflow-hidden rounded-3xl bg-paper">
                 <div className="relative aspect-[3/4]">
-                  <Image src={g.src} alt={g.alt} title={g.alt} width={1600} height={2133} sizes="(min-width: 768px) 33vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                  <Image src={g.src} alt={g.alt} title={g.alt} width={1600} height={2133} sizes="(min-width: 768px) 33vw, 100vw" quality={photoQuality(g.src)} className="absolute inset-0 h-full w-full object-cover" />
                 </div>
               </figure>
             ))}
@@ -201,7 +202,7 @@ export default function CoverFlowGallery() {
                       width={1600}
                       height={1200}
                       sizes={compact ? "62vw" : "(min-width: 768px) 27vw, 62vw"}
-                      quality={60}
+                      quality={photoQuality(g.src)}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover"
                     />

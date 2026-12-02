@@ -4,6 +4,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import { site } from "@/lib/content";
 import { urlFor } from "@/sanity/lib/image";
+import { photoQuality } from "@/lib/photos";
 
 function sanitizeHtml(html?: string) {
   if (!html) return "";
@@ -105,6 +106,7 @@ const components: PortableTextComponents = {
             width={1600}
             height={1000}
             sizes="(min-width: 768px) 68ch, 100vw"
+            quality={photoQuality(src)}
             className="reveal-media h-auto w-full object-cover"
           />
           {value?.caption ? (

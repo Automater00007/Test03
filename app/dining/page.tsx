@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import SectionCurve from "@/components/ui/SectionCurve";
 import { site } from "@/lib/content";
 import { JsonLd, breadcrumb } from "@/lib/schema";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -139,6 +139,7 @@ export default function DiningPage() {
                   width={1600}
                   height={900}
                   sizes="(min-width: 768px) 33vw, 100vw"
+                  quality={photoQuality(photo(name as Parameters<typeof photo>[0]))}
                   className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] hover:scale-[1.04]"
                 />
               </figure>

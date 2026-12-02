@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import EditorialNote from "@/components/EditorialNote";
 import SectionCurve from "@/components/ui/SectionCurve";
 import CountUp from "@/components/ui/CountUp";
 import { site } from "@/lib/content";
 import { JsonLd, breadcrumb } from "@/lib/schema";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function HotelPage() {
       />
       <PageHeader
         image={photo("exterior")}
+        imageQuality={photoQuality(photo("exterior"))}
         eyebrow="The hotel · Story and numbers"
         title={
           <>
@@ -157,6 +159,17 @@ export default function HotelPage() {
         </div>
       </section>
 
+      <EditorialNote
+        eyebrow="The house"
+        title="A quiet address above the valley"
+        paragraphs={[
+          "Still Season sits at Laddi, a short drive from Pahalgam town, at roughly 2,130 metres. The house is built in timber and stone, with wide windows, deep balconies and lawns that open toward the pines and the river below.",
+          "There are twenty-five rooms across six categories, from the Superior Room to the Presidential Room. Each is finished with warm materials and curated art; the higher categories add balconies, seating areas and valley views. Every stay includes fast Wi-Fi, central heating, daily housekeeping and access to the shared spaces.",
+          "Aura Restaurant & Cafe serves breakfast, lunch and dinner, and the library bar is open for a drink before or after. Guests can swim in the open-air pool, walk the grounds, or simply sit with the mountains. The front desk is staffed around the clock; airport transfers can be arranged on request, and self-parking is available on site.",
+          "Check-in is from 2:00 PM and check-out is at 12:00 noon. The team is happy to help with room choices, group stays and local advice — write to stillseason@defoy.in or call +91 95418 98817.",
+        ]}
+      />
+
       <section className="bg-paper pb-16 md:pb-24" aria-label="The house">
         <div className="shell">
           <div className="grid gap-4 sm:grid-cols-3">
@@ -174,6 +187,7 @@ export default function HotelPage() {
                   width={1600}
                   height={900}
                   sizes="(min-width: 768px) 33vw, 100vw"
+                  quality={photoQuality(photo(name as Parameters<typeof photo>[0]))}
                   className="absolute inset-0 h-full w-full reveal-media object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] hover:scale-[1.04]"
                 />
                 <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-deep/70 to-transparent p-4 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ivory/90">

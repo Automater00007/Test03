@@ -12,7 +12,7 @@ import SplitText from "@/components/ui/SplitText";
 import SectionCurve from "@/components/ui/SectionCurve";
 import useReducedMotionSafe from "@/lib/useReducedMotionSafe";
 import { site } from "@/lib/content";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
 
 const facts = [
   { k: "Rooms", v: "25 — six categories" },
@@ -165,7 +165,7 @@ function FanCard({
             width={1600}
             height={1200}
             sizes="(min-width: 768px) 22vw, 60vw"
-            quality={60}
+            quality={photoQuality(card.src)}
             loading="lazy"
             className="absolute inset-0 h-full w-full reveal-media object-cover"
           />
@@ -258,7 +258,7 @@ export default function Estate() {
                       width={1600}
                       height={1200}
                       sizes="30vw"
-                      quality={60}
+                      quality={photoQuality(c.src)}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   </figure>
@@ -294,7 +294,7 @@ export default function Estate() {
                 width={1600}
                 height={2133}
                 sizes="82vw"
-                quality={60}
+                quality={photoQuality(c.src)}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Room } from "@/lib/content";
+import { photoQuality } from "@/lib/photos";
 
 export default function RoomHero({ room }: { room: Room }) {
   const ref = useRef<HTMLElement>(null);
@@ -26,6 +27,7 @@ export default function RoomHero({ room }: { room: Room }) {
             height={900}
             priority
             sizes="100vw"
+            quality={photoQuality(room.image)}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </motion.div>

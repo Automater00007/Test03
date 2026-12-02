@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { photo } from "@/lib/photos";
+import { photo, photoQuality } from "@/lib/photos";
 
 /**
  * Quiet, typography-led pool section.
@@ -86,10 +86,11 @@ export default function PoolStory() {
                   src={photo("pool-hero")}
                   alt="The swimming pool at Still Season by Defoy"
                   title="The swimming pool at Still Season by Defoy"
-                  fill
+                  width={photo("pool-hero").width}
+                  height={photo("pool-hero").height}
                   sizes="(min-width: 768px) 45vw, 100vw"
-                  quality={60}
-                  className="object-cover"
+                  quality={photoQuality(photo("pool-hero"))}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10201d]/70 via-transparent to-[#10201d]/20" />

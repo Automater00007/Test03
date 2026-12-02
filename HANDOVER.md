@@ -104,6 +104,23 @@ converts them to WebP and maps them to the slots referenced in `lib/photos.ts`.
 If you replace a photo, re-run the script or overwrite the matching file in
 `public/Still-Season/`.
 
+### Image weight budget
+
+The SEO crawl flags every image over 100 KB. Two rules keep that at zero:
+
+- `next.config.ts` caps `images.deviceSizes` at **1200px** (the sources are
+  around 1200–1670px wide, so the optimizer never upscales past its cap) and
+  includes qualities 38/40/45.
+- `photoQuality()` in `lib/photos.ts` sets the optimizer quality per photo:
+  **45** for most, **40** for the façade and pool hero, **38** for the exterior.
+  The hero still is 50 and the gallery lightbox 60.
+- Source files in `public/Still-Season/` are kept under ~95 KB each, because
+  priority images and the Open Graph card are fetched directly (not through the
+  optimizer). `poster-1.webp` is the default social image.
+
+Modern browsers receive AVIF at the full 1200px width; the 100 KB ceiling only
+constrains the JPEG/WebP fallback that the crawler requests.
+
 ## Routes
 
 `/`, `/hotel`, `/stay`, `/stay/[slug]`, `/swimming-pool`, `/dining`, `/gallery`,
