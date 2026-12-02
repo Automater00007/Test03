@@ -2,22 +2,27 @@
 
 ## Homepage hero film
 
-The supplied clip is encoded in two web sizes under `public/Video/`:
+The supplied clip is served in two web sizes under `public/Video/`:
 
-- `hero-1080.mp4` — 1920×1080, served at 1280px and wider
-- `hero-720.mp4` — 1280×720, served below 1280px
+- `hero-1080.mp4` — 1920×1080, served at 1280px and wider. This is a
+  **lossless stream copy** of the supplied original (`public/hero.MP4`, H.264
+  High, 60 fps, ~14 Mbps), with only the audio track dropped — no re-encode, so
+  desktop quality is identical to the source.
+- `hero-720.mp4` — 1280×720, served below 1280px. This is the only compressed
+  variant (x264 CRF 27, ~5 MB) and is what phones download.
 
 `components/home/HeroVideo.tsx` renders the balcony photograph first as the
 LCP image. The film is mounted only after the page has loaded and the browser
 is idle (so it never blocks the first render), is skipped for reduced-motion,
-data-saver and 2G visitors, and fades in once it can play. Phones (<768px)
-keep the still photograph and never download the film. Replace the two files
-with new cuts of the same name to update it — no code changes needed.
+data-saver and 2G visitors, and starts playing as soon as the signature intro
+exits (or immediately on reloads, when the intro is remembered). Replace the
+two files with new cuts of the same name to update it — no code changes needed.
 
-The signature intro is skipped on phones and on repeat visits. In those cases
-the inline script in `app/layout.tsx` sets `data-hero-instant`, and CSS runs
-the hero headline and supporting copy as a first-paint animation, so the
-largest text is painted with the photograph instead of waiting for hydration.
+The signature intro runs on phones too, and is skipped on repeat visits. When
+it is skipped, the inline script in `app/layout.tsx` leaves `data-intro` unset
+(so the stage never shows) and CSS runs the hero headline and supporting copy
+as a first-paint animation, so the largest text is painted with the photograph
+instead of waiting for hydration.
 
 ## Run locally
 
