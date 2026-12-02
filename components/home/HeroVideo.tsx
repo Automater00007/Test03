@@ -12,10 +12,6 @@ import useReducedMotionSafe from "@/lib/useReducedMotionSafe";
  * page has finished loading and the browser is idle, is skipped entirely on
  * reduced-motion, data-saver and 2G connections, and is served at 720p below
  * 1280px. The still photograph remains the hero if the film never arrives.
- *
- * The desktop film is the untouched original (lossless stream copy at
- * 1920×1080/60, ~14 Mbps) so large screens see no encode artefacts; only the
- * 720p phone encode is compressed.
  */
 const COVER = "/Still-Season/balcony.webp";
 const FILM_HD = "/Video/hero-1080.mp4";

@@ -2,14 +2,10 @@
 
 ## Homepage hero film
 
-The supplied clip is served in two web sizes under `public/Video/`:
+The supplied clip is encoded in two web sizes under `public/Video/`:
 
-- `hero-1080.mp4` — 1920×1080, served at 1280px and wider. This is a
-  **lossless stream copy** of the supplied original (`public/hero.MP4`, H.264
-  High, 60 fps, ~14 Mbps), with only the audio track dropped — no re-encode, so
-  desktop quality is identical to the source.
-- `hero-720.mp4` — 1280×720, served below 1280px. This is the only compressed
-  variant (x264 CRF 27, ~5 MB) and is what phones download.
+- `hero-1080.mp4` — 1920×1080, served at 1280px and wider
+- `hero-720.mp4` — 1280×720, served below 1280px
 
 `components/home/HeroVideo.tsx` renders the balcony photograph first as the
 LCP image. The film is mounted only after the page has loaded and the browser
