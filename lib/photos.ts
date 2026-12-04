@@ -31,10 +31,41 @@ import lawnNight from "@/public/Still-Season/poster-3.webp";
 import lobby from "@/public/Still-Season/lobby.webp";
 import lounge from "@/public/Still-Season/lounge.webp";
 import pool from "@/public/Still-Season/pool.webp";
-// Bright pool photograph from Unsplash (images.unsplash.com/photo-1576013551627-0cc20b96c2a7).
+// The hotel's own pool photography. The Gemini sparkle in the supplied frames
+// was cropped out rather than painted over, then re-encoded under 100 KB.
 import poolHero from "@/public/Still-Season/pool-hero.webp";
+import pool2 from "@/public/Still-Season/pool-2.webp";
+import pool3 from "@/public/Still-Season/pool-3.webp";
+import pool4 from "@/public/Still-Season/pool-4.webp";
 import poster1 from "@/public/Still-Season/poster-1.webp";
 import poster2 from "@/public/Still-Season/poster-2.webp";
+// Room photographs supplied by the hotel, one set per category. The Superior
+// Room has no supplied photographs yet and still uses placeholders below.
+import premium1 from "@/public/Still-Season/premium-1.webp";
+import premium2 from "@/public/Still-Season/premium-2.webp";
+import premium3 from "@/public/Still-Season/premium-3.webp";
+import executive1 from "@/public/Still-Season/executive-1.webp";
+import executive2 from "@/public/Still-Season/executive-2.webp";
+import executive3 from "@/public/Still-Season/executive-3.webp";
+import executive4 from "@/public/Still-Season/executive-4.webp";
+import executive5 from "@/public/Still-Season/executive-5.webp";
+import executive6 from "@/public/Still-Season/executive-6.webp";
+import executive7 from "@/public/Still-Season/executive-7.webp";
+import executive8 from "@/public/Still-Season/executive-8.webp";
+import executiveBalcony1 from "@/public/Still-Season/executive-balcony-1.webp";
+import executiveBalcony2 from "@/public/Still-Season/executive-balcony-2.webp";
+import executiveBalcony3 from "@/public/Still-Season/executive-balcony-3.webp";
+import executiveBalcony4 from "@/public/Still-Season/executive-balcony-4.webp";
+import family1 from "@/public/Still-Season/family-1.webp";
+import family2 from "@/public/Still-Season/family-2.webp";
+import family3 from "@/public/Still-Season/family-3.webp";
+import family4 from "@/public/Still-Season/family-4.webp";
+import family5 from "@/public/Still-Season/family-5.webp";
+import family6 from "@/public/Still-Season/family-6.webp";
+import presidential1 from "@/public/Still-Season/presidential-1.webp";
+import presidential2 from "@/public/Still-Season/presidential-2.webp";
+import presidential3 from "@/public/Still-Season/presidential-3.webp";
+import presidential4 from "@/public/Still-Season/presidential-4.webp";
 import reception from "@/public/Still-Season/reception.webp";
 import restaurant from "@/public/Still-Season/restaurant.webp";
 import restaurant2 from "@/public/Still-Season/restaurant-2.webp";
@@ -81,6 +112,34 @@ const FILES = {
   "balcony-breakfast": balconyBreakfast,
   pool,
   "pool-hero": poolHero,
+  "pool-2": pool2,
+  "pool-3": pool3,
+  "pool-4": pool4,
+  "premium-1": premium1,
+  "premium-2": premium2,
+  "premium-3": premium3,
+  "executive-1": executive1,
+  "executive-2": executive2,
+  "executive-3": executive3,
+  "executive-4": executive4,
+  "executive-5": executive5,
+  "executive-6": executive6,
+  "executive-7": executive7,
+  "executive-8": executive8,
+  "executive-balcony-1": executiveBalcony1,
+  "executive-balcony-2": executiveBalcony2,
+  "executive-balcony-3": executiveBalcony3,
+  "executive-balcony-4": executiveBalcony4,
+  "family-1": family1,
+  "family-2": family2,
+  "family-3": family3,
+  "family-4": family4,
+  "family-5": family5,
+  "family-6": family6,
+  "presidential-1": presidential1,
+  "presidential-2": presidential2,
+  "presidential-3": presidential3,
+  "presidential-4": presidential4,
   restaurant,
   "restaurant-2": restaurant2,
   "dining-hall": diningHall,

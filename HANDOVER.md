@@ -78,18 +78,18 @@ been removed from the site, along with the `three` dependency and the old
 the section will then loop it muted behind the same editorial layout.
 
 The `/swimming-pool` page keeps its four-scene GSAP journey but uses still
-photography for the "into the water" scene. Its hero and pool scenes use
-`public/Still-Season/pool-hero.webp`, a bright pool photograph sourced from
-Unsplash and bundled locally.
+photography for the "into the water" scene. Its hero and gallery now use the
+hotel's own pool photographs (`pool-hero.webp`, `pool.webp`, `pool-2.webp`,
+`pool-3.webp`), with the Gemini sparkle cropped out of every supplied frame.
 
 ## Still to confirm before launch
 
-- [ ] **More room photographs** to be supplied by the client. Current galleries have been corrected to use room/interior images rather than bathroom shots; drop new files into `public/Still-Season/` and update `suiteImages` in `components/home/Suites.tsx` and the `rooms` array in `lib/content.ts`.
+- [ ] **Superior Room photographs** — the hotel supplied photography for Premium, Executive, Executive with Balcony, Family and Presidential, all now wired into `lib/content.ts` and `components/home/Suites.tsx`. The **Superior Room** folder is still empty, so it keeps clearly-marked placeholder shots until the client sends the set.
 - [ ] Exact bed type, occupancy and size for the **Family Room** and **Presidential Room**. These two categories are **not published on the official rooms page**, so all unverified specifics — including the brief's jacuzzi claim — have been removed from public copy. They now say details are confirmed with the booking.
 - [ ] The official rooms page only publishes the Superior, Premium with Balcony and Executive – Valley View. Room copy now uses those published facts only; the two Executive categories, Family and Presidential entries do not claim unverified sizes, beds or features.
 - [ ] Exact Aura Restaurant hours and reservation rules. The site now shows **indicative** hours (breakfast 7:30–10:30, lunch 12:00–15:00, dinner 19:00–22:30) with a visible note that the kitchen confirms them on arrival.
 - [ ] Pool hours and poolside service. Timing has been removed from the site; access is described as in-house guests and service as "ask the team on arrival".
-- [ ] **Property pool photography** — none has been supplied. `pool-hero.webp` (Unsplash, bundled locally) and the older `pool.webp` are both stock placeholders. Replace `pool-hero.webp` with the hotel's own image; no code changes needed.
+- [x] **Property pool photography** — the hotel's own pool frames are now in use. The faint Gemini sparkle in each supplied image was cropped out (bottom edge for portraits, right edge for the landscape shot) rather than painted over, then re-encoded under 100 KB. Source originals are kept out of git via `public/Still-Season Rooms/` in `.gitignore`.
 - [ ] The hotel's **8–9 second pool film** — drop it in as described above.
 - [ ] Spa / fitness: whether these are offered and their details (from the brief; not on the official site)
 - [ ] Which meals are included in each room rate
@@ -120,6 +120,12 @@ The SEO crawl flags every image over 100 KB. Two rules keep that at zero:
 
 Modern browsers receive AVIF at the full 1200px width; the 100 KB ceiling only
 constrains the JPEG/WebP fallback that the crawler requests.
+
+Room photography follows the same rule. Each category's supplied JPGs were
+re-encoded to `premium-*.webp`, `executive-*.webp`,
+`executive-balcony-*.webp`, `family-*.webp` and `presidential-*.webp` at 1200px
+wide (760px for the portrait pool frames), quality-tuned to stay under 95 KB.
+The raw client folder is ignored by git; only the web-ready files ship.
 
 ## Routes
 

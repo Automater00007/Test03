@@ -41,3 +41,6 @@ public/Video/hero.mov
 
 # os
 Thumbs.db
+
+# raw client-supplied room photography (converted into public/Still-Season)
+room-photos-source/

@@ -137,9 +137,9 @@ export default function SwimmingPoolPage() {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {[
                 { src: photo("pool-hero"), alt: "The pool in the afternoon light" },
-                { src: photo("pool"), alt: "The pool in the evening" },
-                { src: photo("balcony"), alt: "A balcony with mountain views" },
-                { src: photo("lawn"), alt: "The lawns at Still Season" },
+                { src: photo("pool"), alt: "Loungers beside the pool" },
+                { src: photo("pool-2"), alt: "Striped towels on the pool loungers" },
+                { src: photo("pool-3"), alt: "The pool edge in the late-afternoon sun" },
               ].map((image, i) => (
                 <figure
                   key={i}

@@ -147,3 +147,13 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 20.2 Keep the hero as a still photograph on phones (film only from 768px), cutting the mobile payload to ~547 KB.
 - [x] 20.3 Paint the hero headline and supporting copy from CSS on first paint when the intro is skipped, so they no longer wait for hydration.
 - [x] 20.4 Verify: tsc, build (37 pages), Lighthouse desktop (92 perf / 100 a11y) and mobile, no video request at 390px, zero console errors.
+
+## Round 14 — supplied room photography and hotel pool images
+- [x] 21.1 Re-encode the supplied room JPGs by category into web-ready WebP assets (`premium-*`, `executive-*`, `executive-balcony-*`, `family-*`, `presidential-*`) and register them in `lib/photos.ts`.
+- [x] 21.2 Wire the individual galleries: Premium (3), Executive (8), Executive with Balcony (4), Family (6), Presidential (4), and use the lead shot as each room hero.
+- [x] 21.3 Keep clearly-marked placeholder photography for the **Superior Room** — its supplied folder is empty.
+- [x] 21.4 Update the homepage `suiteImages` switcher to the new room sets (three per category).
+- [x] 21.5 Replace the stock pool photography with the hotel's own pool frames on the homepage and `/swimming-pool`.
+- [x] 21.6 Remove the faint Gemini sparkle from every pool frame by cropping the watermark edge, and expand the pool gallery to four hotel shots.
+- [x] 21.7 Keep every shipped and raw source image under the 100 KB audit budget; ignore the raw client folder in git.
+- [x] 21.8 Verify: `tsc`, production build, browser check on all six room routes and the pool page (zero broken images), 112 optimizer responses all under 100 KB.

@@ -16,35 +16,36 @@ import { photo, photoQuality } from "@/lib/photos";
 
 /** Three photographs per room keeps the homepage section light and readable. */
 const suiteImages: Record<string, ReturnType<typeof photo>[]> = {
+  // No Superior Room photographs supplied yet — placeholders.
   "superior-room": [
     photo("suite-king-2"),
     photo("suite-king-3"),
     photo("room-31"),
   ],
   "premium-balcony-room": [
-    photo("suite-king-1"),
-    photo("balcony"),
-    photo("suite-king-7"),
+    photo("premium-1"),
+    photo("premium-2"),
+    photo("premium-3"),
   ],
   "executive-suite": [
-    photo("presidential-suite"),
-    photo("suite-king-5"),
-    photo("lounge"),
+    photo("executive-1"),
+    photo("executive-2"),
+    photo("executive-3"),
   ],
   "executive-suite-with-balcony": [
-    photo("presidential-room"),
-    photo("balcony"),
-    photo("suite-king-6"),
+    photo("executive-balcony-1"),
+    photo("executive-balcony-2"),
+    photo("executive-balcony-3"),
   ],
   "family-room": [
-    photo("family-room"),
-    photo("room-32"),
-    photo("room-34"),
+    photo("family-1"),
+    photo("family-2"),
+    photo("family-3"),
   ],
   "presidential-room": [
-    photo("green-room"),
-    photo("green-room-2"),
-    photo("room-40"),
+    photo("presidential-1"),
+    photo("presidential-2"),
+    photo("presidential-3"),
   ],
 };
 

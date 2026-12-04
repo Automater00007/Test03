@@ -105,6 +105,8 @@ export const rooms: Room[] = [
       "A mountain-facing room with a king bed, an elegant living area and wide windows that bring the Himalayas into the room.",
     long:
       "A mountain-view room for two with a king bed (76 × 80 in), an elegant living area and expansive windows. Fast Wi-Fi, a large flat-screen TV, a premium sound system, a well-stocked minibar, a soaking tub and designer toiletries.",
+    // Placeholder photography — no Superior Room photographs have been supplied
+    // yet. Replace these three shots when the client sends the room set.
     image: shot("suite-king-2"),
     gallery: [
       shot("suite-king-2"),
@@ -132,11 +134,11 @@ export const rooms: Room[] = [
       "A king bed, a separate seating area, a work desk and a private balcony facing the hills and the river below.",
     long:
       "A room for two with a king bed (72 × 78 in), a reading nook and a private balcony. High-speed Wi-Fi, a smart TV, a minibar, an en-suite bathroom and premium toiletries.",
-    image: shot("suite-king-1"),
+    image: shot("premium-1"),
     gallery: [
-      shot("suite-king-1"),
-      shot("balcony"),
-      shot("suite-king-7"),
+      shot("premium-1"),
+      shot("premium-2"),
+      shot("premium-3"),
     ],
     amenities: [
       "Private balcony",
@@ -159,11 +161,16 @@ export const rooms: Room[] = [
       "More room to stretch out, with an elegant living area and the calm attention to detail the property is known for.",
     long:
       "An executive room for two with a separate seating area and a work desk. Wi-Fi, a smart TV, an espresso machine, a rain shower and exclusive bath products. Exact size and view are confirmed with your booking.",
-    image: shot("presidential-suite"),
+    image: shot("executive-1"),
     gallery: [
-      shot("presidential-suite"),
-      shot("suite-king-5"),
-      shot("lounge"),
+      shot("executive-1"),
+      shot("executive-2"),
+      shot("executive-3"),
+      shot("executive-4"),
+      shot("executive-5"),
+      shot("executive-6"),
+      shot("executive-7"),
+      shot("executive-8"),
     ],
     amenities: [
       "High-speed Wi-Fi",
@@ -181,11 +188,12 @@ export const rooms: Room[] = [
       "The extra space of an Executive Suite, with a premium balcony and a valley view.",
     long:
       "The Executive – Valley View is a 30 m² room for two with a king bed (76 × 80 in), a separate seating area, a work desk and a private balcony overlooking the valley. It has Wi-Fi, a smart TV, an espresso machine, a rain shower and exclusive bath products.",
-    image: shot("presidential-room"),
+    image: shot("executive-balcony-1"),
     gallery: [
-      shot("presidential-room"),
-      shot("balcony"),
-      shot("suite-king-6"),
+      shot("executive-balcony-1"),
+      shot("executive-balcony-2"),
+      shot("executive-balcony-3"),
+      shot("executive-balcony-4"),
     ],
     amenities: [
       "Premium balcony with valley view",
@@ -208,11 +216,14 @@ export const rooms: Room[] = [
       "Room for everyone, with a layout made for families travelling together.",
     long:
       "A room for families travelling together. Bed configuration and occupancy are confirmed with your booking.",
-    image: shot("family-room"),
+    image: shot("family-1"),
     gallery: [
-      shot("family-room"),
-      shot("room-31"),
-      shot("room-32"),
+      shot("family-1"),
+      shot("family-2"),
+      shot("family-3"),
+      shot("family-4"),
+      shot("family-5"),
+      shot("family-6"),
     ],
     amenities: [
       "Family room",
@@ -231,11 +242,12 @@ export const rooms: Room[] = [
       "A special-occasion room for quiet, generous stays. Details are confirmed with your booking.",
     long:
       "The Presidential Room is reserved for a special stay. Exact size, bed type and facilities are confirmed with your booking.",
-    image: shot("green-room"),
+    image: shot("presidential-1"),
     gallery: [
-      shot("green-room"),
-      shot("green-room-2"),
-      shot("room-40"),
+      shot("presidential-1"),
+      shot("presidential-2"),
+      shot("presidential-3"),
+      shot("presidential-4"),
     ],
     amenities: [
       "Presidential category",
