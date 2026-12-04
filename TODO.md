@@ -157,3 +157,9 @@ Status: complete. Open `HANDOVER.md` for the client-filled items still outstandi
 - [x] 21.6 Remove the faint Gemini sparkle from every pool frame by cropping the watermark edge, and expand the pool gallery to four hotel shots.
 - [x] 21.7 Keep every shipped and raw source image under the 100 KB audit budget; ignore the raw client folder in git.
 - [x] 21.8 Verify: `tsc`, production build, browser check on all six room routes and the pool page (zero broken images), 112 optimizer responses all under 100 KB.
+
+## Round 15 — pool framing correction
+- [x] 22.1 Keep the landscape pool frame on `/swimming-pool` for desktop, but stop cropping the pool out of the hero (restored the full frame height, removed only the watermark edge).
+- [x] 22.2 Art-direct the pool hero: phones receive a portrait crop of the same frame (`pool-hero-mobile.webp`) so the water fills the lower half instead of mostly sky. A single `<picture>` loads only the chosen file.
+- [x] 22.3 Move the homepage pool section to portrait `pool-3` and keep the four-shot gallery portrait, so no landscape frame is squeezed into a portrait slot.
+- [x] 22.4 Verify: `tsc`, production build, desktop + mobile hero, water scene, gallery and homepage pool section, 0 broken images, 0 missing dimensions, 114 optimizer responses under 100 KB (mobile hero 50–58 KB).

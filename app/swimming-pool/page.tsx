@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import PoolJourney from "@/components/pool/PoolJourney";
 import { JsonLd, breadcrumb } from "@/lib/schema";
 import { photo, photoQuality } from "@/lib/photos";
@@ -18,6 +18,27 @@ export const metadata: Metadata = {
   }),
 };
 
+// Art direction for the hero: the landscape frame is the true hero photograph,
+// but cropped into a portrait container it is mostly sky. Phones get a portrait
+// frame of the same pool with the water in view; both come from one <picture>,
+// so only the chosen file is downloaded.
+const heroAlt = "The swimming pool at Still Season by Defoy";
+const heroSizes = "100vw";
+const heroDesktop = getImageProps({
+  src: photo("pool-hero"),
+  alt: heroAlt,
+  sizes: heroSizes,
+  quality: photoQuality(photo("pool-hero")),
+  priority: true,
+}).props;
+const heroMobile = getImageProps({
+  src: photo("pool-hero-mobile"),
+  alt: heroAlt,
+  sizes: heroSizes,
+  quality: photoQuality(photo("pool-hero-mobile")),
+  priority: true,
+}).props;
+
 export default function SwimmingPoolPage() {
   return (
     <>
@@ -27,21 +48,38 @@ export default function SwimmingPoolPage() {
           { name: "Swimming pool", path: "/swimming-pool" },
         ])}
       />
+      {/* Preload the art-directed hero the same way <Image priority> would. */}
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 767px)"
+        imageSrcSet={heroMobile.srcSet}
+        imageSizes={heroSizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(min-width: 768px)"
+        imageSrcSet={heroDesktop.srcSet}
+        imageSizes={heroSizes}
+        fetchPriority="high"
+      />
 
       <PoolJourney>
         {/* Scene 1 — the hero: one image and a few words. */}
         <div data-scene="arrival" className="relative isolate min-h-svh overflow-hidden bg-deep">
-          <Image
-            src={photo("pool-hero")}
-            alt="The swimming pool at Still Season by Defoy"
-            title="The swimming pool at Still Season by Defoy"
-            width={photo("pool-hero").width}
-            height={photo("pool-hero").height}
-            priority
-            sizes="100vw"
-            quality={photoQuality(photo("pool-hero"))}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet={heroMobile.srcSet} sizes={heroSizes} />
+            <source media="(min-width: 768px)" srcSet={heroDesktop.srcSet} sizes={heroSizes} />
+            <img
+              {...heroDesktop}
+              alt={heroAlt}
+              title={heroAlt}
+              sizes={heroSizes}
+              className="absolute inset-0 h-full w-full object-cover object-center md:object-left-bottom"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-deep/55 via-deep/20 to-deep/75" aria-hidden="true" />
           <div className="shell relative z-10 flex min-h-svh flex-col justify-end pb-20 text-ivory md:pb-28">
             <p className="eyebrow text-sand">Swimming pool · The property</p>
@@ -77,7 +115,7 @@ export default function SwimmingPoolPage() {
                       height={photo("pool-hero").height}
                       sizes="(min-width: 768px) 60vw, 100vw"
                       quality={photoQuality(photo("pool-hero"))}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover object-bottom"
                     />
                   </div>
                   <div
@@ -136,10 +174,10 @@ export default function SwimmingPoolPage() {
           <div className="shell">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {[
-                { src: photo("pool-hero"), alt: "The pool in the afternoon light" },
+                { src: photo("pool-3"), alt: "The pool and waterfall in the evening light" },
                 { src: photo("pool"), alt: "Loungers beside the pool" },
                 { src: photo("pool-2"), alt: "Striped towels on the pool loungers" },
-                { src: photo("pool-3"), alt: "The pool edge in the late-afternoon sun" },
+                { src: photo("pool-4"), alt: "The pool under the sunset sky" },
               ].map((image, i) => (
                 <figure
                   key={i}

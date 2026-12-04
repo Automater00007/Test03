@@ -73,7 +73,7 @@ export default function PoolStory() {
                 <video
                   className="absolute inset-0 h-full w-full object-cover"
                   src={POOL_FILM_SRC}
-                  poster={photo("pool-hero").src}
+                  poster={photo("pool-3").src}
                   autoPlay
                   muted
                   loop
@@ -83,13 +83,13 @@ export default function PoolStory() {
                 />
               ) : (
                 <Image
-                  src={photo("pool-hero")}
+                  src={photo("pool-3")}
                   alt="The swimming pool at Still Season by Defoy"
                   title="The swimming pool at Still Season by Defoy"
-                  width={photo("pool-hero").width}
-                  height={photo("pool-hero").height}
+                  width={photo("pool-3").width}
+                  height={photo("pool-3").height}
                   sizes="(min-width: 768px) 45vw, 100vw"
-                  quality={photoQuality(photo("pool-hero"))}
+                  quality={photoQuality(photo("pool-3"))}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               )}

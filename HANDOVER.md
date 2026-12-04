@@ -80,7 +80,10 @@ the section will then loop it muted behind the same editorial layout.
 The `/swimming-pool` page keeps its four-scene GSAP journey but uses still
 photography for the "into the water" scene. Its hero and gallery now use the
 hotel's own pool photographs (`pool-hero.webp`, `pool.webp`, `pool-2.webp`,
-`pool-3.webp`), with the Gemini sparkle cropped out of every supplied frame.
+`pool-3.webp`, `pool-4.webp`), with the Gemini sparkle cropped out of every
+supplied frame. The hero is art-directed: the full landscape frame on tablets
+and desktop, and a portrait crop (`pool-hero-mobile.webp`) on phones so the
+water stays in view instead of mostly sky.
 
 ## Still to confirm before launch
 
@@ -89,7 +92,7 @@ hotel's own pool photographs (`pool-hero.webp`, `pool.webp`, `pool-2.webp`,
 - [ ] The official rooms page only publishes the Superior, Premium with Balcony and Executive – Valley View. Room copy now uses those published facts only; the two Executive categories, Family and Presidential entries do not claim unverified sizes, beds or features.
 - [ ] Exact Aura Restaurant hours and reservation rules. The site now shows **indicative** hours (breakfast 7:30–10:30, lunch 12:00–15:00, dinner 19:00–22:30) with a visible note that the kitchen confirms them on arrival.
 - [ ] Pool hours and poolside service. Timing has been removed from the site; access is described as in-house guests and service as "ask the team on arrival".
-- [x] **Property pool photography** — the hotel's own pool frames are now in use. The faint Gemini sparkle in each supplied image was cropped out (bottom edge for portraits, right edge for the landscape shot) rather than painted over, then re-encoded under 100 KB. Source originals are kept out of git via `public/Still-Season Rooms/` in `.gitignore`.
+- [x] **Property pool photography** — the hotel's own pool frames are now in use. The faint Gemini sparkle in each supplied image was cropped out (bottom edge for portraits, right edge for the landscape shot) rather than painted over, then re-encoded under 100 KB. Source originals are kept out of git via `room-photos-source/` in `.gitignore`.
 - [ ] The hotel's **8–9 second pool film** — drop it in as described above.
 - [ ] Spa / fitness: whether these are offered and their details (from the brief; not on the official site)
 - [ ] Which meals are included in each room rate

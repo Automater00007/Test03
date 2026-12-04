@@ -34,6 +34,7 @@ import pool from "@/public/Still-Season/pool.webp";
 // The hotel's own pool photography. The Gemini sparkle in the supplied frames
 // was cropped out rather than painted over, then re-encoded under 100 KB.
 import poolHero from "@/public/Still-Season/pool-hero.webp";
+import poolHeroMobile from "@/public/Still-Season/pool-hero-mobile.webp";
 import pool2 from "@/public/Still-Season/pool-2.webp";
 import pool3 from "@/public/Still-Season/pool-3.webp";
 import pool4 from "@/public/Still-Season/pool-4.webp";
@@ -112,6 +113,7 @@ const FILES = {
   "balcony-breakfast": balconyBreakfast,
   pool,
   "pool-hero": poolHero,
+  "pool-hero-mobile": poolHeroMobile,
   "pool-2": pool2,
   "pool-3": pool3,
   "pool-4": pool4,
@@ -190,6 +192,7 @@ export function photo(name: keyof typeof FILES) {
 export function photoQuality(src: string | StaticImageData): number {
   const path = typeof src === "string" ? src : src.src;
   if (/exterior/i.test(path)) return 38;
+  if (/pool-hero-mobile/i.test(path)) return 50;
   if (/pool-hero|facade/i.test(path)) return 40;
   return 45;
 }
